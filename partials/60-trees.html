@@ -29,7 +29,16 @@
                 </tbody>
               </table>
             </div>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>d</b> profondeur d’un niveau, la racine étant à 0</span>
+              <span><b>2^d</b> nombre maximal de nœuds à la profondeur d</span>
+              <span><b>h</b> hauteur de l’arbre</span>
+              <span><b>2^(h+1)−1</b> nombre maximal total de nœuds</span>
+              <span><b>max nœuds</b> libellé des deux formules</span>
+            </div>
             <div class="formula">\[ \text{max nœuds à la profondeur } d = 2^d,\qquad \text{max nœuds d’un arbre de hauteur } h = 2^{h+1}-1 \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « le maximum de nœuds à la profondeur d est 2 puissance d ; le maximum pour un arbre de hauteur h est 2 puissance h plus 1, moins 1 ».<br><strong>Comment ça marche :</strong> À chaque niveau, chaque nœud peut avoir deux enfants : le nombre maximal de nœuds double donc à chaque niveau. La somme 1+2+4+…+2^h vaut 2^(h+1)−1.<br><strong>Exemple :</strong> Pour h = 3 : 1 + 2 + 4 + 8 = 15 nœuds, et 2⁴ − 1 = 15.</p>
             <p>Un arbre binaire de \(n\) nœuds a une hauteur minimale en \(\lfloor \log_2 n \rfloor\) et une hauteur maximale en \(n-1\).</p>
           </div>
           <div class="tree-array-diagram">
@@ -43,7 +52,17 @@
               <div class="ta-node">14<small>5</small></div>
               <div class="ta-node">—<small>6</small></div>
             </div>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>i</b> indice du nœud dans le tableau, à partir de 0</span>
+              <span><b>gauche(i)</b> indice de l’enfant gauche</span>
+              <span><b>droite(i)</b> indice de l’enfant droit</span>
+              <span><b>parent(i)</b> indice du parent</span>
+              <span><b>2i+1, 2i+2</b> formules des enfants</span>
+              <span><b>⌊(i−1)/2⌋</b> arrondi vers le bas pour le parent</span>
+            </div>
             <div class="formula" style="margin-bottom:0">\[ \text{gauche}(i)=2i+1,\qquad \text{droite}(i)=2i+2,\qquad \text{parent}(i)=\left\lfloor\frac{i-1}{2}\right\rfloor \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « gauche de i égale 2i plus 1 ; droite de i égale 2i plus 2 ; parent de i égale le plancher de i moins 1 sur 2 ».<br><strong>Comment ça marche :</strong> Un arbre binaire complet se range dans un tableau sans pointeurs : les enfants de i sont en 2i+1 et 2i+2, et son parent est en (i−1)/2 arrondi vers le bas. Ces calculs sont en O(1).<br><strong>Exemple :</strong> Pour i = 3 : enfant gauche 7, enfant droit 8, parent 1.</p>
           </div>
         </div>
 

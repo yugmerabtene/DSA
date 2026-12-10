@@ -213,7 +213,16 @@ class LinkedList:
           <div>
             <h3>File circulaire</h3>
             <p>Avec un tableau fixe, une file naïve « avance » et gaspille les cases libérées à l’avant. Une file circulaire réutilise ces cases modulo la capacité \(C\) :</p>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>rear</b> indice de la prochaine insertion</span>
+              <span><b>front</b> indice du premier élément</span>
+              <span><b>taille</b> nombre d’éléments actuellement stockés</span>
+              <span><b>C</b> capacité du tableau circulaire</span>
+              <span><b>mod C</b> reste de la division par C, pour boucler</span>
+            </div>
             <div class="formula">\[ rear = (front + taille) \bmod C \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « rear égale front plus taille, modulo C ».<br><strong>Comment ça marche :</strong> Au lieu de décaler tous les éléments quand on retire le premier, on avance front et rear. Le modulo C ramène les indices à 0 après la dernière case. L’insertion et le retrait coûtent O(1).<br><strong>Exemple :</strong> Avec C = 8, front = 6 et taille = 3 : rear = (6 + 3) mod 8 = 1.</p>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>Opération</th><th>Temps</th><th>Description</th></tr></thead>

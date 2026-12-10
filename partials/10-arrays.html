@@ -12,7 +12,15 @@
           <div>
             <h3>Index et adresse mémoire</h3>
             <p>Si le premier élément commence à l’adresse \(base\) et que chaque case occupe \(s\) octets, l’adresse de l’élément d’indice \(i\) est :</p>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>adresse(i)</b> position mémoire de la case i</span>
+              <span><b>base</b> adresse de la première case</span>
+              <span><b>i</b> indice de la case</span>
+              <span><b>s</b> taille d’un élément en octets</span>
+            </div>
             <div class="formula">\[ \text{adresse}(i) = base + i \times s \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « adresse de i égale base plus i fois s ».<br><strong>Comment ça marche :</strong> Chaque case occupe s octets contigus. On part de base, puis on saute i cases de s octets : une multiplication et une addition suffisent, donc l’accès est en O(1).<br><strong>Exemple :</strong> Avec base = 1 000, i = 3 et s = 4 octets : adresse = 1 000 + 3 × 4 = 1 012.</p>
             <p>Ce calcul est en \(O(1)\). En revanche, insérer ou supprimer au milieu oblige à décaler les éléments suivants, donc coûte \(O(n)\) dans le pire cas.</p>
             <div class="callout"><strong>À retenir :</strong> accès \(O(1)\), recherche linéaire \(O(n)\), insertion/suppression en fin amortie \(O(1)\), insertion/suppression au milieu \(O(n)\).</div>
           </div>
@@ -86,7 +94,15 @@ moyenne = total / len(notes)</code></pre>
           <div>
             <h3>Tableaux 2D</h3>
             <p>Un tableau 2D est un tableau de lignes. Pour \(R\) lignes et \(C\) colonnes, l’élément \((i,j)\) est à l’indice linéaire :</p>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>index</b> position dans le tableau à une dimension</span>
+              <span><b>i</b> numéro de ligne</span>
+              <span><b>j</b> numéro de colonne</span>
+              <span><b>C</b> nombre de colonnes</span>
+            </div>
             <div class="formula">\[ \text{index} = i \times C + j \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « index égale i fois C plus j ».<br><strong>Comment ça marche :</strong> On range les lignes les unes après les autres : chaque ligne complète contient C cases. La ligne i commence donc à i × C, et la colonne j ajoute j.<br><strong>Exemple :</strong> Pour une matrice de 5 colonnes (C = 5), la case ligne 2, colonne 3 donne index = 2 × 5 + 3 = 13.</p>
             <p>Parcourir une matrice coûte \(O(R \times C)\). Les matrices creuses (beaucoup de zéros) gagnent souvent à être stockées autrement.</p>
             <div class="note-card"><h4>Piège classique</h4><p>En Python, <code>[[0] * C] * R</code> crée \(R\) références vers la même ligne. Utilisez <code>[[0] * C for _ in range(R)]</code>.</p></div>
           </div>

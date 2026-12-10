@@ -19,12 +19,32 @@
           <div>
             <h3>Matrice d’adjacence</h3>
             <p>Une matrice \(V \times V\) indique si l’arête existe (et son poids). Test d’adjacence en \(O(1)\), mais espace \(O(V^2)\).</p>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>M[u][v]</b> case de la matrice pour l’arête u→v</span>
+              <span><b>u, v</b> sommets de départ et d’arrivée</span>
+              <span><b>w(u,v)</b> poids de l’arête</span>
+              <span><b>u—v</b> il existe une arête entre u et v</span>
+              <span><b>∞</b> valeur utilisée quand l’arête n’existe pas</span>
+              <span><b>cas</b> notation par morceaux</span>
+            </div>
             <div class="formula">\[ M[u][v]=\begin{cases}w(u,v) & \text{si } u—v\\ \infty & \text{sinon}\end{cases} \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « M de u,v vaut w de u,v s’il existe une arête u—v, sinon infini ».<br><strong>Comment ça marche :</strong> La matrice stocke une valeur pour chaque couple de sommets. Si l’arête existe, on écrit son poids ; sinon on écrit ∞. L’accès à une arête est O(1), mais l’espace est O(V²).<br><strong>Exemple :</strong> Une arête de poids 7 donne M[u][v] = 7 ; sans arête, M[u][v] = ∞.</p>
           </div>
           <div>
             <h3>Liste d’adjacence</h3>
             <p>Chaque sommet stocke la liste de ses voisins. Espace \(O(V+E)\), parcours des voisins proportionnel au degré. C’est la représentation standard des graphes creux.</p>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>V</b> nombre de sommets</span>
+              <span><b>E</b> nombre d’arêtes</span>
+              <span><b>liste</b> représentation par listes d’adjacence</span>
+              <span><b>matrice</b> représentation par matrice d’adjacence</span>
+              <span><b>O(V+E)</b> espace de la liste</span>
+              <span><b>O(V²)</b> espace de la matrice</span>
+            </div>
             <div class="formula">\[ \text{espace liste}=O(V+E),\qquad \text{matrice}=O(V^2) \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « l’espace de la liste vaut grand O de V plus E ; celui de la matrice vaut grand O de V carré ».<br><strong>Comment ça marche :</strong> La liste d’adjacence ne stocke que les arêtes existantes : V sommets et E arêtes, soit O(V+E). La matrice réserve toutes les paires, même absentes, soit O(V²).<br><strong>Exemple :</strong> Pour V = 1 000 sommets et E = 5 000 arêtes : la liste stocke environ 6 000 entrées, la matrice 1 000 000 de cases.</p>
           </div>
         </div>
 
@@ -47,7 +67,18 @@
           <span class="pill">O(V+E)</span>
         </div>
         <p><strong>BFS</strong> (breadth-first search) explore niveau par niveau avec une file. Il trouve le plus court chemin en nombre d’arêtes dans un graphe non pondéré. <strong>DFS</strong> (depth-first search) descend le plus loin possible avec une pile ou la récursion.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T_BFS</b> temps du parcours en largeur</span>
+          <span><b>T_DFS</b> temps du parcours en profondeur</span>
+          <span><b>V</b> nombre de sommets</span>
+          <span><b>E</b> nombre d’arêtes</span>
+          <span><b>O(V+E)</b> coût linéaire</span>
+          <span><b>S</b> espace supplémentaire</span>
+          <span><b>O(V)</b> taille des structures auxiliaires</span>
+        </div>
         <div class="formula">\[ T_{\text{BFS}}=T_{\text{DFS}}=O(V+E),\qquad S=O(V) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T BFS et T DFS valent grand O de V plus E ; l’espace S vaut grand O de V ».<br><strong>Comment ça marche :</strong> Chaque sommet est visité une fois et chaque arête est examinée au plus une ou deux fois. Le temps est donc O(V+E). La file, la pile et le tableau des visités contiennent au plus V éléments.<br><strong>Exemple :</strong> Pour V = 1 000 et E = 5 000 : environ 6 000 étapes, et au plus 1 000 sommets dans la file, la pile ou les visités.</p>
         <div class="demo">
           <div class="demo-card" data-demo="graph" data-mode="bfs">
             <div class="demo-head"><div><h4>BFS animé</h4><p>La frontière violette est la file ; les sommets verts sont visités.</p></div><span class="demo-badge">file</span></div>

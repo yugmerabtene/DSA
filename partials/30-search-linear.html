@@ -25,7 +25,16 @@
           <span class="pill">O(n)</span>
         </div>
         <p>On parcourt le tableau de gauche à droite jusqu’à trouver la cible ou atteindre la fin. C’est la seule option si les données ne sont pas triées et qu’on ne peut pas les réorganiser.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T(n)</b> temps dans le pire cas</span>
+          <span><b>S(n)</b> espace supplémentaire</span>
+          <span><b>n</b> nombre d’éléments</span>
+          <span><b>Θ(n)</b> parcours de tous les éléments</span>
+          <span><b>O(1)</b> espace constant</span>
+        </div>
         <div class="formula">\[ T(n)=\Theta(n) \text{ dans le pire cas},\qquad S(n)=O(1) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T de n égale thêta de n dans le pire cas ; S de n égale grand O de 1 ».<br><strong>Comment ça marche :</strong> Dans le pire cas, la cible est absente ou en dernière position : on examine les n cases. Seules quelques variables sont utilisées, donc l’espace reste O(1).<br><strong>Exemple :</strong> Chercher une cible absente dans 200 000 éléments examine les 200 000 cases, avec seulement quelques variables en mémoire.</p>
         <div class="demo">
           <div class="demo-card" data-demo="array" data-mode="linear">
             <div class="demo-head"><div><h4>Recherche linéaire animée</h4><p>Chaque case examinée devient jaune ; la cible trouvée devient verte.</p></div><span class="demo-badge">O(n)</span></div>
@@ -69,7 +78,17 @@
           <span class="pill">O(log n)</span>
         </div>
         <p>Dans un tableau trié, on compare la cible à l’élément du milieu. Si la cible est plus petite, elle ne peut être qu’à gauche ; si elle est plus grande, qu’à droite. On divise l’espace de recherche par deux à chaque étape.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T(n)</b> temps total pour une entrée de taille n</span>
+          <span><b>T(n/2)</b> temps du seul sous-problème conservé</span>
+          <span><b>n/2</b> taille de la moitié restante</span>
+          <span><b>O(1)</b> calcul du milieu et comparaison</span>
+          <span><b>log₂ n</b> nombre de divisions par 2 avant d’atteindre 1</span>
+          <span><b>Θ(log₂ n)</b> borne exacte</span>
+        </div>
         <div class="formula">\[ T(n)=T\!\left(\frac{n}{2}\right)+O(1)=\Theta(\log_2 n) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T de n égale T de n sur deux plus grand O de 1, donc thêta de log base 2 de n ».<br><strong>Comment ça marche :</strong> Chaque comparaison élimine la moitié des cases : n devient n/2, puis n/4, etc. Il faut environ log₂ n étapes pour arriver à une seule case. Chaque étape coûte O(1), donc T(n)=Θ(log₂ n).<br><strong>Exemple :</strong> Pour n = 1 024 : 1 024 → 512 → 256 → … → 1, soit 11 niveaux = log₂ 1 024 + 1.</p>
         <div class="demo">
           <div class="demo-card" data-demo="array" data-mode="binary">
             <div class="demo-head"><div><h4>Recherche binaire animée</h4><p>Les pointeurs low, mid et high rendent la réduction visible.</p></div><span class="demo-badge">O(log n)</span></div>
@@ -82,6 +101,21 @@
               <button type="button" data-action="next">→</button>
               <button type="button" data-action="shuffle">Nouvelle donnée</button>
               <label class="demo-speed">Vitesse <input type="range" data-speed min="220" max="1400" value="1000"></label>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="demo">
+          <div class="demo-card" data-demo="recurrence">
+            <div class="demo-head"><div><h4>Décomposer la récurrence</h4><p>Chaque niveau divise la taille par deux. Comptez les niveaux pour retrouver Θ(log n).</p></div><span class="demo-badge">Θ(log n)</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Choisissez n, puis lancez la lecture.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" class="primary" data-action="play">Lecture</button>
+              <button type="button" data-action="next">→</button>
+              <label class="demo-speed">n = <input type="range" data-size min="8" max="1024" step="8" value="64"> <output data-size-value>64</output></label>
             </div>
             <div class="demo-progress"><span data-progress></span></div>
           </div>

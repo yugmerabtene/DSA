@@ -11,9 +11,42 @@
         <div class="two-col">
           <div>
             <h3>Big O, Big Ω, Big Θ</h3>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>f(n)</b> fonction de coût étudiée</span>
+              <span><b>g(n)</b> fonction de référence</span>
+              <span><b>O(g(n))</b> borne supérieure asymptotique</span>
+              <span><b>⟺</b> équivaut à</span>
+              <span><b>∃</b> il existe</span>
+              <span><b>c</b> constante positive</span>
+              <span><b>n₀</b> seuil de départ</span>
+              <span><b>∀</b> pour tout</span>
+              <span><b>n ≥ n₀</b> pour les grandes tailles</span>
+              <span><b>≤</b> inégalité</span>
+            </div>
             <div class="formula">\[ f(n)=O(g(n)) \iff \exists c>0,\ n_0:\ \forall n\ge n_0,\ f(n)\le c\,g(n) \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « f de n égale grand O de g de n si et seulement s’il existe une constante c positive et un seuil n0 tels que, pour tout n supérieur ou égal à n0, f de n est inférieur ou égal à c fois g de n ».<br><strong>Comment ça marche :</strong> f(n)=O(g(n)) signifie qu’à partir d’un certain seuil n₀, f(n) reste inférieur ou égal à c·g(n) pour une constante c. Autrement dit, g domine f à un facteur constant près.<br><strong>Exemple :</strong> Pour f(n) = 3n² + 2n et g(n) = n² : c = 5 et n₀ = 1 suffisent, car 3n² + 2n ≤ 5n² pour n ≥ 1.</p>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>f(n)</b> fonction étudiée</span>
+              <span><b>g(n)</b> fonction de référence</span>
+              <span><b>Ω(g(n))</b> borne inférieure asymptotique</span>
+              <span><b>O(f(n))</b> borne supérieure de g</span>
+              <span><b>⟺</b> équivaut à</span>
+            </div>
             <div class="formula">\[ f(n)=\Omega(g(n)) \iff g(n)=O(f(n)) \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « f de n égale oméga de g de n si et seulement si g de n égale grand O de f de n ».<br><strong>Comment ça marche :</strong> f(n)=Ω(g(n)) signifie que f croît au moins aussi vite que g, à constante près. C’est équivalent à dire que g(n)=O(f(n)). Ω décrit une borne inférieure, pas nécessairement le meilleur cas d’un algorithme.<br><strong>Exemple :</strong> Pour f(n) = n² et g(n) = n : f = Ω(g), car n² croît au moins aussi vite que n.</p>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>f(n)</b> fonction étudiée</span>
+              <span><b>g(n)</b> fonction de référence</span>
+              <span><b>Θ(g(n))</b> borne exacte, supérieure et inférieure</span>
+              <span><b>O(g(n))</b> borne supérieure</span>
+              <span><b>Ω(g(n))</b> borne inférieure</span>
+              <span><b>et</b> les deux conditions doivent être vraies</span>
+            </div>
             <div class="formula">\[ f(n)=\Theta(g(n)) \iff f(n)=O(g(n))\ \text{et}\ f(n)=\Omega(g(n)) \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « f de n égale thêta de g de n si et seulement si f est grand O de g et oméga de g ».<br><strong>Comment ça marche :</strong> f(n)=Θ(g(n)) quand f est à la fois O(g(n)) et Ω(g(n)). Les deux fonctions ont alors le même ordre de croissance : Θ est la notation la plus précise des trois.<br><strong>Exemple :</strong> Pour f(n) = 2n² + 5 et g(n) = n² : f = Θ(g), car les deux croissent comme n².</p>
             <p>\(O\) donne une borne supérieure, \(\Omega\) une borne inférieure, \(\Theta\) une borne exacte. En pratique, « la complexité de cet algorithme est \(O(n\log n)\) » désigne souvent le pire cas.</p>
           </div>
           <div>
@@ -31,7 +64,19 @@
                 </tbody>
               </table>
             </div>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>O(...)</b> classes de croissance</span>
+              <span><b>n</b> taille de l’entrée</span>
+              <span><b>log n</b> croissance logarithmique</span>
+              <span><b>1</b> coût constant</span>
+              <span><b>n²</b> croissance quadratique</span>
+              <span><b>2^n</b> croissance exponentielle</span>
+              <span><b>n!</b> croissance factorielle</span>
+              <span><b><</b> ordre informel de croissance</span>
+            </div>
             <div class="formula">\[ O(1)&lt;O(\log n)&lt;O(n)&lt;O(n\log n)&lt;O(n^2)&lt;O(2^n)&lt;O(n!) \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « grand O de 1 est inférieur à grand O de log n, qui est inférieur à grand O de n, puis n log n, n carré, 2 puissance n et n factorielle ».<br><strong>Comment ça marche :</strong> Cette chaîne classe les fonctions de la plus lente à la plus rapide pour n grand. Le symbole &lt; est informel : il signifie « croît strictement moins vite ». Les constantes et les termes dominés disparaissent dans chaque classe.<br><strong>Exemple :</strong> Pour n = 1 024 : 1, puis 10, puis 1 024, puis 10 240, puis 1 048 576, puis 2 puissance 1 024, puis 1 024!, ce qui illustre l’explosion des dernières classes.</p>
           </div>
         </div>
 
@@ -79,7 +124,20 @@
           <div>
             <h3>Théorème maître</h3>
             <p>Pour une récurrence de la forme \(T(n)=aT(n/b)+f(n)\), on compare \(f(n)\) à \(n^{\log_b a}\).</p>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>T(n)</b> temps de la récurrence</span>
+              <span><b>a</b> nombre de sous-problèmes</span>
+              <span><b>b</b> facteur de division de la taille</span>
+              <span><b>n/b</b> taille d’un sous-problème</span>
+              <span><b>f(n)</b> coût du travail hors récursion</span>
+              <span><b>ε</b> constante positive</span>
+              <span><b>log_b a</b> exposant critique de comparaison</span>
+              <span><b>O, Ω, Θ</b> bornes asymptotiques</span>
+              <span><b>⇒</b> implique</span>
+            </div>
             <div class="formula">\[ \begin{aligned} f(n)=O(n^{\log_b a-\varepsilon}) &\Rightarrow T(n)=\Theta(n^{\log_b a})\\ f(n)=\Theta(n^{\log_b a}) &\Rightarrow T(n)=\Theta(n^{\log_b a}\log n)\\ f(n)=\Omega(n^{\log_b a+\varepsilon}) &\Rightarrow T(n)=\Theta(f(n)) \end{aligned} \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « si f de n est grand O de n puissance log base b de a moins epsilon, alors T de n est thêta de n puissance log base b de a ; si f est du même ordre, T ajoute un facteur log n ; si f est oméga de n puissance log base b de a plus epsilon, T est thêta de f ».<br><strong>Comment ça marche :</strong> On compare f(n), le travail local, à n^(log_b a), le travail cumulé par les feuilles. Si f est plus petit, les feuilles dominent ; s’il est du même ordre, chaque niveau coûte autant et il faut multiplier par log n ; s’il est plus grand, le travail local domine. Le cas 3 suppose une condition de régularité.<br><strong>Exemple :</strong> Pour Merge Sort, a = 2, b = 2 et f(n) = Θ(n). Comme n puissance log base 2 de 2 vaut n, on est dans le cas 2 : T(n) = Θ(n log n).</p>
             <p>Exemple : Merge Sort, \(a=2\), \(b=2\), \(f(n)=\Theta(n)\). Comme \(n^{\log_2 2}=n\), on est dans le cas 2 : \(T(n)=\Theta(n\log n)\).</p>
           </div>
           <div>
@@ -113,7 +171,7 @@
       </section>
 
       <footer class="site-footer">
-        <span>DSA Lab — cours interactif en HTML, CSS et JavaScript natifs. Formules KaTeX, coloration Prism, 28 animations.</span>
+        <span>DSA — cours interactif en HTML, CSS et JavaScript natifs. Formules KaTeX, coloration Prism, 29 animations.</span>
         <span><a href="#top">Retour en haut</a> · <a href="https://github.com/yugmerabtene/DSA" target="_blank" rel="noopener">Dépôt GitHub</a> · <a href="time-complexity.md">Version Markdown</a></span>
       </footer>
     </main>
@@ -124,6 +182,7 @@
   <script src="assets/demos-struct.js"></script>
   <script src="assets/demos-tree.js"></script>
   <script src="assets/demos-graph.js"></script>
+  <script src="assets/demos-recurrence.js"></script>
   <script src="assets/demos-chart.js"></script>
 </body>
 </html>

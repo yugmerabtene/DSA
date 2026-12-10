@@ -7,7 +7,19 @@
           </div>
         </div>
         <p class="lead">Un arbre couvrant relie tous les sommets d’un graphe connexe avec exactement \(V-1\) arêtes et sans cycle. L’arbre couvrant minimal (MST) est celui dont la somme des poids est la plus petite. Prim et Kruskal le construisent avec des stratégies différentes.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>MST</b> arbre couvrant minimal</span>
+          <span><b>min</b> minimisation</span>
+          <span><b>Σ</b> somme des poids</span>
+          <span><b>e</b> arête choisie</span>
+          <span><b>T</b> ensemble des arêtes de l’arbre</span>
+          <span><b>w(e)</b> poids de l’arête e</span>
+          <span><b>|T|</b> nombre d’arêtes choisies</span>
+          <span><b>V</b> nombre de sommets</span>
+        </div>
         <div class="formula">\[ \text{MST}:\quad \min\sum_{e\in T} w(e),\qquad |T|=V-1 \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « MST : minimiser la somme des poids w de e pour les arêtes e de T, avec T contenant V moins 1 arêtes ».<br><strong>Comment ça marche :</strong> Un arbre couvrant relie tous les sommets sans cycle. Le MST est celui dont la somme des poids est minimale. Un arbre à V sommets contient toujours exactement V−1 arêtes.<br><strong>Exemple :</strong> Pour 4 sommets, l’arbre couvrant contient 3 arêtes ; on choisit celles dont la somme des poids est la plus petite.</p>
         <div class="concept-grid">
           <div class="concept-card"><h4>Propriété de coupe</h4><p>L’arête la plus légère traversant une coupe appartient à un MST.</p></div>
           <div class="concept-card"><h4>Propriété de cycle</h4><p>Dans un cycle, l’arête la plus lourde peut être exclue d’un MST.</p></div>
@@ -22,7 +34,18 @@
           <span class="pill">O(E log V)</span>
         </div>
         <p>Prim démarre d’un sommet et fait grandir un arbre. À chaque étape, il ajoute l’arête de poids minimal reliant l’arbre à un sommet extérieur. C’est l’équivalent d’un Dijkstra où la clé est le poids de l’arête, pas la distance cumulée.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T</b> temps total</span>
+          <span><b>E</b> nombre d’arêtes</span>
+          <span><b>V</b> nombre de sommets</span>
+          <span><b>log V</b> coût d’une opération sur tas</span>
+          <span><b>O(E log V)</b> version avec tas</span>
+          <span><b>O(V²)</b> version avec matrice dense</span>
+          <span><b>tas</b> file de priorité des arêtes candidates</span>
+        </div>
         <div class="formula">\[ T=O(E\log V)\ \text{avec tas},\qquad O(V^2)\ \text{avec matrice dense} \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T vaut grand O de E log V avec un tas, ou grand O de V carré avec une matrice dense ».<br><strong>Comment ça marche :</strong> Prim fait grandir un arbre à partir d’un sommet en ajoutant toujours l’arête la plus légère qui sort de l’arbre. Avec un tas, chaque arête peut être examinée une fois et chaque insertion coûte log V ; avec une matrice, on balaie les V sommets à chaque étape.<br><strong>Exemple :</strong> Pour V = 1 000 et E = 5 000, la version tas est généralement meilleure ; pour un graphe presque complet, la matrice peut être compétitive.</p>
         <div class="demo">
           <div class="demo-card" data-demo="graph" data-mode="prim">
             <div class="demo-head"><div><h4>Prim animé depuis A</h4><p>Les arêtes vertes forment l’arbre ; l’arête jaune est la candidate courante.</p></div><span class="demo-badge">MST</span></div>
@@ -77,7 +100,17 @@ def prim(graph, start):
           <span class="pill">O(E log E)</span>
         </div>
         <p>Kruskal trie toutes les arêtes par poids croissant et les ajoute si elles ne créent pas de cycle. La détection de cycle utilise une structure <strong>Union-Find</strong> (DSU) avec compression de chemin et union par rang.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T</b> temps total</span>
+          <span><b>E</b> nombre d’arêtes</span>
+          <span><b>log E</b> coût du tri des arêtes</span>
+          <span><b>α(V)</b> inverse d’Ackermann, croissance quasi constante</span>
+          <span><b>DSU</b> structure union-find pour les composantes</span>
+          <span><b>O(E log E)</b> coût dominé par le tri</span>
+        </div>
         <div class="formula">\[ T=O(E\log E)\ \text{(tri)}+O(E\,\alpha(V))\ \text{(DSU)} = O(E\log E) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T vaut grand O de E log E pour le tri, plus grand O de E alpha de V pour le DSU, donc grand O de E log E ».<br><strong>Comment ça marche :</strong> Kruskal trie les arêtes par poids croissant, puis ajoute une arête si elle relie deux composantes différentes. La détection de cycle utilise un union-find, presque en O(1) amorti. Le tri O(E log E) domine.<br><strong>Exemple :</strong> Avec 1 000 000 d’arêtes, le tri en O(E log E) domine le union-find, dont le coût est presque linéaire.</p>
         <div class="demo">
           <div class="demo-card" data-demo="graph" data-mode="kruskal">
             <div class="demo-head"><div><h4>Kruskal animé</h4><p>Les arêtes acceptées sont vertes ; les rejets pour cycle sont signalés.</p></div><span class="demo-badge">Union-Find</span></div>
@@ -132,7 +165,19 @@ def kruskal(vertices, edges):
           </div>
         </div>
         <p class="lead">Dans un réseau de flot, chaque arête orientée a une capacité. On veut envoyer le maximum d’unités depuis une source \(s\) vers un puits \(t\), sans dépasser les capacités et en conservant le flot aux nœuds intermédiaires.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>f(u,v)</b> flot envoyé sur l’arête u→v</span>
+          <span><b>c(u,v)</b> capacité maximale de l’arête</span>
+          <span><b>u, v, w</b> sommets du réseau</span>
+          <span><b>s</b> source</span>
+          <span><b>t</b> puits</span>
+          <span><b>∀</b> pour tout</span>
+          <span><b>∉</b> n’appartient pas à</span>
+          <span><b>Σ</b> somme des flots entrants ou sortants</span>
+        </div>
         <div class="formula">\[ 0\le f(u,v)\le c(u,v),\qquad \sum_{u}f(u,v)=\sum_{w}f(v,w)\ \forall v\notin\{s,t\} \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « zéro est inférieur ou égal à f de u,v, qui est inférieur ou égal à c de u,v ; et pour tout sommet v différent de s et t, la somme des flots entrants égale la somme des flots sortants ».<br><strong>Comment ça marche :</strong> Le flot doit rester entre 0 et la capacité de chaque arête. Pour tout sommet interne, le flot entrant est égal au flot sortant : rien ne disparaît. Seules la source et le puits peuvent créer ou absorber du flot. On cherche à maximiser le flot de s vers t.<br><strong>Exemple :</strong> Si la source envoie 5 unités, un sommet interne reçoit 5 et en renvoie 5 ; le puits en reçoit finalement 5.</p>
         <p>La valeur du flot est \(\sum_{u} f(s,u)\). Le théorème <strong>max-flow min-cut</strong> affirme que le flot maximal est égal à la capacité minimale d’une coupe \(s\)–\(t\).</p>
 
         <div class="concept-grid">

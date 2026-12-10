@@ -7,7 +7,16 @@
           </div>
         </div>
         <p class="lead">Un plus court chemin minimise la somme des poids des arêtes entre une source et les autres sommets. Dijkstra est rapide avec des poids positifs ; Bellman-Ford accepte des poids négatifs et détecte les cycles négatifs.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>relâchement</b> nom de l’opération de mise à jour</span>
+          <span><b>d[v]</b> meilleure distance connue vers v</span>
+          <span><b>d[u]</b> meilleure distance connue vers u</span>
+          <span><b>w(u,v)</b> poids de l’arête u→v</span>
+          <span><b>min</b> choisit la plus petite valeur</span>
+        </div>
         <div class="formula">\[ \text{relâchement}:\quad d[v]=\min\left(d[v],\ d[u]+w(u,v)\right) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « d de v devient le minimum entre d de v et d de u plus w de u,v ».<br><strong>Comment ça marche :</strong> Si le chemin passant par u donne une distance plus courte que celle connue pour v, on remplace d[v]. C’est l’inégalité triangulaire : d[v] ≤ d[u] + w(u,v). Les algorithmes répètent ce test jusqu’à stabilité.<br><strong>Exemple :</strong> Si d[v] = 10, d[u] = 4 et w(u,v) = 5, alors la nouvelle valeur est min(10, 4 + 5) = 9.</p>
 
         <div class="table-wrap">
           <table>
@@ -26,7 +35,18 @@
           <span class="pill">poids ≥ 0</span>
         </div>
         <p>Dijkstra extrait à chaque étape le sommet non visité de distance provisoire minimale, puis relâche ses voisins. Une fois extrait, sa distance est définitive. C’est correct uniquement si tous les poids sont positifs ou nuls.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T</b> temps total</span>
+          <span><b>V</b> nombre de sommets</span>
+          <span><b>E</b> nombre d’arêtes</span>
+          <span><b>log V</b> coût logarithmique d’une opération sur tas</span>
+          <span><b>(V+E) log V</b> version avec tas</span>
+          <span><b>O(V²)</b> version avec tableau simple</span>
+          <span><b>tas</b> file de priorité</span>
+        </div>
         <div class="formula">\[ T=O((V+E)\log V)\ \text{avec un tas},\qquad O(V^2)\ \text{avec un tableau simple} \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T vaut grand O de V plus E, le tout fois log V, avec un tas ; ou grand O de V carré avec un tableau simple ».<br><strong>Comment ça marche :</strong> Avec un tas, chaque extraire-min et chaque mise à jour coûte O(log V), pour O((V+E) log V). Avec un tableau, on cherche le minimum par balayage, ce qui donne O(V²), parfois préférable quand le graphe est très dense.<br><strong>Exemple :</strong> Pour V = 1 000 et E = 5 000 : le tas donne environ 6 000 × log₂ 1 000 ≈ 60 000 opérations ; le tableau environ 1 000 000.</p>
         <div class="demo">
           <div class="demo-card" data-demo="graph" data-mode="dijkstra">
             <div class="demo-head"><div><h4>Dijkstra animé depuis A</h4><p>Les étiquettes sous les sommets sont les distances provisoires.</p></div><span class="demo-badge">relâchement</span></div>
@@ -79,7 +99,16 @@ def dijkstra(graph, source):
           <span class="pill">poids négatifs</span>
         </div>
         <p>Bellman-Ford relâche toutes les arêtes \(V-1\) fois. Après \(k\) passes, il connaît tous les plus courts chemins utilisant au plus \(k\) arêtes. Une \(V\)-ième passe qui améliore encore une distance révèle un cycle de poids négatif.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T</b> temps total</span>
+          <span><b>V</b> nombre de sommets, donc V−1 passes</span>
+          <span><b>E</b> nombre d’arêtes relâchées par passe</span>
+          <span><b>O(V·E)</b> produit du nombre de passes par le nombre d’arêtes</span>
+          <span><b>passe supplémentaire</b> test de cycle de poids négatif</span>
+        </div>
         <div class="formula">\[ T=O(V\cdot E),\qquad \text{détection de cycle négatif en une passe supplémentaire} \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T vaut grand O de V fois E ».<br><strong>Comment ça marche :</strong> On relâche toutes les arêtes V−1 fois : chaque passe coûte E, d’où O(V·E). Une passe supplémentaire détecte un cycle négatif : si une distance peut encore diminuer, un tel cycle existe.<br><strong>Exemple :</strong> Pour V = 100 sommets et E = 500 arêtes : V × E = 50 000 relâchements au total, répartis sur V−1 = 99 passes.</p>
         <div class="demo">
           <div class="demo-card" data-demo="graph" data-mode="bellman">
             <div class="demo-head"><div><h4>Bellman-Ford animé</h4><p>Chaque passe relâche les arêtes ; les distances se stabilisent progressivement.</p></div><span class="demo-badge">V−1 passes</span></div>

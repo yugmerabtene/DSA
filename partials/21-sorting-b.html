@@ -4,7 +4,18 @@
           <span class="pill">O(n log n) moyen</span>
         </div>
         <p>Quick Sort choisit un <strong>pivot</strong>, partitionne le tableau en éléments plus petits et plus grands, puis trie récursivement les deux côtés. Le pivot est alors à sa position définitive.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T(n)</b> temps total pour trier n éléments</span>
+          <span><b>T(k)</b> temps du sous-tableau gauche</span>
+          <span><b>T(n−k−1)</b> temps du sous-tableau droit</span>
+          <span><b>k</b> nombre d’éléments plus petits que le pivot</span>
+          <span><b>n−k−1</b> nombre d’éléments plus grands que le pivot</span>
+          <span><b>Θ(n)</b> coût linéaire du partitionnement</span>
+          <span><b>n</b> taille du sous-tableau courant</span>
+        </div>
         <div class="formula">\[ T(n)=T(k)+T(n-k-1)+\Theta(n) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T de n égale T de k plus T de n moins k moins 1 plus thêta de n ».<br><strong>Comment ça marche :</strong> Le pivot sépare les éléments en deux sous-tableaux, puis on trie chacun récursivement. Si les parts sont équilibrées, la profondeur est log n ; si le pivot est toujours extrême, la récursion devient une chaîne de n niveaux et le pire cas est O(n²).<br><strong>Exemple :</strong> Avec n = 8 et un pivot médian k = 3 : on trie deux sous-tableaux de 3 et 4 éléments, plus 8 comparaisons de partition.</p>
         <p>Si le pivot coupe équitablement : \(T(n)=2T(n/2)+\Theta(n)=\Theta(n\log n)\). Si le pivot est toujours le plus petit ou le plus grand : \(T(n)=T(n-1)+\Theta(n)=\Theta(n^2)\).</p>
         <div class="demo">
           <div class="demo-card" data-demo="array" data-mode="quick">
@@ -59,7 +70,16 @@
           <span class="pill">O(n + k)</span>
         </div>
         <p>Counting Sort ne compare pas les éléments. Il compte les occurrences de chaque valeur entière entre \(0\) et \(k\), calcule des positions cumulées, puis reconstruit le tableau. Le parcours arrière préserve la stabilité.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T(n,k)</b> temps en fonction de n et k</span>
+          <span><b>S(n,k)</b> espace supplémentaire</span>
+          <span><b>n</b> nombre d’éléments à trier</span>
+          <span><b>k</b> nombre de valeurs possibles, de 0 à k−1</span>
+          <span><b>Θ(n+k)</b> coût linéaire en n et en k</span>
+        </div>
         <div class="formula">\[ T(n,k)=\Theta(n+k),\qquad S(n,k)=\Theta(n+k) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T de n,k et S de n,k valent thêta de n plus k ».<br><strong>Comment ça marche :</strong> On compte les occurrences de chaque valeur, on calcule des positions cumulées, puis on reconstruit le tableau. Les trois parcours coûtent n+k, d’où Θ(n+k) ; le tri est stable.<br><strong>Exemple :</strong> Pour 1 000 scores compris entre 0 et 100 : n + k = 1 000 + 101 = 1 101 opérations environ.</p>
         <div class="demo">
           <div class="demo-card" data-demo="bucket" data-mode="counting">
             <div class="demo-head"><div><h4>Counting Sort animé</h4><p>Compteurs, positions cumulées et reconstruction stable.</p></div><span class="demo-badge">O(n+k)</span></div>
@@ -113,7 +133,17 @@
           <span class="pill">O(d(n+b))</span>
         </div>
         <p>Radix Sort trie chiffre par chiffre, du moins significatif au plus significatif (LSD). Chaque passage utilise un tri stable par comptage dans une base \(b\) (souvent 10).</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T(n)</b> temps total</span>
+          <span><b>d</b> nombre de chiffres, donc de passes</span>
+          <span><b>n</b> nombre d’éléments</span>
+          <span><b>b</b> base de numération, ici 10</span>
+          <span><b>Θ(n+b)</b> coût d’une passe de Counting Sort</span>
+          <span><b>d ×</b> multiplication par le nombre de passes</span>
+        </div>
         <div class="formula">\[ T(n)=d \times \Theta(n+b),\qquad d=\text{nombre de chiffres} \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T de n égale d fois thêta de n plus b ».<br><strong>Comment ça marche :</strong> Chaque passe trie les nombres selon un chiffre avec Counting Sort. Il y a d passes, chacune en Θ(n+b), donc Θ(d(n+b)). Si d reste borné, le tri est linéaire en n.<br><strong>Exemple :</strong> Pour trier 1 000 nombres en base 10, d = 4 chiffres ; chaque passe coûte thêta de n plus 10.</p>
         <div class="demo">
           <div class="demo-card" data-demo="bucket" data-mode="radix">
             <div class="demo-head"><div><h4>Radix Sort animé</h4><p>Unités, dizaines, centaines : les seaux sont relus dans l’ordre.</p></div><span class="demo-badge">LSD</span></div>
@@ -164,7 +194,17 @@
           <span class="pill">O(n log n) garanti</span>
         </div>
         <p>Merge Sort divise le tableau en deux moitiés, trie chaque moitié, puis fusionne les deux listes triées. La fusion compare les têtes et choisit la plus petite, ce qui garantit un temps \(O(n\log n)\) même dans le pire cas.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T(n)</b> temps total</span>
+          <span><b>2T(n/2)</b> deux sous-problèmes de taille n/2</span>
+          <span><b>n/2</b> taille de chaque moitié</span>
+          <span><b>Θ(n)</b> coût de la fusion des deux moitiés</span>
+          <span><b>Θ(n log n)</b> résultat de la récurrence</span>
+          <span><b>log n</b> nombre de niveaux de division</span>
+        </div>
         <div class="formula">\[ T(n)=2T\!\left(\frac{n}{2}\right)+\Theta(n)=\Theta(n\log n) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T de n égale deux T de n sur deux plus thêta de n, donc thêta de n log n ».<br><strong>Comment ça marche :</strong> On divise le tableau en deux jusqu’à obtenir des cases seules. Chaque niveau fusionne au total n éléments, et il y a log n niveaux : le coût est donc n × log n.<br><strong>Exemple :</strong> Pour n = 8 : 3 niveaux de fusion, chacun coûtant 8 opérations, soit 24 = 8 × log₂ 8.</p>
         <div class="demo">
           <div class="demo-card" data-demo="array" data-mode="merge">
             <div class="demo-head"><div><h4>Merge Sort animé</h4><p>Division, comparaison des têtes, écriture dans le tableau fusionné.</p></div><span class="demo-badge">stable</span></div>

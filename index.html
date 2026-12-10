@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DSA Lab — Cours complet d’algorithmique et structures de données</title>
+  <title>DSA — Cours complet d’algorithmique et structures de données</title>
   <meta name="description" content="Cours interactif complet de DSA : tableaux, tris, recherches, listes, piles, files, hachage, arbres, graphes, plus courts chemins, arbres couvrants et flot maximal. Animations, formules LaTeX, code Python et complexités.">
   <meta name="theme-color" content="#060a13">
-  <meta property="og:title" content="DSA Lab — Cours complet et interactif">
+  <meta property="og:title" content="DSA — Cours complet et interactif">
   <meta property="og:description" content="Tout le programme DSA avec animations, complexités, formules et code Python.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,9 +24,9 @@
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="DSA Lab, retour en haut">
+    <a class="brand" href="#top" aria-label="DSA, retour en haut">
       <span class="brand-mark" aria-hidden="true">Ds</span>
-      <span class="brand-text">DSA <span>Lab</span></span>
+      <span class="brand-text">DSA</span>
     </a>
     <div class="topbar-actions">
       <a class="ghost-link" href="https://github.com/yugmerabtene/DSA" target="_blank" rel="noopener">GitHub</a>
@@ -107,7 +107,7 @@
         </nav>
         <div class="sidebar-foot">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>13 chapitres · 28 animations</span>
+          <span>13 chapitres · 29 animations</span>
         </div>
       </div>
     </aside>
@@ -116,7 +116,7 @@
       <section class="hero reveal">
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="hero-copy">
-          <span class="eyebrow">Cours interactif · niveau débutant à avancé</span>
+          <span class="eyebrow">Cours DSA</span>
           <h1>Comprendre le DSA<br><span class="gradient-text">en le voyant bouger.</span></h1>
           <p class="hero-lead">Tout le programme <strong>Data Structures & Algorithms</strong> : tableaux, tris, recherches, listes, piles, files, hachage, arbres, graphes, plus courts chemins, arbres couvrants et flot maximal. Chaque algorithme est expliqué, animé, codé en Python et accompagné de sa complexité exacte.</p>
           <div class="hero-actions">
@@ -125,7 +125,7 @@
           </div>
           <div class="hero-stats">
             <div class="stat"><strong>13</strong><span>chapitres</span></div>
-            <div class="stat"><strong>28</strong><span>animations</span></div>
+            <div class="stat"><strong>29</strong><span>animations</span></div>
             <div class="stat"><strong>40+</strong><span>formules</span></div>
             <div class="stat"><strong>100%</strong><span>Python</span></div>
           </div>
@@ -158,7 +158,7 @@
       <div class="intro-grid">
         <article class="mini-card reveal">
           <span class="mini-icon" aria-hidden="true">▶</span>
-          <h3>28 animations pilotables</h3>
+          <h3>29 animations pilotables</h3>
           <p>Lecture, pause, pas à pas, vitesse réglable et nouvelles données aléatoires.</p>
         </article>
         <article class="mini-card reveal">
@@ -181,6 +181,20 @@
       <div class="callout reveal">
         <strong>Comment lire ce cours :</strong> chaque section suit le même rythme — intuition, formule, animation, code, complexité, cas d’usage. Les formules sont rendues avec KaTeX et les blocs de code avec Prism. Le site fonctionne sans build ni framework : HTML, CSS et JavaScript natifs.
       </div>
+
+      <div class="formula-glossary reveal">
+        <span class="eyebrow">Notation</span>
+        <h3>Comment lire les formules</h3>
+        <p>Avant chaque formule complète, une décomposition nomme ses symboles ; juste après, sa lecture textuelle, le mécanisme et un exemple concret. Les formules courtes en ligne réutilisent ce lexique, et les plus importantes sont accompagnées d’une lecture et d’un exemple. Voici les notations communes à tout le cours.</p>
+        <div class="concept-grid">
+          <div class="concept-card"><h4>T(n) et S(n)</h4><p><strong>T</strong> = temps ou nombre d’opérations ; <strong>S</strong> = espace mémoire. La lettre entre parenthèses est la taille d’entrée.</p></div>
+          <div class="concept-card"><h4>n, V, E</h4><p><strong>n</strong> = taille d’une collection ; <strong>V</strong> = nombre de sommets ; <strong>E</strong> = nombre d’arêtes.</p></div>
+          <div class="concept-card"><h4>O, Ω, Θ</h4><p><strong>O</strong> = borne supérieure ; <strong>Ω</strong> = borne inférieure ; <strong>Θ</strong> = borne exacte, quand les deux se rejoignent.</p></div>
+          <div class="concept-card"><h4>log</h4><p><strong>log n</strong> = logarithme de n, en base 2 sauf mention contraire. C’est le nombre de fois qu’on peut diviser n par 2.</p></div>
+          <div class="concept-card"><h4>Σ, ⌊ ⌋, ∞</h4><p><strong>Σ</strong> = somme ; <strong>⌊x⌋</strong> = arrondi vers le bas ; <strong>∞</strong> = infini, souvent une distance inconnue.</p></div>
+          <div class="concept-card"><h4>c et n₀</h4><p><strong>c</strong> = constante positive ; <strong>n₀</strong> = seuil à partir duquel une inégalité asymptotique devient vraie.</p></div>
+        </div>
+      </div>
       <section class="chapter reveal" id="arrays">
         <div class="chapter-head">
           <span class="chapter-number">01</span>
@@ -195,7 +209,15 @@
           <div>
             <h3>Index et adresse mémoire</h3>
             <p>Si le premier élément commence à l’adresse \(base\) et que chaque case occupe \(s\) octets, l’adresse de l’élément d’indice \(i\) est :</p>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>adresse(i)</b> position mémoire de la case i</span>
+              <span><b>base</b> adresse de la première case</span>
+              <span><b>i</b> indice de la case</span>
+              <span><b>s</b> taille d’un élément en octets</span>
+            </div>
             <div class="formula">\[ \text{adresse}(i) = base + i \times s \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « adresse de i égale base plus i fois s ».<br><strong>Comment ça marche :</strong> Chaque case occupe s octets contigus. On part de base, puis on saute i cases de s octets : une multiplication et une addition suffisent, donc l’accès est en O(1).<br><strong>Exemple :</strong> Avec base = 1 000, i = 3 et s = 4 octets : adresse = 1 000 + 3 × 4 = 1 012.</p>
             <p>Ce calcul est en \(O(1)\). En revanche, insérer ou supprimer au milieu oblige à décaler les éléments suivants, donc coûte \(O(n)\) dans le pire cas.</p>
             <div class="callout"><strong>À retenir :</strong> accès \(O(1)\), recherche linéaire \(O(n)\), insertion/suppression en fin amortie \(O(1)\), insertion/suppression au milieu \(O(n)\).</div>
           </div>
@@ -269,7 +291,15 @@ moyenne = total / len(notes)</code></pre>
           <div>
             <h3>Tableaux 2D</h3>
             <p>Un tableau 2D est un tableau de lignes. Pour \(R\) lignes et \(C\) colonnes, l’élément \((i,j)\) est à l’indice linéaire :</p>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>index</b> position dans le tableau à une dimension</span>
+              <span><b>i</b> numéro de ligne</span>
+              <span><b>j</b> numéro de colonne</span>
+              <span><b>C</b> nombre de colonnes</span>
+            </div>
             <div class="formula">\[ \text{index} = i \times C + j \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « index égale i fois C plus j ».<br><strong>Comment ça marche :</strong> On range les lignes les unes après les autres : chaque ligne complète contient C cases. La ligne i commence donc à i × C, et la colonne j ajoute j.<br><strong>Exemple :</strong> Pour une matrice de 5 colonnes (C = 5), la case ligne 2, colonne 3 donne index = 2 × 5 + 3 = 13.</p>
             <p>Parcourir une matrice coûte \(O(R \times C)\). Les matrices creuses (beaucoup de zéros) gagnent souvent à être stockées autrement.</p>
             <div class="note-card"><h4>Piège classique</h4><p>En Python, <code>[[0] * C] * R</code> crée \(R\) références vers la même ligne. Utilisez <code>[[0] * C for _ in range(R)]</code>.</p></div>
           </div>
@@ -294,7 +324,7 @@ moyenne = total / len(notes)</code></pre>
         <p class="lead">Trier, c’est réorganiser une collection selon un ordre. Le choix du tri dépend de la taille des données, du besoin de stabilité, de la mémoire disponible et du fait que les données soient déjà presque triées.</p>
 
         <div class="concept-grid">
-          <div class="concept-card"><h4>Comparaison</h4><p>Le tri compare des paires d’éléments. La borne inférieure des tris par comparaison est \(\Omega(n\log n)\).</p></div>
+          <div class="concept-card"><h4>Comparaison</h4><p>Le tri compare des paires d’éléments. La borne inférieure des tris par comparaison est \(\Omega(n\log n)\), lue « oméga de n log n » : le nombre de comparaisons croît au moins aussi vite que \(n\log_2 n\). <span class="formula-inline-example"><strong>Exemple :</strong> pour \(n=1\,024\), \(n\log_2 n=10\,240\) : aucun tri par comparaison ne peut garantir un nombre de comparaisons très inférieur à cet ordre.</span></p></div>
           <div class="concept-card"><h4>Stable</h4><p>Deux éléments égaux gardent leur ordre relatif. Important pour trier par plusieurs critères.</p></div>
           <div class="concept-card"><h4>En place</h4><p>Le tri utilise \(O(1)\) ou \(O(\log n)\) mémoire supplémentaire, hors tableau d’entrée.</p></div>
           <div class="concept-card"><h4>Adaptatif</h4><p>Le temps s’améliore si le tableau est déjà partiellement trié.</p></div>
@@ -323,7 +353,18 @@ moyenne = total / len(notes)</code></pre>
           <span class="pill">O(n²) pire</span>
         </div>
         <p>Bubble Sort compare deux voisins et les échange s’ils sont dans le mauvais ordre. Après chaque passage, le plus grand élément restant « remonte » à la fin, comme une bulle.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T(n)</b> nombre total de comparaisons</span>
+          <span><b>n</b> nombre d’éléments</span>
+          <span><b>i</b> numéro de passe, de 1 à n−1</span>
+          <span><b>n−i</b> comparaisons effectuées pendant la passe i</span>
+          <span><b>Σ</b> somme de toutes les passes</span>
+          <span><b>n(n−1)/2</b> résultat de la somme</span>
+          <span><b>O(n²)</b> borne asymptotique</span>
+        </div>
         <div class="formula">\[ T(n)=\sum_{i=1}^{n-1}(n-i)=\frac{n(n-1)}{2}=O(n^2) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T de n égale la somme, pour i de 1 à n moins 1, de n moins i ; cette somme vaut n fois n moins 1 sur 2, donc grand O de n carré ».<br><strong>Comment ça marche :</strong> La première passe fait n−1 comparaisons, la suivante n−2, puis n−3, etc. La somme 1+2+…+(n−1) vaut n(n−1)/2 ; le terme n² domine, d’où O(n²).<br><strong>Exemple :</strong> Pour n = 5 : 4 + 3 + 2 + 1 = 10 comparaisons, et 5 × 4 / 2 = 10.</p>
         <div class="demo">
           <div class="demo-card" data-demo="array" data-mode="bubble">
             <div class="demo-head"><div><h4>Bubble Sort animé</h4><p>Les cases jaunes sont comparées, les rouges échangées, les vertes triées.</p></div><span class="demo-badge">O(n²)</span></div>
@@ -373,7 +414,18 @@ moyenne = total / len(notes)</code></pre>
           <span class="pill">O(n²)</span>
         </div>
         <p>À chaque position \(i\), on cherche le minimum de la partie non triée et on l’échange avec \(a[i]\). Le nombre d’échanges est au plus \(n-1\), ce qui est utile quand écrire est coûteux.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T(n)</b> nombre total de comparaisons</span>
+          <span><b>n</b> nombre d’éléments</span>
+          <span><b>i</b> position courante, de 0 à n−2</span>
+          <span><b>n−i−1</b> comparaisons pour trouver le minimum de la zone non triée</span>
+          <span><b>Σ</b> somme des comparaisons</span>
+          <span><b>n(n−1)/2</b> résultat de la somme</span>
+          <span><b>O(n²)</b> borne asymptotique</span>
+        </div>
         <div class="formula">\[ T(n)=\sum_{i=0}^{n-2}(n-i-1)=\frac{n(n-1)}{2}=O(n^2) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T de n égale la somme, pour i de 0 à n moins 2, de n moins i moins 1, soit n fois n moins 1 sur 2, donc grand O de n carré ».<br><strong>Comment ça marche :</strong> À chaque position i, on cherche le minimum parmi les n−i−1 éléments restants. On additionne ces recherches : la somme vaut encore n(n−1)/2, donc O(n²).<br><strong>Exemple :</strong> Pour n = 6 : 5 + 4 + 3 + 2 + 1 = 15 comparaisons, soit 6 × 5 / 2.</p>
         <div class="demo">
           <div class="demo-card" data-demo="array" data-mode="selection">
             <div class="demo-head"><div><h4>Selection Sort animé</h4><p>Le candidat minimum est vert, la comparaison jaune, l’échange rouge.</p></div><span class="demo-badge">O(n²)</span></div>
@@ -420,7 +472,17 @@ moyenne = total / len(notes)</code></pre>
           <span class="pill">O(n) → O(n²)</span>
         </div>
         <p>On construit une zone triée à gauche. Chaque nouvel élément est inséré à sa place en décalant les plus grands vers la droite. C’est la façon dont on trie des cartes dans la main.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T_meilleur(n)</b> temps dans le meilleur cas</span>
+          <span><b>T_pire(n)</b> temps dans le pire cas</span>
+          <span><b>n</b> nombre d’éléments</span>
+          <span><b>n−1</b> comparaisons si le tableau est déjà trié</span>
+          <span><b>n(n−1)/2</b> comparaisons si le tableau est inversé</span>
+          <span><b>O(n²)</b> borne du pire cas</span>
+        </div>
         <div class="formula">\[ T_{\text{meilleur}}(n)=n-1,\qquad T_{\text{pire}}(n)=\frac{n(n-1)}{2}=O(n^2) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T meilleur de n égale n moins 1 ; T pire de n égale n fois n moins 1 sur 2, donc grand O de n carré ».<br><strong>Comment ça marche :</strong> Si le tableau est déjà trié, chaque nouvel élément reste en place : une comparaison par élément, soit n−1. S’il est inversé, il faut décaler 1+2+…+(n−1) éléments, d’où O(n²).<br><strong>Exemple :</strong> Pour n = 5 : 4 comparaisons si le tableau est trié, 10 dans le pire cas.</p>
         <div class="demo">
           <div class="demo-card" data-demo="array" data-mode="insertion">
             <div class="demo-head"><div><h4>Insertion Sort animé</h4><p>La clé est encadrée, les éléments plus grands sont décalés.</p></div><span class="demo-badge">adaptatif</span></div>
@@ -467,7 +529,18 @@ moyenne = total / len(notes)</code></pre>
           <span class="pill">O(n log n) moyen</span>
         </div>
         <p>Quick Sort choisit un <strong>pivot</strong>, partitionne le tableau en éléments plus petits et plus grands, puis trie récursivement les deux côtés. Le pivot est alors à sa position définitive.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T(n)</b> temps total pour trier n éléments</span>
+          <span><b>T(k)</b> temps du sous-tableau gauche</span>
+          <span><b>T(n−k−1)</b> temps du sous-tableau droit</span>
+          <span><b>k</b> nombre d’éléments plus petits que le pivot</span>
+          <span><b>n−k−1</b> nombre d’éléments plus grands que le pivot</span>
+          <span><b>Θ(n)</b> coût linéaire du partitionnement</span>
+          <span><b>n</b> taille du sous-tableau courant</span>
+        </div>
         <div class="formula">\[ T(n)=T(k)+T(n-k-1)+\Theta(n) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T de n égale T de k plus T de n moins k moins 1 plus thêta de n ».<br><strong>Comment ça marche :</strong> Le pivot sépare les éléments en deux sous-tableaux, puis on trie chacun récursivement. Si les parts sont équilibrées, la profondeur est log n ; si le pivot est toujours extrême, la récursion devient une chaîne de n niveaux et le pire cas est O(n²).<br><strong>Exemple :</strong> Avec n = 8 et un pivot médian k = 3 : on trie deux sous-tableaux de 3 et 4 éléments, plus 8 comparaisons de partition.</p>
         <p>Si le pivot coupe équitablement : \(T(n)=2T(n/2)+\Theta(n)=\Theta(n\log n)\). Si le pivot est toujours le plus petit ou le plus grand : \(T(n)=T(n-1)+\Theta(n)=\Theta(n^2)\).</p>
         <div class="demo">
           <div class="demo-card" data-demo="array" data-mode="quick">
@@ -522,7 +595,16 @@ moyenne = total / len(notes)</code></pre>
           <span class="pill">O(n + k)</span>
         </div>
         <p>Counting Sort ne compare pas les éléments. Il compte les occurrences de chaque valeur entière entre \(0\) et \(k\), calcule des positions cumulées, puis reconstruit le tableau. Le parcours arrière préserve la stabilité.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T(n,k)</b> temps en fonction de n et k</span>
+          <span><b>S(n,k)</b> espace supplémentaire</span>
+          <span><b>n</b> nombre d’éléments à trier</span>
+          <span><b>k</b> nombre de valeurs possibles, de 0 à k−1</span>
+          <span><b>Θ(n+k)</b> coût linéaire en n et en k</span>
+        </div>
         <div class="formula">\[ T(n,k)=\Theta(n+k),\qquad S(n,k)=\Theta(n+k) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T de n,k et S de n,k valent thêta de n plus k ».<br><strong>Comment ça marche :</strong> On compte les occurrences de chaque valeur, on calcule des positions cumulées, puis on reconstruit le tableau. Les trois parcours coûtent n+k, d’où Θ(n+k) ; le tri est stable.<br><strong>Exemple :</strong> Pour 1 000 scores compris entre 0 et 100 : n + k = 1 000 + 101 = 1 101 opérations environ.</p>
         <div class="demo">
           <div class="demo-card" data-demo="bucket" data-mode="counting">
             <div class="demo-head"><div><h4>Counting Sort animé</h4><p>Compteurs, positions cumulées et reconstruction stable.</p></div><span class="demo-badge">O(n+k)</span></div>
@@ -576,7 +658,17 @@ moyenne = total / len(notes)</code></pre>
           <span class="pill">O(d(n+b))</span>
         </div>
         <p>Radix Sort trie chiffre par chiffre, du moins significatif au plus significatif (LSD). Chaque passage utilise un tri stable par comptage dans une base \(b\) (souvent 10).</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T(n)</b> temps total</span>
+          <span><b>d</b> nombre de chiffres, donc de passes</span>
+          <span><b>n</b> nombre d’éléments</span>
+          <span><b>b</b> base de numération, ici 10</span>
+          <span><b>Θ(n+b)</b> coût d’une passe de Counting Sort</span>
+          <span><b>d ×</b> multiplication par le nombre de passes</span>
+        </div>
         <div class="formula">\[ T(n)=d \times \Theta(n+b),\qquad d=\text{nombre de chiffres} \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T de n égale d fois thêta de n plus b ».<br><strong>Comment ça marche :</strong> Chaque passe trie les nombres selon un chiffre avec Counting Sort. Il y a d passes, chacune en Θ(n+b), donc Θ(d(n+b)). Si d reste borné, le tri est linéaire en n.<br><strong>Exemple :</strong> Pour trier 1 000 nombres en base 10, d = 4 chiffres ; chaque passe coûte thêta de n plus 10.</p>
         <div class="demo">
           <div class="demo-card" data-demo="bucket" data-mode="radix">
             <div class="demo-head"><div><h4>Radix Sort animé</h4><p>Unités, dizaines, centaines : les seaux sont relus dans l’ordre.</p></div><span class="demo-badge">LSD</span></div>
@@ -627,7 +719,17 @@ moyenne = total / len(notes)</code></pre>
           <span class="pill">O(n log n) garanti</span>
         </div>
         <p>Merge Sort divise le tableau en deux moitiés, trie chaque moitié, puis fusionne les deux listes triées. La fusion compare les têtes et choisit la plus petite, ce qui garantit un temps \(O(n\log n)\) même dans le pire cas.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T(n)</b> temps total</span>
+          <span><b>2T(n/2)</b> deux sous-problèmes de taille n/2</span>
+          <span><b>n/2</b> taille de chaque moitié</span>
+          <span><b>Θ(n)</b> coût de la fusion des deux moitiés</span>
+          <span><b>Θ(n log n)</b> résultat de la récurrence</span>
+          <span><b>log n</b> nombre de niveaux de division</span>
+        </div>
         <div class="formula">\[ T(n)=2T\!\left(\frac{n}{2}\right)+\Theta(n)=\Theta(n\log n) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T de n égale deux T de n sur deux plus thêta de n, donc thêta de n log n ».<br><strong>Comment ça marche :</strong> On divise le tableau en deux jusqu’à obtenir des cases seules. Chaque niveau fusionne au total n éléments, et il y a log n niveaux : le coût est donc n × log n.<br><strong>Exemple :</strong> Pour n = 8 : 3 niveaux de fusion, chacun coûtant 8 opérations, soit 24 = 8 × log₂ 8.</p>
         <div class="demo">
           <div class="demo-card" data-demo="array" data-mode="merge">
             <div class="demo-head"><div><h4>Merge Sort animé</h4><p>Division, comparaison des têtes, écriture dans le tableau fusionné.</p></div><span class="demo-badge">stable</span></div>
@@ -703,7 +805,16 @@ def merge_sort(a):
           <span class="pill">O(n)</span>
         </div>
         <p>On parcourt le tableau de gauche à droite jusqu’à trouver la cible ou atteindre la fin. C’est la seule option si les données ne sont pas triées et qu’on ne peut pas les réorganiser.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T(n)</b> temps dans le pire cas</span>
+          <span><b>S(n)</b> espace supplémentaire</span>
+          <span><b>n</b> nombre d’éléments</span>
+          <span><b>Θ(n)</b> parcours de tous les éléments</span>
+          <span><b>O(1)</b> espace constant</span>
+        </div>
         <div class="formula">\[ T(n)=\Theta(n) \text{ dans le pire cas},\qquad S(n)=O(1) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T de n égale thêta de n dans le pire cas ; S de n égale grand O de 1 ».<br><strong>Comment ça marche :</strong> Dans le pire cas, la cible est absente ou en dernière position : on examine les n cases. Seules quelques variables sont utilisées, donc l’espace reste O(1).<br><strong>Exemple :</strong> Chercher une cible absente dans 200 000 éléments examine les 200 000 cases, avec seulement quelques variables en mémoire.</p>
         <div class="demo">
           <div class="demo-card" data-demo="array" data-mode="linear">
             <div class="demo-head"><div><h4>Recherche linéaire animée</h4><p>Chaque case examinée devient jaune ; la cible trouvée devient verte.</p></div><span class="demo-badge">O(n)</span></div>
@@ -747,7 +858,17 @@ def merge_sort(a):
           <span class="pill">O(log n)</span>
         </div>
         <p>Dans un tableau trié, on compare la cible à l’élément du milieu. Si la cible est plus petite, elle ne peut être qu’à gauche ; si elle est plus grande, qu’à droite. On divise l’espace de recherche par deux à chaque étape.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T(n)</b> temps total pour une entrée de taille n</span>
+          <span><b>T(n/2)</b> temps du seul sous-problème conservé</span>
+          <span><b>n/2</b> taille de la moitié restante</span>
+          <span><b>O(1)</b> calcul du milieu et comparaison</span>
+          <span><b>log₂ n</b> nombre de divisions par 2 avant d’atteindre 1</span>
+          <span><b>Θ(log₂ n)</b> borne exacte</span>
+        </div>
         <div class="formula">\[ T(n)=T\!\left(\frac{n}{2}\right)+O(1)=\Theta(\log_2 n) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T de n égale T de n sur deux plus grand O de 1, donc thêta de log base 2 de n ».<br><strong>Comment ça marche :</strong> Chaque comparaison élimine la moitié des cases : n devient n/2, puis n/4, etc. Il faut environ log₂ n étapes pour arriver à une seule case. Chaque étape coûte O(1), donc T(n)=Θ(log₂ n).<br><strong>Exemple :</strong> Pour n = 1 024 : 1 024 → 512 → 256 → … → 1, soit 11 niveaux = log₂ 1 024 + 1.</p>
         <div class="demo">
           <div class="demo-card" data-demo="array" data-mode="binary">
             <div class="demo-head"><div><h4>Recherche binaire animée</h4><p>Les pointeurs low, mid et high rendent la réduction visible.</p></div><span class="demo-badge">O(log n)</span></div>
@@ -760,6 +881,21 @@ def merge_sort(a):
               <button type="button" data-action="next">→</button>
               <button type="button" data-action="shuffle">Nouvelle donnée</button>
               <label class="demo-speed">Vitesse <input type="range" data-speed min="220" max="1400" value="1000"></label>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="demo">
+          <div class="demo-card" data-demo="recurrence">
+            <div class="demo-head"><div><h4>Décomposer la récurrence</h4><p>Chaque niveau divise la taille par deux. Comptez les niveaux pour retrouver Θ(log n).</p></div><span class="demo-badge">Θ(log n)</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Choisissez n, puis lancez la lecture.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" class="primary" data-action="play">Lecture</button>
+              <button type="button" data-action="next">→</button>
+              <label class="demo-speed">n = <input type="range" data-size min="8" max="1024" step="8" value="64"> <output data-size-value>64</output></label>
             </div>
             <div class="demo-progress"><span data-progress></span></div>
           </div>
@@ -1005,7 +1141,16 @@ class LinkedList:
           <div>
             <h3>File circulaire</h3>
             <p>Avec un tableau fixe, une file naïve « avance » et gaspille les cases libérées à l’avant. Une file circulaire réutilise ces cases modulo la capacité \(C\) :</p>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>rear</b> indice de la prochaine insertion</span>
+              <span><b>front</b> indice du premier élément</span>
+              <span><b>taille</b> nombre d’éléments actuellement stockés</span>
+              <span><b>C</b> capacité du tableau circulaire</span>
+              <span><b>mod C</b> reste de la division par C, pour boucler</span>
+            </div>
             <div class="formula">\[ rear = (front + taille) \bmod C \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « rear égale front plus taille, modulo C ».<br><strong>Comment ça marche :</strong> Au lieu de décaler tous les éléments quand on retire le premier, on avance front et rear. Le modulo C ramène les indices à 0 après la dernière case. L’insertion et le retrait coûtent O(1).<br><strong>Exemple :</strong> Avec C = 8, front = 6 et taille = 3 : rear = (6 + 3) mod 8 = 1.</p>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>Opération</th><th>Temps</th><th>Description</th></tr></thead>
@@ -1059,7 +1204,17 @@ class Queue:
         </div>
         <p class="lead">Une table de hachage transforme une clé en indice avec une fonction de hachage, puis stocke la valeur dans un seau. En moyenne, l’insertion, la recherche et la suppression sont en \(O(1)\). Le pire cas reste \(O(n)\) si toutes les clés tombent dans le même seau.</p>
 
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>h(k)</b> indice du seau pour la clé k</span>
+          <span><b>k</b> clé stockée</span>
+          <span><b>m</b> nombre de seaux</span>
+          <span><b>mod m</b> reste de la division par m, entre 0 et m−1</span>
+          <span><b>α</b> facteur de charge</span>
+          <span><b>n</b> nombre d’éléments stockés</span>
+        </div>
         <div class="formula">\[ h(k)=k \bmod m,\qquad \alpha=\frac{n}{m} \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « h de k égale k modulo m ; alpha égale n sur m ».<br><strong>Comment ça marche :</strong> La fonction de hachage transforme une clé en indice de seau. Le facteur α = n/m mesure le remplissage moyen : plus α grandit, plus les collisions sont probables et plus les chaînes s’allongent.<br><strong>Exemple :</strong> Avec k = 23 et m = 7 : h(23) = 2. Avec n = 70 éléments et m = 10 seaux : alpha = 7.</p>
         <p>\(\alpha\) est le <strong>facteur de charge</strong> : nombre d’éléments divisé par nombre de seaux. Un \(\alpha\) proche de 1 augmente les collisions ; on redimensionne souvent quand \(\alpha > 0{,}75\).</p>
 
         <div class="two-col">
@@ -1183,7 +1338,16 @@ assert 2 in vus</code></pre>
                 </tbody>
               </table>
             </div>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>d</b> profondeur d’un niveau, la racine étant à 0</span>
+              <span><b>2^d</b> nombre maximal de nœuds à la profondeur d</span>
+              <span><b>h</b> hauteur de l’arbre</span>
+              <span><b>2^(h+1)−1</b> nombre maximal total de nœuds</span>
+              <span><b>max nœuds</b> libellé des deux formules</span>
+            </div>
             <div class="formula">\[ \text{max nœuds à la profondeur } d = 2^d,\qquad \text{max nœuds d’un arbre de hauteur } h = 2^{h+1}-1 \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « le maximum de nœuds à la profondeur d est 2 puissance d ; le maximum pour un arbre de hauteur h est 2 puissance h plus 1, moins 1 ».<br><strong>Comment ça marche :</strong> À chaque niveau, chaque nœud peut avoir deux enfants : le nombre maximal de nœuds double donc à chaque niveau. La somme 1+2+4+…+2^h vaut 2^(h+1)−1.<br><strong>Exemple :</strong> Pour h = 3 : 1 + 2 + 4 + 8 = 15 nœuds, et 2⁴ − 1 = 15.</p>
             <p>Un arbre binaire de \(n\) nœuds a une hauteur minimale en \(\lfloor \log_2 n \rfloor\) et une hauteur maximale en \(n-1\).</p>
           </div>
           <div class="tree-array-diagram">
@@ -1197,7 +1361,17 @@ assert 2 in vus</code></pre>
               <div class="ta-node">14<small>5</small></div>
               <div class="ta-node">—<small>6</small></div>
             </div>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>i</b> indice du nœud dans le tableau, à partir de 0</span>
+              <span><b>gauche(i)</b> indice de l’enfant gauche</span>
+              <span><b>droite(i)</b> indice de l’enfant droit</span>
+              <span><b>parent(i)</b> indice du parent</span>
+              <span><b>2i+1, 2i+2</b> formules des enfants</span>
+              <span><b>⌊(i−1)/2⌋</b> arrondi vers le bas pour le parent</span>
+            </div>
             <div class="formula" style="margin-bottom:0">\[ \text{gauche}(i)=2i+1,\qquad \text{droite}(i)=2i+2,\qquad \text{parent}(i)=\left\lfloor\frac{i-1}{2}\right\rfloor \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « gauche de i égale 2i plus 1 ; droite de i égale 2i plus 2 ; parent de i égale le plancher de i moins 1 sur 2 ».<br><strong>Comment ça marche :</strong> Un arbre binaire complet se range dans un tableau sans pointeurs : les enfants de i sont en 2i+1 et 2i+2, et son parent est en (i−1)/2 arrondi vers le bas. Ces calculs sont en O(1).<br><strong>Exemple :</strong> Pour i = 3 : enfant gauche 7, enfant droit 8, parent 1.</p>
           </div>
         </div>
 
@@ -1280,7 +1454,18 @@ def postorder(node):
           <span class="pill">O(h)</span>
         </div>
         <p>Dans un BST, pour chaque nœud : toutes les valeurs du sous-arbre gauche sont plus petites, et toutes celles du sous-arbre droit sont plus grandes. La recherche suit donc un seul chemin, comme une recherche binaire mais avec des pointeurs.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>gauche</b> toutes les clés du sous-arbre gauche</span>
+          <span><b>racine</b> clé du nœud courant</span>
+          <span><b>droite</b> toutes les clés du sous-arbre droit</span>
+          <span><b>T_search(n)</b> temps de recherche</span>
+          <span><b>n</b> nombre de nœuds</span>
+          <span><b>h</b> hauteur de l’arbre</span>
+          <span><b>O(h)</b> coût proportionnel à la hauteur</span>
+        </div>
         <div class="formula">\[ \text{gauche} &lt; \text{racine} &lt; \text{droite},\qquad T_{\text{search}}(n)=O(h) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « gauche plus petit que racine plus petite que droite ; T recherche de n égale grand O de h ».<br><strong>Comment ça marche :</strong> La propriété d’ordre impose gauche &lt; racine &lt; droite. Une recherche compare la clé courante puis descend d’un seul côté : elle visite au plus h nœuds. Un arbre équilibré a h≈log n ; un arbre dégénéré a h=n.<br><strong>Exemple :</strong> Un BST équilibré d’un million de nœuds a h ≈ 20 ; un BST dégénéré a h = 1 000 000.</p>
         <div class="demo">
           <div class="demo-card" data-demo="tree" data-mode="bst">
             <div class="demo-head"><div><h4>Construction d’un BST</h4><p>Chaque insertion compare et descend à gauche ou à droite.</p></div><span class="demo-badge">O(h)</span></div>
@@ -1359,8 +1544,27 @@ def inorder(node, out=None):
           <span class="pill">O(log n) garanti</span>
         </div>
         <p>Un AVL est un BST qui maintient un facteur d’équilibre entre \(-1\) et \(1\) pour chaque nœud. Après une insertion ou une suppression, des rotations restaurent l’équilibre. La hauteur reste logarithmique, donc les opérations sont garanties en \(O(\log n)\).</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>BF(x)</b> facteur d’équilibre du nœud x</span>
+          <span><b>x</b> nœud examiné</span>
+          <span><b>h(gauche)</b> hauteur du sous-arbre gauche</span>
+          <span><b>h(droite)</b> hauteur du sous-arbre droit</span>
+          <span><b>{−1,0,1}</b> valeurs autorisées</span>
+        </div>
         <div class="formula">\[ BF(x)=h(\text{gauche})-h(\text{droite}),\qquad BF(x)\in\{-1,0,1\} \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « BF de x égale hauteur de gauche moins hauteur de droite, et BF de x vaut moins 1, 0 ou 1 ».<br><strong>Comment ça marche :</strong> Le facteur d’équilibre est la hauteur gauche moins la hauteur droite. Dans un AVL, il reste entre −1 et 1. Dès qu’il sort de cet intervalle, une rotation rétablit l’équilibre.<br><strong>Exemple :</strong> Si le sous-arbre gauche a une hauteur 3 et le droit une hauteur 2, BF(x) = 1 : le nœud est encore équilibré.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>h</b> hauteur maximale d’un AVL à n nœuds</span>
+          <span><b>n</b> nombre de nœuds</span>
+          <span><b>1,44</b> constante approximative liée au nombre d’or</span>
+          <span><b>log₂(n+2)</b> logarithme en base 2</span>
+          <span><b>T_search/insert/delete</b> temps des opérations</span>
+          <span><b>O(log n)</b> borne logarithmique</span>
+        </div>
         <div class="formula">\[ h &lt; 1{,}44\log_2(n+2),\qquad T_{\text{search/insert/delete}}=O(\log n) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « h est inférieur à 1,44 log base 2 de n plus 2 ; les opérations valent grand O de log n ».<br><strong>Comment ça marche :</strong> Un AVL garde une hauteur logarithmique : le nombre minimal de nœuds croît comme une suite de Fibonacci, ce qui donne h &lt; 1,44 log₂(n+2). Les opérations suivent un chemin de hauteur h, donc O(log n).<br><strong>Exemple :</strong> Pour n = 1 000 000, 1,44 log₂(1 000 002) ≈ 28,7 : la hauteur reste sous 29 niveaux.</p>
         <div class="demo">
           <div class="demo-card" data-demo="tree" data-mode="avl">
             <div class="demo-head"><div><h4>Insertions et rotations AVL</h4><p>La séquence déclenche des rotations simples et doubles.</p></div><span class="demo-badge">O(log n)</span></div>
@@ -1470,12 +1674,32 @@ def insert(node, value):
           <div>
             <h3>Matrice d’adjacence</h3>
             <p>Une matrice \(V \times V\) indique si l’arête existe (et son poids). Test d’adjacence en \(O(1)\), mais espace \(O(V^2)\).</p>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>M[u][v]</b> case de la matrice pour l’arête u→v</span>
+              <span><b>u, v</b> sommets de départ et d’arrivée</span>
+              <span><b>w(u,v)</b> poids de l’arête</span>
+              <span><b>u—v</b> il existe une arête entre u et v</span>
+              <span><b>∞</b> valeur utilisée quand l’arête n’existe pas</span>
+              <span><b>cas</b> notation par morceaux</span>
+            </div>
             <div class="formula">\[ M[u][v]=\begin{cases}w(u,v) & \text{si } u—v\\ \infty & \text{sinon}\end{cases} \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « M de u,v vaut w de u,v s’il existe une arête u—v, sinon infini ».<br><strong>Comment ça marche :</strong> La matrice stocke une valeur pour chaque couple de sommets. Si l’arête existe, on écrit son poids ; sinon on écrit ∞. L’accès à une arête est O(1), mais l’espace est O(V²).<br><strong>Exemple :</strong> Une arête de poids 7 donne M[u][v] = 7 ; sans arête, M[u][v] = ∞.</p>
           </div>
           <div>
             <h3>Liste d’adjacence</h3>
             <p>Chaque sommet stocke la liste de ses voisins. Espace \(O(V+E)\), parcours des voisins proportionnel au degré. C’est la représentation standard des graphes creux.</p>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>V</b> nombre de sommets</span>
+              <span><b>E</b> nombre d’arêtes</span>
+              <span><b>liste</b> représentation par listes d’adjacence</span>
+              <span><b>matrice</b> représentation par matrice d’adjacence</span>
+              <span><b>O(V+E)</b> espace de la liste</span>
+              <span><b>O(V²)</b> espace de la matrice</span>
+            </div>
             <div class="formula">\[ \text{espace liste}=O(V+E),\qquad \text{matrice}=O(V^2) \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « l’espace de la liste vaut grand O de V plus E ; celui de la matrice vaut grand O de V carré ».<br><strong>Comment ça marche :</strong> La liste d’adjacence ne stocke que les arêtes existantes : V sommets et E arêtes, soit O(V+E). La matrice réserve toutes les paires, même absentes, soit O(V²).<br><strong>Exemple :</strong> Pour V = 1 000 sommets et E = 5 000 arêtes : la liste stocke environ 6 000 entrées, la matrice 1 000 000 de cases.</p>
           </div>
         </div>
 
@@ -1498,7 +1722,18 @@ def insert(node, value):
           <span class="pill">O(V+E)</span>
         </div>
         <p><strong>BFS</strong> (breadth-first search) explore niveau par niveau avec une file. Il trouve le plus court chemin en nombre d’arêtes dans un graphe non pondéré. <strong>DFS</strong> (depth-first search) descend le plus loin possible avec une pile ou la récursion.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T_BFS</b> temps du parcours en largeur</span>
+          <span><b>T_DFS</b> temps du parcours en profondeur</span>
+          <span><b>V</b> nombre de sommets</span>
+          <span><b>E</b> nombre d’arêtes</span>
+          <span><b>O(V+E)</b> coût linéaire</span>
+          <span><b>S</b> espace supplémentaire</span>
+          <span><b>O(V)</b> taille des structures auxiliaires</span>
+        </div>
         <div class="formula">\[ T_{\text{BFS}}=T_{\text{DFS}}=O(V+E),\qquad S=O(V) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T BFS et T DFS valent grand O de V plus E ; l’espace S vaut grand O de V ».<br><strong>Comment ça marche :</strong> Chaque sommet est visité une fois et chaque arête est examinée au plus une ou deux fois. Le temps est donc O(V+E). La file, la pile et le tableau des visités contiennent au plus V éléments.<br><strong>Exemple :</strong> Pour V = 1 000 et E = 5 000 : environ 6 000 étapes, et au plus 1 000 sommets dans la file, la pile ou les visités.</p>
         <div class="demo">
           <div class="demo-card" data-demo="graph" data-mode="bfs">
             <div class="demo-head"><div><h4>BFS animé</h4><p>La frontière violette est la file ; les sommets verts sont visités.</p></div><span class="demo-badge">file</span></div>
@@ -1590,7 +1825,16 @@ def bfs(graph, start):
           </div>
         </div>
         <p class="lead">Un plus court chemin minimise la somme des poids des arêtes entre une source et les autres sommets. Dijkstra est rapide avec des poids positifs ; Bellman-Ford accepte des poids négatifs et détecte les cycles négatifs.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>relâchement</b> nom de l’opération de mise à jour</span>
+          <span><b>d[v]</b> meilleure distance connue vers v</span>
+          <span><b>d[u]</b> meilleure distance connue vers u</span>
+          <span><b>w(u,v)</b> poids de l’arête u→v</span>
+          <span><b>min</b> choisit la plus petite valeur</span>
+        </div>
         <div class="formula">\[ \text{relâchement}:\quad d[v]=\min\left(d[v],\ d[u]+w(u,v)\right) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « d de v devient le minimum entre d de v et d de u plus w de u,v ».<br><strong>Comment ça marche :</strong> Si le chemin passant par u donne une distance plus courte que celle connue pour v, on remplace d[v]. C’est l’inégalité triangulaire : d[v] ≤ d[u] + w(u,v). Les algorithmes répètent ce test jusqu’à stabilité.<br><strong>Exemple :</strong> Si d[v] = 10, d[u] = 4 et w(u,v) = 5, alors la nouvelle valeur est min(10, 4 + 5) = 9.</p>
 
         <div class="table-wrap">
           <table>
@@ -1609,7 +1853,18 @@ def bfs(graph, start):
           <span class="pill">poids ≥ 0</span>
         </div>
         <p>Dijkstra extrait à chaque étape le sommet non visité de distance provisoire minimale, puis relâche ses voisins. Une fois extrait, sa distance est définitive. C’est correct uniquement si tous les poids sont positifs ou nuls.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T</b> temps total</span>
+          <span><b>V</b> nombre de sommets</span>
+          <span><b>E</b> nombre d’arêtes</span>
+          <span><b>log V</b> coût logarithmique d’une opération sur tas</span>
+          <span><b>(V+E) log V</b> version avec tas</span>
+          <span><b>O(V²)</b> version avec tableau simple</span>
+          <span><b>tas</b> file de priorité</span>
+        </div>
         <div class="formula">\[ T=O((V+E)\log V)\ \text{avec un tas},\qquad O(V^2)\ \text{avec un tableau simple} \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T vaut grand O de V plus E, le tout fois log V, avec un tas ; ou grand O de V carré avec un tableau simple ».<br><strong>Comment ça marche :</strong> Avec un tas, chaque extraire-min et chaque mise à jour coûte O(log V), pour O((V+E) log V). Avec un tableau, on cherche le minimum par balayage, ce qui donne O(V²), parfois préférable quand le graphe est très dense.<br><strong>Exemple :</strong> Pour V = 1 000 et E = 5 000 : le tas donne environ 6 000 × log₂ 1 000 ≈ 60 000 opérations ; le tableau environ 1 000 000.</p>
         <div class="demo">
           <div class="demo-card" data-demo="graph" data-mode="dijkstra">
             <div class="demo-head"><div><h4>Dijkstra animé depuis A</h4><p>Les étiquettes sous les sommets sont les distances provisoires.</p></div><span class="demo-badge">relâchement</span></div>
@@ -1662,7 +1917,16 @@ def dijkstra(graph, source):
           <span class="pill">poids négatifs</span>
         </div>
         <p>Bellman-Ford relâche toutes les arêtes \(V-1\) fois. Après \(k\) passes, il connaît tous les plus courts chemins utilisant au plus \(k\) arêtes. Une \(V\)-ième passe qui améliore encore une distance révèle un cycle de poids négatif.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T</b> temps total</span>
+          <span><b>V</b> nombre de sommets, donc V−1 passes</span>
+          <span><b>E</b> nombre d’arêtes relâchées par passe</span>
+          <span><b>O(V·E)</b> produit du nombre de passes par le nombre d’arêtes</span>
+          <span><b>passe supplémentaire</b> test de cycle de poids négatif</span>
+        </div>
         <div class="formula">\[ T=O(V\cdot E),\qquad \text{détection de cycle négatif en une passe supplémentaire} \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T vaut grand O de V fois E ».<br><strong>Comment ça marche :</strong> On relâche toutes les arêtes V−1 fois : chaque passe coûte E, d’où O(V·E). Une passe supplémentaire détecte un cycle négatif : si une distance peut encore diminuer, un tel cycle existe.<br><strong>Exemple :</strong> Pour V = 100 sommets et E = 500 arêtes : V × E = 50 000 relâchements au total, répartis sur V−1 = 99 passes.</p>
         <div class="demo">
           <div class="demo-card" data-demo="graph" data-mode="bellman">
             <div class="demo-head"><div><h4>Bellman-Ford animé</h4><p>Chaque passe relâche les arêtes ; les distances se stabilisent progressivement.</p></div><span class="demo-badge">V−1 passes</span></div>
@@ -1714,7 +1978,19 @@ def dijkstra(graph, source):
           </div>
         </div>
         <p class="lead">Un arbre couvrant relie tous les sommets d’un graphe connexe avec exactement \(V-1\) arêtes et sans cycle. L’arbre couvrant minimal (MST) est celui dont la somme des poids est la plus petite. Prim et Kruskal le construisent avec des stratégies différentes.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>MST</b> arbre couvrant minimal</span>
+          <span><b>min</b> minimisation</span>
+          <span><b>Σ</b> somme des poids</span>
+          <span><b>e</b> arête choisie</span>
+          <span><b>T</b> ensemble des arêtes de l’arbre</span>
+          <span><b>w(e)</b> poids de l’arête e</span>
+          <span><b>|T|</b> nombre d’arêtes choisies</span>
+          <span><b>V</b> nombre de sommets</span>
+        </div>
         <div class="formula">\[ \text{MST}:\quad \min\sum_{e\in T} w(e),\qquad |T|=V-1 \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « MST : minimiser la somme des poids w de e pour les arêtes e de T, avec T contenant V moins 1 arêtes ».<br><strong>Comment ça marche :</strong> Un arbre couvrant relie tous les sommets sans cycle. Le MST est celui dont la somme des poids est minimale. Un arbre à V sommets contient toujours exactement V−1 arêtes.<br><strong>Exemple :</strong> Pour 4 sommets, l’arbre couvrant contient 3 arêtes ; on choisit celles dont la somme des poids est la plus petite.</p>
         <div class="concept-grid">
           <div class="concept-card"><h4>Propriété de coupe</h4><p>L’arête la plus légère traversant une coupe appartient à un MST.</p></div>
           <div class="concept-card"><h4>Propriété de cycle</h4><p>Dans un cycle, l’arête la plus lourde peut être exclue d’un MST.</p></div>
@@ -1729,7 +2005,18 @@ def dijkstra(graph, source):
           <span class="pill">O(E log V)</span>
         </div>
         <p>Prim démarre d’un sommet et fait grandir un arbre. À chaque étape, il ajoute l’arête de poids minimal reliant l’arbre à un sommet extérieur. C’est l’équivalent d’un Dijkstra où la clé est le poids de l’arête, pas la distance cumulée.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T</b> temps total</span>
+          <span><b>E</b> nombre d’arêtes</span>
+          <span><b>V</b> nombre de sommets</span>
+          <span><b>log V</b> coût d’une opération sur tas</span>
+          <span><b>O(E log V)</b> version avec tas</span>
+          <span><b>O(V²)</b> version avec matrice dense</span>
+          <span><b>tas</b> file de priorité des arêtes candidates</span>
+        </div>
         <div class="formula">\[ T=O(E\log V)\ \text{avec tas},\qquad O(V^2)\ \text{avec matrice dense} \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T vaut grand O de E log V avec un tas, ou grand O de V carré avec une matrice dense ».<br><strong>Comment ça marche :</strong> Prim fait grandir un arbre à partir d’un sommet en ajoutant toujours l’arête la plus légère qui sort de l’arbre. Avec un tas, chaque arête peut être examinée une fois et chaque insertion coûte log V ; avec une matrice, on balaie les V sommets à chaque étape.<br><strong>Exemple :</strong> Pour V = 1 000 et E = 5 000, la version tas est généralement meilleure ; pour un graphe presque complet, la matrice peut être compétitive.</p>
         <div class="demo">
           <div class="demo-card" data-demo="graph" data-mode="prim">
             <div class="demo-head"><div><h4>Prim animé depuis A</h4><p>Les arêtes vertes forment l’arbre ; l’arête jaune est la candidate courante.</p></div><span class="demo-badge">MST</span></div>
@@ -1784,7 +2071,17 @@ def prim(graph, start):
           <span class="pill">O(E log E)</span>
         </div>
         <p>Kruskal trie toutes les arêtes par poids croissant et les ajoute si elles ne créent pas de cycle. La détection de cycle utilise une structure <strong>Union-Find</strong> (DSU) avec compression de chemin et union par rang.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T</b> temps total</span>
+          <span><b>E</b> nombre d’arêtes</span>
+          <span><b>log E</b> coût du tri des arêtes</span>
+          <span><b>α(V)</b> inverse d’Ackermann, croissance quasi constante</span>
+          <span><b>DSU</b> structure union-find pour les composantes</span>
+          <span><b>O(E log E)</b> coût dominé par le tri</span>
+        </div>
         <div class="formula">\[ T=O(E\log E)\ \text{(tri)}+O(E\,\alpha(V))\ \text{(DSU)} = O(E\log E) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T vaut grand O de E log E pour le tri, plus grand O de E alpha de V pour le DSU, donc grand O de E log E ».<br><strong>Comment ça marche :</strong> Kruskal trie les arêtes par poids croissant, puis ajoute une arête si elle relie deux composantes différentes. La détection de cycle utilise un union-find, presque en O(1) amorti. Le tri O(E log E) domine.<br><strong>Exemple :</strong> Avec 1 000 000 d’arêtes, le tri en O(E log E) domine le union-find, dont le coût est presque linéaire.</p>
         <div class="demo">
           <div class="demo-card" data-demo="graph" data-mode="kruskal">
             <div class="demo-head"><div><h4>Kruskal animé</h4><p>Les arêtes acceptées sont vertes ; les rejets pour cycle sont signalés.</p></div><span class="demo-badge">Union-Find</span></div>
@@ -1839,7 +2136,19 @@ def kruskal(vertices, edges):
           </div>
         </div>
         <p class="lead">Dans un réseau de flot, chaque arête orientée a une capacité. On veut envoyer le maximum d’unités depuis une source \(s\) vers un puits \(t\), sans dépasser les capacités et en conservant le flot aux nœuds intermédiaires.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>f(u,v)</b> flot envoyé sur l’arête u→v</span>
+          <span><b>c(u,v)</b> capacité maximale de l’arête</span>
+          <span><b>u, v, w</b> sommets du réseau</span>
+          <span><b>s</b> source</span>
+          <span><b>t</b> puits</span>
+          <span><b>∀</b> pour tout</span>
+          <span><b>∉</b> n’appartient pas à</span>
+          <span><b>Σ</b> somme des flots entrants ou sortants</span>
+        </div>
         <div class="formula">\[ 0\le f(u,v)\le c(u,v),\qquad \sum_{u}f(u,v)=\sum_{w}f(v,w)\ \forall v\notin\{s,t\} \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « zéro est inférieur ou égal à f de u,v, qui est inférieur ou égal à c de u,v ; et pour tout sommet v différent de s et t, la somme des flots entrants égale la somme des flots sortants ».<br><strong>Comment ça marche :</strong> Le flot doit rester entre 0 et la capacité de chaque arête. Pour tout sommet interne, le flot entrant est égal au flot sortant : rien ne disparaît. Seules la source et le puits peuvent créer ou absorber du flot. On cherche à maximiser le flot de s vers t.<br><strong>Exemple :</strong> Si la source envoie 5 unités, un sommet interne reçoit 5 et en renvoie 5 ; le puits en reçoit finalement 5.</p>
         <p>La valeur du flot est \(\sum_{u} f(s,u)\). Le théorème <strong>max-flow min-cut</strong> affirme que le flot maximal est égal à la capacité minimale d’une coupe \(s\)–\(t\).</p>
 
         <div class="concept-grid">
@@ -1923,9 +2232,42 @@ def edmonds_karp(capacity, s, t):
         <div class="two-col">
           <div>
             <h3>Big O, Big Ω, Big Θ</h3>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>f(n)</b> fonction de coût étudiée</span>
+              <span><b>g(n)</b> fonction de référence</span>
+              <span><b>O(g(n))</b> borne supérieure asymptotique</span>
+              <span><b>⟺</b> équivaut à</span>
+              <span><b>∃</b> il existe</span>
+              <span><b>c</b> constante positive</span>
+              <span><b>n₀</b> seuil de départ</span>
+              <span><b>∀</b> pour tout</span>
+              <span><b>n ≥ n₀</b> pour les grandes tailles</span>
+              <span><b>≤</b> inégalité</span>
+            </div>
             <div class="formula">\[ f(n)=O(g(n)) \iff \exists c>0,\ n_0:\ \forall n\ge n_0,\ f(n)\le c\,g(n) \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « f de n égale grand O de g de n si et seulement s’il existe une constante c positive et un seuil n0 tels que, pour tout n supérieur ou égal à n0, f de n est inférieur ou égal à c fois g de n ».<br><strong>Comment ça marche :</strong> f(n)=O(g(n)) signifie qu’à partir d’un certain seuil n₀, f(n) reste inférieur ou égal à c·g(n) pour une constante c. Autrement dit, g domine f à un facteur constant près.<br><strong>Exemple :</strong> Pour f(n) = 3n² + 2n et g(n) = n² : c = 5 et n₀ = 1 suffisent, car 3n² + 2n ≤ 5n² pour n ≥ 1.</p>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>f(n)</b> fonction étudiée</span>
+              <span><b>g(n)</b> fonction de référence</span>
+              <span><b>Ω(g(n))</b> borne inférieure asymptotique</span>
+              <span><b>O(f(n))</b> borne supérieure de g</span>
+              <span><b>⟺</b> équivaut à</span>
+            </div>
             <div class="formula">\[ f(n)=\Omega(g(n)) \iff g(n)=O(f(n)) \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « f de n égale oméga de g de n si et seulement si g de n égale grand O de f de n ».<br><strong>Comment ça marche :</strong> f(n)=Ω(g(n)) signifie que f croît au moins aussi vite que g, à constante près. C’est équivalent à dire que g(n)=O(f(n)). Ω décrit une borne inférieure, pas nécessairement le meilleur cas d’un algorithme.<br><strong>Exemple :</strong> Pour f(n) = n² et g(n) = n : f = Ω(g), car n² croît au moins aussi vite que n.</p>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>f(n)</b> fonction étudiée</span>
+              <span><b>g(n)</b> fonction de référence</span>
+              <span><b>Θ(g(n))</b> borne exacte, supérieure et inférieure</span>
+              <span><b>O(g(n))</b> borne supérieure</span>
+              <span><b>Ω(g(n))</b> borne inférieure</span>
+              <span><b>et</b> les deux conditions doivent être vraies</span>
+            </div>
             <div class="formula">\[ f(n)=\Theta(g(n)) \iff f(n)=O(g(n))\ \text{et}\ f(n)=\Omega(g(n)) \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « f de n égale thêta de g de n si et seulement si f est grand O de g et oméga de g ».<br><strong>Comment ça marche :</strong> f(n)=Θ(g(n)) quand f est à la fois O(g(n)) et Ω(g(n)). Les deux fonctions ont alors le même ordre de croissance : Θ est la notation la plus précise des trois.<br><strong>Exemple :</strong> Pour f(n) = 2n² + 5 et g(n) = n² : f = Θ(g), car les deux croissent comme n².</p>
             <p>\(O\) donne une borne supérieure, \(\Omega\) une borne inférieure, \(\Theta\) une borne exacte. En pratique, « la complexité de cet algorithme est \(O(n\log n)\) » désigne souvent le pire cas.</p>
           </div>
           <div>
@@ -1943,7 +2285,19 @@ def edmonds_karp(capacity, s, t):
                 </tbody>
               </table>
             </div>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>O(...)</b> classes de croissance</span>
+              <span><b>n</b> taille de l’entrée</span>
+              <span><b>log n</b> croissance logarithmique</span>
+              <span><b>1</b> coût constant</span>
+              <span><b>n²</b> croissance quadratique</span>
+              <span><b>2^n</b> croissance exponentielle</span>
+              <span><b>n!</b> croissance factorielle</span>
+              <span><b><</b> ordre informel de croissance</span>
+            </div>
             <div class="formula">\[ O(1)&lt;O(\log n)&lt;O(n)&lt;O(n\log n)&lt;O(n^2)&lt;O(2^n)&lt;O(n!) \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « grand O de 1 est inférieur à grand O de log n, qui est inférieur à grand O de n, puis n log n, n carré, 2 puissance n et n factorielle ».<br><strong>Comment ça marche :</strong> Cette chaîne classe les fonctions de la plus lente à la plus rapide pour n grand. Le symbole &lt; est informel : il signifie « croît strictement moins vite ». Les constantes et les termes dominés disparaissent dans chaque classe.<br><strong>Exemple :</strong> Pour n = 1 024 : 1, puis 10, puis 1 024, puis 10 240, puis 1 048 576, puis 2 puissance 1 024, puis 1 024!, ce qui illustre l’explosion des dernières classes.</p>
           </div>
         </div>
 
@@ -1991,7 +2345,20 @@ def edmonds_karp(capacity, s, t):
           <div>
             <h3>Théorème maître</h3>
             <p>Pour une récurrence de la forme \(T(n)=aT(n/b)+f(n)\), on compare \(f(n)\) à \(n^{\log_b a}\).</p>
+            <div class="formula-legend" aria-label="Décomposition de la formule">
+              <span class="formula-legend-title">Décomposition</span>
+              <span><b>T(n)</b> temps de la récurrence</span>
+              <span><b>a</b> nombre de sous-problèmes</span>
+              <span><b>b</b> facteur de division de la taille</span>
+              <span><b>n/b</b> taille d’un sous-problème</span>
+              <span><b>f(n)</b> coût du travail hors récursion</span>
+              <span><b>ε</b> constante positive</span>
+              <span><b>log_b a</b> exposant critique de comparaison</span>
+              <span><b>O, Ω, Θ</b> bornes asymptotiques</span>
+              <span><b>⇒</b> implique</span>
+            </div>
             <div class="formula">\[ \begin{aligned} f(n)=O(n^{\log_b a-\varepsilon}) &\Rightarrow T(n)=\Theta(n^{\log_b a})\\ f(n)=\Theta(n^{\log_b a}) &\Rightarrow T(n)=\Theta(n^{\log_b a}\log n)\\ f(n)=\Omega(n^{\log_b a+\varepsilon}) &\Rightarrow T(n)=\Theta(f(n)) \end{aligned} \]</div>
+            <p class="formula-note"><strong>Lecture :</strong> « si f de n est grand O de n puissance log base b de a moins epsilon, alors T de n est thêta de n puissance log base b de a ; si f est du même ordre, T ajoute un facteur log n ; si f est oméga de n puissance log base b de a plus epsilon, T est thêta de f ».<br><strong>Comment ça marche :</strong> On compare f(n), le travail local, à n^(log_b a), le travail cumulé par les feuilles. Si f est plus petit, les feuilles dominent ; s’il est du même ordre, chaque niveau coûte autant et il faut multiplier par log n ; s’il est plus grand, le travail local domine. Le cas 3 suppose une condition de régularité.<br><strong>Exemple :</strong> Pour Merge Sort, a = 2, b = 2 et f(n) = Θ(n). Comme n puissance log base 2 de 2 vaut n, on est dans le cas 2 : T(n) = Θ(n log n).</p>
             <p>Exemple : Merge Sort, \(a=2\), \(b=2\), \(f(n)=\Theta(n)\). Comme \(n^{\log_2 2}=n\), on est dans le cas 2 : \(T(n)=\Theta(n\log n)\).</p>
           </div>
           <div>
@@ -2025,7 +2392,7 @@ def edmonds_karp(capacity, s, t):
       </section>
 
       <footer class="site-footer">
-        <span>DSA Lab — cours interactif en HTML, CSS et JavaScript natifs. Formules KaTeX, coloration Prism, 28 animations.</span>
+        <span>DSA — cours interactif en HTML, CSS et JavaScript natifs. Formules KaTeX, coloration Prism, 29 animations.</span>
         <span><a href="#top">Retour en haut</a> · <a href="https://github.com/yugmerabtene/DSA" target="_blank" rel="noopener">Dépôt GitHub</a> · <a href="time-complexity.md">Version Markdown</a></span>
       </footer>
     </main>
@@ -2036,6 +2403,7 @@ def edmonds_karp(capacity, s, t):
   <script src="assets/demos-struct.js"></script>
   <script src="assets/demos-tree.js"></script>
   <script src="assets/demos-graph.js"></script>
+  <script src="assets/demos-recurrence.js"></script>
   <script src="assets/demos-chart.js"></script>
 </body>
 </html>

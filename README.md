@@ -1,4 +1,4 @@
-# DSA Lab — cours interactif et complexité temporelle
+# DSA — cours interactif et complexité temporelle
 
 Cours complet en français sur les structures de données et les algorithmes, avec une **version web interactive**, un support Markdown détaillé, un jeu de données réel de **200 000 lignes** et des benchmarks reproductibles en Python.
 
@@ -8,8 +8,9 @@ Cours complet en français sur les structures de données et les algorithmes, av
 
 Le site tient dans [`index.html`](index.html) et fonctionne sans framework ni build : HTML, CSS et JavaScript natifs.
 
-- 13 chapitres et 28 animations pilotables : tableaux, tris, recherches, listes, piles, files, hachage, arbres, graphes, plus courts chemins, arbres couvrants et flot maximal.
+- 13 chapitres et 29 animations pilotables : tableaux, tris, recherches, listes, piles, files, hachage, arbres, graphes, plus courts chemins, arbres couvrants et flot maximal.
 - Formules KaTeX, code Python coloré avec Prism, complexités détaillées pour chaque algorithme.
+- Chaque formule complète est précédée d’une décomposition qui nomme ses symboles et suivie d’une explication du mécanisme.
 - Thème clair/sombre, navigation sticky, barre de progression, boutons de copie, design responsive mobile et desktop.
 
 Pour régénérer la page après une modification des fragments :

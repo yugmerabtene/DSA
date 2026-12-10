@@ -4,7 +4,18 @@
           <span class="pill">O(h)</span>
         </div>
         <p>Dans un BST, pour chaque nœud : toutes les valeurs du sous-arbre gauche sont plus petites, et toutes celles du sous-arbre droit sont plus grandes. La recherche suit donc un seul chemin, comme une recherche binaire mais avec des pointeurs.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>gauche</b> toutes les clés du sous-arbre gauche</span>
+          <span><b>racine</b> clé du nœud courant</span>
+          <span><b>droite</b> toutes les clés du sous-arbre droit</span>
+          <span><b>T_search(n)</b> temps de recherche</span>
+          <span><b>n</b> nombre de nœuds</span>
+          <span><b>h</b> hauteur de l’arbre</span>
+          <span><b>O(h)</b> coût proportionnel à la hauteur</span>
+        </div>
         <div class="formula">\[ \text{gauche} &lt; \text{racine} &lt; \text{droite},\qquad T_{\text{search}}(n)=O(h) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « gauche plus petit que racine plus petite que droite ; T recherche de n égale grand O de h ».<br><strong>Comment ça marche :</strong> La propriété d’ordre impose gauche &lt; racine &lt; droite. Une recherche compare la clé courante puis descend d’un seul côté : elle visite au plus h nœuds. Un arbre équilibré a h≈log n ; un arbre dégénéré a h=n.<br><strong>Exemple :</strong> Un BST équilibré d’un million de nœuds a h ≈ 20 ; un BST dégénéré a h = 1 000 000.</p>
         <div class="demo">
           <div class="demo-card" data-demo="tree" data-mode="bst">
             <div class="demo-head"><div><h4>Construction d’un BST</h4><p>Chaque insertion compare et descend à gauche ou à droite.</p></div><span class="demo-badge">O(h)</span></div>
@@ -83,8 +94,27 @@ def inorder(node, out=None):
           <span class="pill">O(log n) garanti</span>
         </div>
         <p>Un AVL est un BST qui maintient un facteur d’équilibre entre \(-1\) et \(1\) pour chaque nœud. Après une insertion ou une suppression, des rotations restaurent l’équilibre. La hauteur reste logarithmique, donc les opérations sont garanties en \(O(\log n)\).</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>BF(x)</b> facteur d’équilibre du nœud x</span>
+          <span><b>x</b> nœud examiné</span>
+          <span><b>h(gauche)</b> hauteur du sous-arbre gauche</span>
+          <span><b>h(droite)</b> hauteur du sous-arbre droit</span>
+          <span><b>{−1,0,1}</b> valeurs autorisées</span>
+        </div>
         <div class="formula">\[ BF(x)=h(\text{gauche})-h(\text{droite}),\qquad BF(x)\in\{-1,0,1\} \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « BF de x égale hauteur de gauche moins hauteur de droite, et BF de x vaut moins 1, 0 ou 1 ».<br><strong>Comment ça marche :</strong> Le facteur d’équilibre est la hauteur gauche moins la hauteur droite. Dans un AVL, il reste entre −1 et 1. Dès qu’il sort de cet intervalle, une rotation rétablit l’équilibre.<br><strong>Exemple :</strong> Si le sous-arbre gauche a une hauteur 3 et le droit une hauteur 2, BF(x) = 1 : le nœud est encore équilibré.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>h</b> hauteur maximale d’un AVL à n nœuds</span>
+          <span><b>n</b> nombre de nœuds</span>
+          <span><b>1,44</b> constante approximative liée au nombre d’or</span>
+          <span><b>log₂(n+2)</b> logarithme en base 2</span>
+          <span><b>T_search/insert/delete</b> temps des opérations</span>
+          <span><b>O(log n)</b> borne logarithmique</span>
+        </div>
         <div class="formula">\[ h &lt; 1{,}44\log_2(n+2),\qquad T_{\text{search/insert/delete}}=O(\log n) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « h est inférieur à 1,44 log base 2 de n plus 2 ; les opérations valent grand O de log n ».<br><strong>Comment ça marche :</strong> Un AVL garde une hauteur logarithmique : le nombre minimal de nœuds croît comme une suite de Fibonacci, ce qui donne h &lt; 1,44 log₂(n+2). Les opérations suivent un chemin de hauteur h, donc O(log n).<br><strong>Exemple :</strong> Pour n = 1 000 000, 1,44 log₂(1 000 002) ≈ 28,7 : la hauteur reste sous 29 niveaux.</p>
         <div class="demo">
           <div class="demo-card" data-demo="tree" data-mode="avl">
             <div class="demo-head"><div><h4>Insertions et rotations AVL</h4><p>La séquence déclenche des rotations simples et doubles.</p></div><span class="demo-badge">O(log n)</span></div>

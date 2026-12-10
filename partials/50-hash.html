@@ -8,7 +8,17 @@
         </div>
         <p class="lead">Une table de hachage transforme une clé en indice avec une fonction de hachage, puis stocke la valeur dans un seau. En moyenne, l’insertion, la recherche et la suppression sont en \(O(1)\). Le pire cas reste \(O(n)\) si toutes les clés tombent dans le même seau.</p>
 
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>h(k)</b> indice du seau pour la clé k</span>
+          <span><b>k</b> clé stockée</span>
+          <span><b>m</b> nombre de seaux</span>
+          <span><b>mod m</b> reste de la division par m, entre 0 et m−1</span>
+          <span><b>α</b> facteur de charge</span>
+          <span><b>n</b> nombre d’éléments stockés</span>
+        </div>
         <div class="formula">\[ h(k)=k \bmod m,\qquad \alpha=\frac{n}{m} \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « h de k égale k modulo m ; alpha égale n sur m ».<br><strong>Comment ça marche :</strong> La fonction de hachage transforme une clé en indice de seau. Le facteur α = n/m mesure le remplissage moyen : plus α grandit, plus les collisions sont probables et plus les chaînes s’allongent.<br><strong>Exemple :</strong> Avec k = 23 et m = 7 : h(23) = 2. Avec n = 70 éléments et m = 10 seaux : alpha = 7.</p>
         <p>\(\alpha\) est le <strong>facteur de charge</strong> : nombre d’éléments divisé par nombre de seaux. Un \(\alpha\) proche de 1 augmente les collisions ; on redimensionne souvent quand \(\alpha > 0{,}75\).</p>
 
         <div class="two-col">

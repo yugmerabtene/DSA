@@ -55,7 +55,8 @@
   /* ---------- progression + nav active ---------- */
   const progressBar = $("#scrollProgress");
   const navLinks = $$(".nav a");
-  const sections = $$(".chapter, .algo-section");
+  const navByHash = new Map(navLinks.map((a) => [a.getAttribute("href"), a]));
+  const targets = $$("[id]").filter((el) => navByHash.has("#" + el.id));
   let ticking = false;
   function onScroll() {
     if (ticking) return;
@@ -64,15 +65,17 @@
       ticking = false;
       const doc = document.documentElement;
       const max = doc.scrollHeight - doc.clientHeight;
-      if (progressBar) progressBar.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + "%";
+      const progress = max > 0 ? Math.min(100, Math.max(0, (doc.scrollTop / max) * 100)) : 0;
+      if (progressBar) progressBar.style.width = progress + "%";
       let current = null;
-      for (const s of sections) {
-        if (s.getBoundingClientRect().top <= 140) current = s;
+      for (const el of targets) {
+        if (el.getBoundingClientRect().top <= 140) current = navByHash.get("#" + el.id);
         else break;
       }
-      if (current) {
-        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + current.id));
+      if (max > 0 && max - doc.scrollTop <= 2 && targets.length) {
+        current = navByHash.get("#" + targets[targets.length - 1].id);
       }
+      if (current) navLinks.forEach((a) => a.classList.toggle("active", a === current));
     });
   }
   window.addEventListener("scroll", onScroll, { passive: true });

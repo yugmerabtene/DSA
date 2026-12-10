@@ -9,7 +9,7 @@
         <p class="lead">Trier, c’est réorganiser une collection selon un ordre. Le choix du tri dépend de la taille des données, du besoin de stabilité, de la mémoire disponible et du fait que les données soient déjà presque triées.</p>
 
         <div class="concept-grid">
-          <div class="concept-card"><h4>Comparaison</h4><p>Le tri compare des paires d’éléments. La borne inférieure des tris par comparaison est \(\Omega(n\log n)\).</p></div>
+          <div class="concept-card"><h4>Comparaison</h4><p>Le tri compare des paires d’éléments. La borne inférieure des tris par comparaison est \(\Omega(n\log n)\), lue « oméga de n log n » : le nombre de comparaisons croît au moins aussi vite que \(n\log_2 n\). <span class="formula-inline-example"><strong>Exemple :</strong> pour \(n=1\,024\), \(n\log_2 n=10\,240\) : aucun tri par comparaison ne peut garantir un nombre de comparaisons très inférieur à cet ordre.</span></p></div>
           <div class="concept-card"><h4>Stable</h4><p>Deux éléments égaux gardent leur ordre relatif. Important pour trier par plusieurs critères.</p></div>
           <div class="concept-card"><h4>En place</h4><p>Le tri utilise \(O(1)\) ou \(O(\log n)\) mémoire supplémentaire, hors tableau d’entrée.</p></div>
           <div class="concept-card"><h4>Adaptatif</h4><p>Le temps s’améliore si le tableau est déjà partiellement trié.</p></div>
@@ -38,7 +38,18 @@
           <span class="pill">O(n²) pire</span>
         </div>
         <p>Bubble Sort compare deux voisins et les échange s’ils sont dans le mauvais ordre. Après chaque passage, le plus grand élément restant « remonte » à la fin, comme une bulle.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T(n)</b> nombre total de comparaisons</span>
+          <span><b>n</b> nombre d’éléments</span>
+          <span><b>i</b> numéro de passe, de 1 à n−1</span>
+          <span><b>n−i</b> comparaisons effectuées pendant la passe i</span>
+          <span><b>Σ</b> somme de toutes les passes</span>
+          <span><b>n(n−1)/2</b> résultat de la somme</span>
+          <span><b>O(n²)</b> borne asymptotique</span>
+        </div>
         <div class="formula">\[ T(n)=\sum_{i=1}^{n-1}(n-i)=\frac{n(n-1)}{2}=O(n^2) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T de n égale la somme, pour i de 1 à n moins 1, de n moins i ; cette somme vaut n fois n moins 1 sur 2, donc grand O de n carré ».<br><strong>Comment ça marche :</strong> La première passe fait n−1 comparaisons, la suivante n−2, puis n−3, etc. La somme 1+2+…+(n−1) vaut n(n−1)/2 ; le terme n² domine, d’où O(n²).<br><strong>Exemple :</strong> Pour n = 5 : 4 + 3 + 2 + 1 = 10 comparaisons, et 5 × 4 / 2 = 10.</p>
         <div class="demo">
           <div class="demo-card" data-demo="array" data-mode="bubble">
             <div class="demo-head"><div><h4>Bubble Sort animé</h4><p>Les cases jaunes sont comparées, les rouges échangées, les vertes triées.</p></div><span class="demo-badge">O(n²)</span></div>
@@ -88,7 +99,18 @@
           <span class="pill">O(n²)</span>
         </div>
         <p>À chaque position \(i\), on cherche le minimum de la partie non triée et on l’échange avec \(a[i]\). Le nombre d’échanges est au plus \(n-1\), ce qui est utile quand écrire est coûteux.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T(n)</b> nombre total de comparaisons</span>
+          <span><b>n</b> nombre d’éléments</span>
+          <span><b>i</b> position courante, de 0 à n−2</span>
+          <span><b>n−i−1</b> comparaisons pour trouver le minimum de la zone non triée</span>
+          <span><b>Σ</b> somme des comparaisons</span>
+          <span><b>n(n−1)/2</b> résultat de la somme</span>
+          <span><b>O(n²)</b> borne asymptotique</span>
+        </div>
         <div class="formula">\[ T(n)=\sum_{i=0}^{n-2}(n-i-1)=\frac{n(n-1)}{2}=O(n^2) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T de n égale la somme, pour i de 0 à n moins 2, de n moins i moins 1, soit n fois n moins 1 sur 2, donc grand O de n carré ».<br><strong>Comment ça marche :</strong> À chaque position i, on cherche le minimum parmi les n−i−1 éléments restants. On additionne ces recherches : la somme vaut encore n(n−1)/2, donc O(n²).<br><strong>Exemple :</strong> Pour n = 6 : 5 + 4 + 3 + 2 + 1 = 15 comparaisons, soit 6 × 5 / 2.</p>
         <div class="demo">
           <div class="demo-card" data-demo="array" data-mode="selection">
             <div class="demo-head"><div><h4>Selection Sort animé</h4><p>Le candidat minimum est vert, la comparaison jaune, l’échange rouge.</p></div><span class="demo-badge">O(n²)</span></div>
@@ -135,7 +157,17 @@
           <span class="pill">O(n) → O(n²)</span>
         </div>
         <p>On construit une zone triée à gauche. Chaque nouvel élément est inséré à sa place en décalant les plus grands vers la droite. C’est la façon dont on trie des cartes dans la main.</p>
+        <div class="formula-legend" aria-label="Décomposition de la formule">
+          <span class="formula-legend-title">Décomposition</span>
+          <span><b>T_meilleur(n)</b> temps dans le meilleur cas</span>
+          <span><b>T_pire(n)</b> temps dans le pire cas</span>
+          <span><b>n</b> nombre d’éléments</span>
+          <span><b>n−1</b> comparaisons si le tableau est déjà trié</span>
+          <span><b>n(n−1)/2</b> comparaisons si le tableau est inversé</span>
+          <span><b>O(n²)</b> borne du pire cas</span>
+        </div>
         <div class="formula">\[ T_{\text{meilleur}}(n)=n-1,\qquad T_{\text{pire}}(n)=\frac{n(n-1)}{2}=O(n^2) \]</div>
+        <p class="formula-note"><strong>Lecture :</strong> « T meilleur de n égale n moins 1 ; T pire de n égale n fois n moins 1 sur 2, donc grand O de n carré ».<br><strong>Comment ça marche :</strong> Si le tableau est déjà trié, chaque nouvel élément reste en place : une comparaison par élément, soit n−1. S’il est inversé, il faut décaler 1+2+…+(n−1) éléments, d’où O(n²).<br><strong>Exemple :</strong> Pour n = 5 : 4 comparaisons si le tableau est trié, 10 dans le pire cas.</p>
         <div class="demo">
           <div class="demo-card" data-demo="array" data-mode="insertion">
             <div class="demo-head"><div><h4>Insertion Sort animé</h4><p>La clé est encadrée, les éléments plus grands sont décalés.</p></div><span class="demo-badge">adaptatif</span></div>

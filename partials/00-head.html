@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DSA Lab — Cours complet d’algorithmique et structures de données</title>
+  <title>DSA — Cours complet d’algorithmique et structures de données</title>
   <meta name="description" content="Cours interactif complet de DSA : tableaux, tris, recherches, listes, piles, files, hachage, arbres, graphes, plus courts chemins, arbres couvrants et flot maximal. Animations, formules LaTeX, code Python et complexités.">
   <meta name="theme-color" content="#060a13">
-  <meta property="og:title" content="DSA Lab — Cours complet et interactif">
+  <meta property="og:title" content="DSA — Cours complet et interactif">
   <meta property="og:description" content="Tout le programme DSA avec animations, complexités, formules et code Python.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,9 +24,9 @@
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="DSA Lab, retour en haut">
+    <a class="brand" href="#top" aria-label="DSA, retour en haut">
       <span class="brand-mark" aria-hidden="true">Ds</span>
-      <span class="brand-text">DSA <span>Lab</span></span>
+      <span class="brand-text">DSA</span>
     </a>
     <div class="topbar-actions">
       <a class="ghost-link" href="https://github.com/yugmerabtene/DSA" target="_blank" rel="noopener">GitHub</a>
@@ -107,7 +107,7 @@
         </nav>
         <div class="sidebar-foot">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>13 chapitres · 28 animations</span>
+          <span>13 chapitres · 29 animations</span>
         </div>
       </div>
     </aside>
@@ -116,7 +116,7 @@
       <section class="hero reveal">
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="hero-copy">
-          <span class="eyebrow">Cours interactif · niveau débutant à avancé</span>
+          <span class="eyebrow">Cours DSA</span>
           <h1>Comprendre le DSA<br><span class="gradient-text">en le voyant bouger.</span></h1>
           <p class="hero-lead">Tout le programme <strong>Data Structures & Algorithms</strong> : tableaux, tris, recherches, listes, piles, files, hachage, arbres, graphes, plus courts chemins, arbres couvrants et flot maximal. Chaque algorithme est expliqué, animé, codé en Python et accompagné de sa complexité exacte.</p>
           <div class="hero-actions">
@@ -125,7 +125,7 @@
           </div>
           <div class="hero-stats">
             <div class="stat"><strong>13</strong><span>chapitres</span></div>
-            <div class="stat"><strong>28</strong><span>animations</span></div>
+            <div class="stat"><strong>29</strong><span>animations</span></div>
             <div class="stat"><strong>40+</strong><span>formules</span></div>
             <div class="stat"><strong>100%</strong><span>Python</span></div>
           </div>
@@ -158,7 +158,7 @@
       <div class="intro-grid">
         <article class="mini-card reveal">
           <span class="mini-icon" aria-hidden="true">▶</span>
-          <h3>28 animations pilotables</h3>
+          <h3>29 animations pilotables</h3>
           <p>Lecture, pause, pas à pas, vitesse réglable et nouvelles données aléatoires.</p>
         </article>
         <article class="mini-card reveal">
@@ -180,4 +180,18 @@
 
       <div class="callout reveal">
         <strong>Comment lire ce cours :</strong> chaque section suit le même rythme — intuition, formule, animation, code, complexité, cas d’usage. Les formules sont rendues avec KaTeX et les blocs de code avec Prism. Le site fonctionne sans build ni framework : HTML, CSS et JavaScript natifs.
+      </div>
+
+      <div class="formula-glossary reveal">
+        <span class="eyebrow">Notation</span>
+        <h3>Comment lire les formules</h3>
+        <p>Avant chaque formule complète, une décomposition nomme ses symboles ; juste après, sa lecture textuelle, le mécanisme et un exemple concret. Les formules courtes en ligne réutilisent ce lexique, et les plus importantes sont accompagnées d’une lecture et d’un exemple. Voici les notations communes à tout le cours.</p>
+        <div class="concept-grid">
+          <div class="concept-card"><h4>T(n) et S(n)</h4><p><strong>T</strong> = temps ou nombre d’opérations ; <strong>S</strong> = espace mémoire. La lettre entre parenthèses est la taille d’entrée.</p></div>
+          <div class="concept-card"><h4>n, V, E</h4><p><strong>n</strong> = taille d’une collection ; <strong>V</strong> = nombre de sommets ; <strong>E</strong> = nombre d’arêtes.</p></div>
+          <div class="concept-card"><h4>O, Ω, Θ</h4><p><strong>O</strong> = borne supérieure ; <strong>Ω</strong> = borne inférieure ; <strong>Θ</strong> = borne exacte, quand les deux se rejoignent.</p></div>
+          <div class="concept-card"><h4>log</h4><p><strong>log n</strong> = logarithme de n, en base 2 sauf mention contraire. C’est le nombre de fois qu’on peut diviser n par 2.</p></div>
+          <div class="concept-card"><h4>Σ, ⌊ ⌋, ∞</h4><p><strong>Σ</strong> = somme ; <strong>⌊x⌋</strong> = arrondi vers le bas ; <strong>∞</strong> = infini, souvent une distance inconnue.</p></div>
+          <div class="concept-card"><h4>c et n₀</h4><p><strong>c</strong> = constante positive ; <strong>n₀</strong> = seuil à partir duquel une inégalité asymptotique devient vraie.</p></div>
+        </div>
       </div>
