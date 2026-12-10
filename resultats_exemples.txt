@@ -1,23 +1,25 @@
 Lignes chargées : 200000
-Trois premières : [(1, 'utilisateur_1', 81, True), (2, 'utilisateur_2', 3, False), (3, 'utilisateur_3', 31, True)]
+Trois premières : [(1, 'Manon', 81, True), (2, 'Maya', 3, False), (3, 'Clément', 31, True)]
 
 Recherche par id (300 cibles, 200 000 lignes)
-  liste de tuples :   811.45 ms
-  dict            :     0.11 ms
-  rapport         : x7129 plus rapide avec un dict
+  liste de tuples :   774.23 ms
+  dict            :     0.10 ms
+  rapport         : x7719 plus rapide avec un dict
 
 Dict nom -> score
-  taille               : 200000
-  score de utilisateur_42 : 20
+  clés distinctes (prénoms) : 120
+  exemple : score associé à 'Aaron' : 65
+  remarque : les prénoms se répètent ; le dict garde un seul score par prénom.
+  prénoms les plus fréquents : [('Simon', 1770), ('Enzo', 1767), ('Lina', 1762), ('Jeanne', 1760), ('Sophie', 1742)]
 
 Set des scores
   nombre de valeurs distinctes : 101
   valeurs                      : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]
 
 Counting Sort stable sur les lignes complètes
-  temps          : 26.7 ms
-  trois premières: [(14, 'utilisateur_14', 0, True), (103, 'utilisateur_103', 0, True), (186, 'utilisateur_186', 0, False)]
-  trois dernières: [(199715, 'utilisateur_199715', 100, False), (199816, 'utilisateur_199816', 100, False), (199931, 'utilisateur_199931', 100, False)]
+  temps          : 25.4 ms
+  trois premières: [(14, 'Lucas', 0, True), (103, 'Sacha', 0, True), (186, 'Enzo', 0, False)]
+  trois dernières: [(199715, 'Antoine', 100, False), (199816, 'Roxane', 100, False), (199931, 'Arnaud', 100, False)]
 
 Binary Search avec doublons (score 50)
   première occurrence : 99273

@@ -6,7 +6,8 @@ Ce fichier accompagne le cours. Il montre concrètement :
 2. pourquoi un tuple est adapté à une ligne figée ;
 3. pourquoi un dict et un set rendent les recherches quasi instantanées ;
 4. comment trier des lignes complètes avec un Counting Sort stable ;
-5. comment gérer les doublons avec bisect.
+5. comment gérer les doublons de score avec bisect ;
+6. pourquoi un prénom n'est pas une clé unique, contrairement à l'id.
 
 Utilisation :
     python3 exemples_structures.py
@@ -16,6 +17,7 @@ import bisect
 import csv
 import random
 import time
+from collections import Counter
 
 
 # ---------------------------------------------------------------------------
@@ -81,8 +83,10 @@ def construire_dict_par_nom(lignes):
     Complexité de construction : O(n) en moyenne.
     Complexité d'une recherche : O(1) en moyenne.
 
-    Attention : si deux lignes avaient le même nom, la seconde écraserait la
-    première. En contrepartie, l'accès par clé est immédiat.
+    Attention : les prénoms se répètent dans notre dataset (120 prénoms pour
+    200 000 lignes). Le dict ne garde donc qu'un score par prénom : la dernière
+    ligne lue écrase les précédentes. Pour un index complet, utiliser l'id
+    comme clé, ou associer à chaque prénom une liste de lignes.
     """
     return {nom: score for _, nom, score, _ in lignes}
 
@@ -201,9 +205,14 @@ if __name__ == "__main__":
 
     # --- Dict nom -> score ------------------------------------------------
     scores_par_nom = construire_dict_par_nom(lignes)
+    compteur_prenoms = Counter(ligne[1] for ligne in lignes)
+    prenom_exemple = lignes[41][1]
+
     print("Dict nom -> score")
-    print(f"  taille               : {len(scores_par_nom)}")
-    print(f"  score de utilisateur_42 : {scores_par_nom['utilisateur_42']}")
+    print(f"  clés distinctes (prénoms) : {len(scores_par_nom)}")
+    print(f"  exemple : score associé à {prenom_exemple!r} : {scores_par_nom[prenom_exemple]}")
+    print("  remarque : les prénoms se répètent ; le dict garde un seul score par prénom.")
+    print(f"  prénoms les plus fréquents : {compteur_prenoms.most_common(5)}")
     print()
 
     # --- Set des scores ---------------------------------------------------

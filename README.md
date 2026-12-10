@@ -8,10 +8,10 @@ Cours complet en français sur la complexité temporelle, illustré par un jeu d
 
 | Fichier | Description |
 |---|---|
-| [`time-complexity.md`](time-complexity.md) | Cours complet : Big O, structures, tris, recherches, CSV, benchmark, pièges |
+| [`time-complexity.md`](time-complexity.md) | Cours en 5 chapitres + annexes : Big O, structures, CSV, tris, recherches, benchmark, pièges |
 | [`donnees.csv`](donnees.csv) | 200 000 lignes : `id, nom, score, actif` |
 | [`echantillon.csv`](echantillon.csv) | Échantillon de 20 lignes pour les tests rapides |
-| [`generer_donnees.py`](generer_donnees.py) | Générateur commenté, graine 42, bibliothèque standard uniquement |
+| [`generer_donnees.py`](generer_donnees.py) | Générateur commenté, graines 42/43, bibliothèque standard uniquement |
 | [`benchmark_dsa.py`](benchmark_dsa.py) | Benchmark commenté : Bubble, Selection, Insertion, Quick, Merge, Counting, Radix, Linear/Binary Search |
 | [`exemples_structures.py`](exemples_structures.py) | List, tuple, dict, set, Counting Sort stable, `bisect` |
 | [`resultats_benchmark.txt`](resultats_benchmark.txt) | Sortie du benchmark |
@@ -36,7 +36,8 @@ Sous Windows, utiliser `python` à la place de `python3`.
 ## Le jeu de données
 
 - **200 000 lignes** + en-tête, UTF-8, séparateur virgule.
-- Colonnes : `id` (entier trié de 1 à 200 000), `nom` (`utilisateur_<id>`), `score` (entier de 0 à 100), `actif` (`True`/`False`).
+- Colonnes : `id` (entier unique et trié de 1 à 200 000), `nom` (prénom réel, non unique), `score` (entier de 0 à 100), `actif` (`True`/`False`).
+- **120 prénoms distincts** : chaque prénom apparaît environ **1 667 fois** (de 1 562 à 1 770 occurrences). L'`id` est donc la clé unique, pas le prénom.
 - **101 scores distincts**, environ **1 980 doublons par score**.
 - **100 071** profils actifs, **99 929** inactifs.
 - Les valeurs sont lues en `str` par le module `csv` ; il faut convertir `id` et `score` en `int`, et `actif` en `bool`.
@@ -74,7 +75,7 @@ Les temps absolus varient selon la machine ; le classement et les raisonnements 
 ## Reproductibilité
 
 - Aucune dépendance externe.
-- Données générées avec `random.Random(42)`.
+- Données générées avec `random.Random(42)` pour les scores/actifs et `random.Random(43)` pour les prénoms.
 - Chaque tri est vérifié contre `sorted()`.
 - Les tris `O(n²)` sont mesurés sur 5 000 éléments puis extrapolés (facteur 1 600) pour éviter des dizaines de minutes d'exécution.
 

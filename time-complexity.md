@@ -2,31 +2,77 @@
 
 ![Courbes de complexité : O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ), O(n!)](assets/courbes-complexite.png)
 
-> **Ce cours fusionne** le contenu initial du dépôt (courbes essentielles, structures et algorithmes associés à chaque classe de complexité) avec un cours détaillé, un jeu de données réel de **200 000 lignes** et des benchmarks reproductibles.
+> **Cours en français** sur la complexité temporelle, illustré par un jeu de données réel de **200 000 lignes** et des benchmarks reproductibles en Python.
 >
-> **Langage :** Python 3.12. **Données :** `donnees.csv`, 200 000 lignes, graine 42. **Mesures :** `resultats_benchmark.txt`, obtenues sur la machine de ce cours. Les temps absolus varient d'une machine à l'autre ; les raisonnements et le classement restent valables.
+> Ce cours fusionne le contenu initial du dépôt (courbes essentielles, structures et algorithmes associés à chaque classe de complexité) avec un cours détaillé, un jeu de données et des mesures.
+>
+> **Langage :** Python 3.12. **Données :** `donnees.csv`, 200 000 lignes, graines 42 (scores/actifs) et 43 (prénoms). **Mesures :** `resultats_benchmark.txt`, obtenues sur la machine de ce cours. Les temps absolus varient d'une machine à l'autre ; les raisonnements et le classement restent valables.
+
+## Avant de commencer
+
+### Objectifs du cours
+
+À la fin de ce cours, vous saurez :
+
+- lire et interpréter `O(1)`, `O(log n)`, `O(n)`, `O(n log n)`, `O(n²)`, `O(n³)`, `O(2ⁿ)` et `O(n!)` ;
+- expliquer le rôle de `n`, `k`, `d`, `b` et `log n` dans les formules ;
+- choisir entre liste, tuple, dictionnaire, set, pile, file, arbre et tas ;
+- comprendre pourquoi un tri en `O(n²)` s'effondre sur 200 000 lignes ;
+- savoir quand Counting Sort ou Radix Sort battent `sorted()` ;
+- choisir entre recherche linéaire, recherche binaire et dictionnaire ;
+- mesurer, vérifier et interpréter un benchmark sans se faire piéger par les constantes.
+
+### Prérequis
+
+- Savoir écrire une fonction et une boucle en Python.
+- Savoir ouvrir un fichier et lancer un script dans un terminal.
+- Aucun prérequis avancé en mathématiques : le cours explique `log n` et les formules au fur et à mesure.
+
+### Les fichiers du cours
+
+| Fichier | Rôle |
+|---|---|
+| `time-complexity.md` | Ce cours complet. |
+| `README.md` | Présentation rapide et index du dépôt. |
+| `donnees.csv` | Jeu de données principal : 200 000 lignes. |
+| `echantillon.csv` | Échantillon de 20 lignes pour déboguer. |
+| `generer_donnees.py` | Générateur commenté, graines 42 et 43. |
+| `benchmark_dsa.py` | Benchmark commenté des tris et recherches. |
+| `exemples_structures.py` | Exemples list/tuple/dict/set, Counting stable, `bisect`. |
+| `resultats_benchmark.txt` | Sortie du benchmark. |
+| `resultats_exemples.txt` | Sortie des exemples de structures. |
+| `assets/courbes-complexite.png` | Courbes de complexité du cours initial. |
+
+### Comment lire les mesures
+
+Les temps présentés dans ce cours ne sont pas des vérités universelles : ils dépendent du processeur, de la mémoire, de la version de Python et de la charge de la machine.
+
+- Le chronomètre utilisé est `time.perf_counter()`, plus précis que `time.time()` pour les durées courtes.
+- Les tris rapides sont mesurés sur les 200 000 scores ; on garde le meilleur temps de 3 exécutions pour réduire le bruit.
+- Les tris `O(n²)` sont mesurés sur les 5 000 premiers scores, puis extrapolés à 200 000 avec le facteur `(200 000 / 5 000)² = 1 600`. Les lancer directement prendrait des dizaines de minutes.
+- Chaque tri est vérifié : le résultat doit être exactement égal à `sorted(scores)`.
+
+Quand un temps est donné, il faut donc lire **l'ordre de grandeur et le classement**, pas seulement le nombre de millisecondes.
+
+### Plan du cours
+
+1. [Chapitre 1 — Comprendre la complexité temporelle](#ch1)
+2. [Chapitre 2 — Données, CSV et structures](#ch2)
+3. [Chapitre 3 — Trier](#ch3)
+4. [Chapitre 4 — Rechercher dans 200 000 lignes](#ch4)
+5. [Chapitre 5 — Mesurer, choisir et éviter les pièges](#ch5)
+6. [Annexes](#annexes)
 
 ---
 
-## Sommaire
+<a id="ch1"></a>
+## Chapitre 1 — Comprendre la complexité temporelle
 
-1. [Pourquoi parler de complexité temporelle ?](#1-pourquoi-parler-de-complexité-temporelle)
-2. [Le fichier CSV expliqué de A à Z](#2-le-fichier-csv-expliqué-de-a-à-z)
-3. [La notation Big O et les classes de complexité](#3-la-notation-big-o-et-les-classes-de-complexité)
-4. [Structures de données et coût des opérations](#4-structures-de-données-et-coût-des-opérations)
-5. [Méthodologie du benchmark](#5-méthodologie-du-benchmark)
-6. [Les algorithmes de tri, un par un](#6-les-algorithmes-de-tri-un-par-un)
-7. [Rechercher dans 200 000 lignes](#7-rechercher-dans-200-000-lignes)
-8. [Lire les résultats et choisir le bon algorithme](#8-lire-les-résultats-et-choisir-le-bon-algorithme)
-9. [Pièges, idées reçues et erreurs classiques](#9-pièges-idées-reçues-et-erreurs-classiques)
-10. [Questions fréquentes](#10-questions-fréquentes)
-11. [Glossaire](#11-glossaire)
-12. [Fichiers, commandes et reproductibilité](#12-fichiers-commandes-et-reproductibilité)
-13. [À retenir en une page](#13-à-retenir-en-une-page)
+> **Objectifs du chapitre :** comprendre ce que mesure la complexité, lire une notation Big O, distinguer les grandes classes de croissance et savoir interpréter les lettres `n`, `k`, `d`, `b` et `log n`.
 
----
+Ce chapitre pose les fondations. On y répond à trois questions : pourquoi le temps d'un programme augmente avec la taille des données, comment décrire cette augmentation sans dépendre de la machine, et comment comparer deux algorithmes sur 200 000 éléments.
 
-## 1. Pourquoi parler de complexité temporelle ?
+### 1.1 Pourquoi parler de complexité temporelle ?
 
 Un programme peut être « correct » et pourtant inutilisable : si trier 200 000 lignes prend une heure au lieu de 30 millisecondes, le problème n'est plus l'exactitude du résultat mais le **coût** du calcul.
 
@@ -45,7 +91,7 @@ Exemple concret avec notre jeu de données :
 - Une recherche binaire en inspecte au plus **18**.
 - Ce n'est pas un détail : sur 1 000 recherches, on passe de plusieurs secondes à quelques millisecondes.
 
-### Théorie et mesure sont complémentaires
+#### Théorie et mesure sont complémentaires
 
 | Approche | Ce qu'elle apporte | Ce qu'elle ne dit pas |
 |---|---|---|
@@ -54,7 +100,7 @@ Exemple concret avec notre jeu de données :
 
 Un bon cours utilise les deux : la théorie pour choisir, la mesure pour vérifier. C'est exactement ce que fait ce dépôt.
 
-### Ce que vous saurez faire à la fin
+#### Ce que vous saurez faire à la fin
 
 - Lire une formule comme `O(n log n)`, `O(n + k)` ou `O(d(n + b))`.
 - Distinguer `O(1)`, `O(log n)`, `O(n)`, `O(n log n)`, `O(n²)`, `O(n³)`, `O(2ⁿ)` et `O(n!)`.
@@ -64,11 +110,150 @@ Un bon cours utilise les deux : la théorie pour choisir, la mesure pour vérifi
 - Choisir entre recherche linéaire, recherche binaire et dictionnaire.
 - Éviter les pièges classiques : constantes, doublons, stabilité, prérequis, `+=` dans une boucle.
 
+### 1.2 La notation Big O et les classes de complexité
+
+#### Définition intuitive
+
+`O(g(n))` désigne l'ensemble des fonctions qui ne croissent pas plus vite qu'un multiple constant de `g(n)` quand `n` devient grand.
+
+Formellement, `f(n) = O(g(n))` s'il existe deux constantes positives `c` et `n₀` telles que, pour tout `n ≥ n₀` :
+
+```text
+f(n) ≤ c × g(n)
+```
+
+En pratique :
+
+- On ignore les constantes multiplicatives : `3n + 5` devient `O(n)`.
+- On ignore les termes d'ordre inférieur : `n² + 100n + 7` devient `O(n²)`.
+- On garde le terme qui domine quand `n` grandit.
+
+#### Pourquoi ignorer les constantes ?
+
+Parce qu'elles dépendent de la machine et du langage, alors que la classe de croissance est structurelle. Mais attention : **ignorer les constantes ne signifie pas qu'elles sont négligeables en pratique**. Un algorithme `O(n log n)` écrit en C peut battre un algorithme `O(n)` écrit en Python pur. Nous le verrons avec Counting Sort et `sorted()`.
+
+#### Meilleur cas, cas moyen, pire cas
+
+Un même algorithme peut avoir plusieurs complexités :
+
+| Algorithme | Meilleur cas | Cas moyen | Pire cas |
+|---|---|---|---|
+| Bubble Sort (avec arrêt anticipé) | `O(n)` | `O(n²)` | `O(n²)` |
+| Insertion Sort | `O(n)` | `O(n²)` | `O(n²)` |
+| Quick Sort | `O(n log n)` | `O(n log n)` | `O(n²)` |
+| Merge Sort | `O(n log n)` | `O(n log n)` | `O(n log n)` |
+| Binary Search | `O(1)` | `O(log n)` | `O(log n)` |
+| Counting Sort | `O(n + k)` | `O(n + k)` | `O(n + k)` |
+
+En général, on retient le **pire cas** pour garantir une borne, mais le **cas moyen** et la **forme réelle des données** comptent pour choisir.
+
+#### Les lettres des formules
+
+| Symbole | Signification | Valeur dans notre jeu de données |
+|---|---|---|
+| `n` | Nombre d'éléments à traiter | 200 000 (ou 5 000 sur l'extrait des tris lents) |
+| `k` | Nombre de valeurs possibles (étendue des clés) | 101, pour les scores de 0 à 100 |
+| `d` | Nombre de chiffres du plus grand nombre | 3 pour 100 en base 10 |
+| `b` | Base de découpage des chiffres | 10 (chiffres 0 à 9) |
+| `log n` | Nombre de fois qu'on peut diviser `n` par 2 avant d'arriver à 1 | `log2(200 000) ≈ 17,6`, donc environ 18 étapes |
+
+**Attention sur `k` :** `k` est l'**étendue** des valeurs possibles, pas forcément le nombre de valeurs distinctes. Si les scores valaient seulement `0`, `100` et `1000`, il y aurait 3 valeurs distinctes mais `k = 1001` pour Counting Sort. C'est un piège important.
+
+#### Les grandes classes de complexité
+
+| Classe | Nom | Comportement | Exemples d'algorithmes / opérations |
+|---|---|---|---|
+| `O(1)` | Constante | Le temps ne dépend pas de `n` | Accès à `tab[i]`, `push`/`pop` sur une pile, recherche moyenne dans une table de hachage |
+| `O(log n)` | Logarithmique | La courbe s'aplatit vite : on divise l'espace de recherche à chaque étape | Binary Search, opérations dans un arbre binaire de recherche équilibré (AVL, Red-Black), tas binaire |
+| `O(n)` | Linéaire | Le temps suit une droite proportionnelle à `n` | Linear Search, parcours d'une liste chaînée, recherche du minimum/maximum, Counting Sort et Radix Sort quand la plage est bornée |
+| `O(n log n)` | Linéarithmique | Courbe intermédiaire, efficace pour trier de grands volumes | Merge Sort, Quick Sort en cas moyen, Heap Sort, tris natifs de la plupart des langages |
+| `O(n²)` | Quadratique | Explosion rapide dès que `n` grandit ; souvent deux boucles imbriquées | Bubble Sort, Selection Sort, Insertion Sort dans le pire cas, Quick Sort avec un mauvais pivot |
+| `O(n³)` | Cubique | Trois boucles imbriquées ; coûteux au-delà de quelques centaines d'éléments | Multiplication naïve de matrices, certains algorithmes de graphes |
+| `O(2ⁿ)` | Exponentielle | Chaque nouvel élément double le volume de calcul | Fibonacci récursif naïf, énumération de tous les sous-ensembles, backtracking/force brute |
+| `O(n!)` | Factorielle | La courbe la plus abrupte ; vite hors de portée | Génération de toutes les permutations, force brute naïve du voyageur de commerce (TSP) |
+
+#### Les courbes expliquées
+
+- **Constante (`O(1)`)** : la courbe est plate. Que `n` vaille 10 ou 200 000, le nombre d'opérations reste le même. Exemple : `arr[i]` calcule directement l'adresse de la case.
+- **Logarithmique (`O(log n)`)** : la courbe monte puis s'aplatit. On divise l'espace de recherche par deux à chaque étape. Pour 200 000, il faut environ 18 étapes.
+- **Linéaire (`O(n)`)** : la courbe est une droite. Doubler les données double le temps. Exemple : parcourir une liste une fois.
+- **Linéarithmique (`O(n log n)`)** : la courbe « dorée » des tris efficaces. On découpe en environ 18 niveaux et on traite `n` éléments par niveau.
+- **Quadratique (`O(n²)`)** : la courbe explose. `n` doublé donne un travail multiplié par 4 ; `n` multiplié par 40 donne un travail multiplié par 1 600.
+- **Exponentielle (`O(2ⁿ)`)** : chaque élément supplémentaire double le travail. Inutilisable au-delà de quelques dizaines d'éléments.
+- **Factorielle (`O(n!)`)** : chaque élément supplémentaire multiplie le travail par `n`. Inutilisable dès que `n` dépasse quelques dizaines.
+
+#### Table de croissance
+
+Voici des ordres de grandeur. Les valeurs exactes importent moins que les rapports.
+
+| `n` | `log2 n` | `n` | `n log2 n` | `n²` | `n³` | `2ⁿ` | `n!` |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 3,3 | 10 | 33 | 100 | 1 000 | 1 024 | 3 628 800 |
+| 20 | 4,3 | 20 | 86 | 400 | 8 000 | 1 048 576 | 2,4 × 10¹⁸ |
+| 50 | 5,6 | 50 | 282 | 2 500 | 125 000 | 1,1 × 10¹⁵ | 3,0 × 10⁶⁴ |
+| 100 | 6,6 | 100 | 664 | 10 000 | 1 000 000 | 1,3 × 10³⁰ | 9,3 × 10¹⁵⁷ |
+| 200 000 | 17,6 | 200 000 | ≈ 3,5 × 10⁶ | 4,0 × 10¹⁰ | 8,0 × 10¹⁵ | 1,6 × 10⁶⁰²⁰⁵ | astronomique |
+
+Lecture :
+
+- Pour `n = 200 000`, un algorithme en `O(n log n)` fait environ **3,5 millions** d'opérations élémentaires.
+- Un algorithme en `O(n²)` en fait **40 milliards**.
+- Un algorithme en `O(2ⁿ)` ou `O(n!)` n'est même pas envisageable : le nombre d'opérations dépasse le nombre d'atomes de l'univers observable.
+- Le rapport entre `n²` et `n log n` est d'environ **11 400** pour `n = 200 000`. C'est pourquoi quelques minutes remplacent quelques millisecondes.
+
+#### Pourquoi `× 40² = × 1 600` ?
+
+Quand on passe de 5 000 à 200 000 éléments, `n` est multiplié par 40.
+
+- Un algorithme en `O(n)` voit son travail multiplié par **40**.
+- Un algorithme en `O(n²)` voit son travail multiplié par **40² = 1 600**.
+- Un algorithme en `O(n log n)` voit son travail multiplié par environ **40 × (18 / 12)** si on compare les logarithmes, mais l'ordre de grandeur reste bien plus faible qu'un facteur 1 600.
+
+C'est ce facteur qui transforme 1,3 seconde sur 5 000 éléments en environ 35 minutes sur 200 000 pour Bubble Sort. L'extrapolation est approximative, mais le message est clair : un `O(n²)` ne passe pas à l'échelle.
+
+#### Lire les formules sur nos données
+
+| Formule | Traduction simple | Calcul sur nos données | Ce que ça donne |
+|---|---|---|---|
+| `O(1)` | Temps fixe, peu importe la taille | 1 accès `tab[i]` | Instantané |
+| `O(log n)` | On coupe en deux à chaque étape | environ 18 étapes pour 200 000 | Binary Search : ultra rapide |
+| `O(n)` | On parcourt tout une fois | 200 000 tours | Linear Search : un tour passe, 1 000 pèsent |
+| `O(n + k)` | Un passage sur les données, un sur les compteurs | 200 000 + 101 | Counting Sort : gagne car `k` est petit |
+| `O(d(n + b))` | `d` passes de rangement dans `b` paquets | 3 × (200 000 + 10) | Radix Sort : linéaire, mais 3 passes |
+| `O(n log n)` | On découpe (environ 18 niveaux) et on traite `n` à chaque niveau | 200 000 × 18 ≈ 3,6 millions | Quick, Merge, `sorted()` : solide partout |
+| `O(n²)` | Presque chaque élément comparé aux autres | 200 000² = 40 milliards | Bubble, Selection, Insertion : s'effondrent |
+| `O(2ⁿ)` | Chaque élément double le travail | 2²⁰⁰⁰⁰⁰ | Impossible |
+| `O(n!)` | Chaque élément multiplie le travail par `n` | 200 000! | Impossible |
+
+#### Ce qui piège souvent
+
+- **`O(1)` ne veut pas dire « zéro temps »** : cela veut dire que le temps ne dépend pas de `n`.
+- **`O(log n)` n'est pas toujours plus rapide qu'un `O(n)`** pour de petites tailles : les constantes peuvent inverser le classement. Mais pour `n = 200 000`, l'écart est net.
+- **Même `O(...)`, pas même chrono** : `sorted()` et Merge Sort sont tous les deux en `O(n log n)`, mais `sorted()` est écrit en C et alloue moins.
+- **Le `O(...)` cache les prérequis** : Binary Search coûte `O(log n)` par recherche, mais exige un tableau déjà trié. Le tri initial coûte `O(n log n)`.
+- **Le `O(...)` cache la forme des données** : beaucoup de doublons, un tableau déjà trié, des clés de grande taille : tout cela change le comportement réel.
+- **Les constantes comptent** : un algorithme théoriquement meilleur peut perdre en pratique s'il est mal implémenté ou s'il alloue trop.
+
+### À retenir — Chapitre 1
+
+- La complexité décrit une **croissance**, pas une durée en millisecondes.
+- Les classes usuelles sont `O(1)`, `O(log n)`, `O(n)`, `O(n log n)`, `O(n²)`, `O(n³)`, `O(2ⁿ)` et `O(n!)`.
+- Pour `n = 200 000` : `log2 n ≈ 18`, `n log n ≈ 3,5 millions`, `n² = 40 milliards`.
+- Les constantes, la forme des données et les prérequis cachés comptent autant que la classe de complexité.
+- Un algorithme `O(n log n)` peut battre un `O(n)` en pratique s'il est mieux implémenté.
+
 ---
 
-## 2. Le fichier CSV expliqué de A à Z
+<a id="ch2"></a>
+## Chapitre 2 — Données, CSV et structures
 
-### 2.1 Vue d'ensemble
+> **Objectifs du chapitre :** lire le fichier `donnees.csv`, convertir les types, comprendre les statistiques du jeu de données et choisir la bonne structure Python selon l'opération à effectuer.
+
+Un algorithme ne vit pas dans le vide : il travaille sur des données stockées dans des structures. Avant de trier ou de chercher, il faut donc savoir ce que contient le fichier et ce que coûte chaque opération sur une liste, un tuple, un dictionnaire ou un ensemble.
+
+### 2.1 Le fichier CSV expliqué de A à Z
+
+#### Vue d'ensemble
 
 Le fichier `donnees.csv` contient **200 000 lignes de données** plus une ligne d'en-tête.
 
@@ -80,12 +265,12 @@ Le fichier `donnees.csv` contient **200 000 lignes de données** plus une ligne 
 | Séparateur | virgule `,` |
 | Lignes de données | 200 000 |
 | Lignes totales avec en-tête | 200 001 |
-| Généré avec | `generer_donnees.py`, graine `42` |
+| Généré avec | `generer_donnees.py`, graines `42` (scores/actifs) et `43` (prénoms) |
 | Échantillon réduit | `echantillon.csv`, 20 lignes |
 
 Le fichier est **déterministe** : avec la même graine et la même version de Python, tout le monde obtient exactement les mêmes valeurs. C'est essentiel pour comparer des mesures et corriger des exercices.
 
-### 2.2 L'en-tête et les colonnes
+#### L'en-tête et les colonnes
 
 L'en-tête est :
 
@@ -98,40 +283,44 @@ Chaque ligne contient quatre champs :
 | Colonne | Type réel dans le CSV | Type après conversion | Signification |
 |---|---|---|---|
 | `id` | chaîne de caractères | `int` | Identifiant unique, de 1 à 200 000 |
-| `nom` | chaîne de caractères | `str` | Nom de l'utilisateur, ici `utilisateur_<id>` |
+| `nom` | chaîne de caractères | `str` | Prénom réel tiré d'une liste de 120 prénoms ; non unique |
 | `score` | chaîne de caractères | `int` | Score entier entre 0 et 100 inclus |
 | `actif` | chaîne `True` ou `False` | `bool` | Indique si le profil est actif |
 
 **Point crucial :** dans un fichier CSV, **tout est du texte**. Le module `csv` de Python ne devine pas les types. Quand on lit `81`, on obtient la chaîne `"81"`, pas l'entier `81`. Quand on lit `True`, on obtient la chaîne `"True"`, pas le booléen `True`.
 
-### 2.3 Les 10 premières lignes
+#### Les 10 premières lignes
 
 ```csv
 id,nom,score,actif
-1,utilisateur_1,81,True
-2,utilisateur_2,3,False
-3,utilisateur_3,31,True
-4,utilisateur_4,17,True
-5,utilisateur_5,86,True
-6,utilisateur_6,75,False
-7,utilisateur_7,4,True
-8,utilisateur_8,11,True
-9,utilisateur_9,29,True
-10,utilisateur_10,71,True
+1,Manon,81,True
+2,Maya,3,False
+3,Clément,31,True
+4,Yanis,17,True
+5,Ambre,86,True
+6,Bérénice,75,False
+7,Joséphine,4,True
+8,Mathis,11,True
+9,Clément,29,True
+10,Adrien,71,True
 ```
 
 Lecture de la première ligne de données :
 
 - `id = 1`
-- `nom = "utilisateur_1"`
+- `nom = "Manon"`
 - `score = 81`
 - `actif = "True"` (une chaîne, à convertir en booléen)
 
-### 2.4 Statistiques du jeu de données
+La ligne 453, par exemple, est `453,Amaury,29,True` : le prénom est Amaury, le score vaut 29 et le profil est actif.
+
+#### Statistiques du jeu de données
 
 | Statistique | Valeur |
 |---|---|
 | Nombre de lignes | 200 000 |
+| Prénoms distincts | 120 |
+| Occurrences par prénom | environ 1 667 en moyenne (de 1 562 à 1 770) |
 | Scores distincts | 101 (toutes les valeurs de 0 à 100) |
 | Occurrences par score | environ 1 980 en moyenne (de 1 857 à 2 094 selon la valeur) |
 | Profils actifs (`True`) | 100 071 |
@@ -142,12 +331,13 @@ Lecture de la première ligne de données :
 
 Ces chiffres ne sont pas décoratifs. Ils expliquent une grande partie des résultats :
 
+- **120 prénoms pour 200 000 lignes** : un prénom apparaît environ 1 667 fois. `nom` n'est pas une clé unique ; `id` l'est.
 - **101 valeurs possibles pour `score`** : le nombre de valeurs possibles `k` est minuscule devant `n = 200 000`. C'est le terrain idéal pour Counting Sort.
 - **Environ 1 980 doublons par score** : un tri qui gère mal les égalités peut s'effondrer. Un Quick Sort naïf à deux zones souffre ; un Quick Sort à trois zones résiste.
 - **Les `id` sont déjà triés** : Binary Search peut être utilisé directement sur les identifiants. Dans un fichier quelconque, il faudrait d'abord trier.
 - **`actif` est presque équilibré** : les deux modalités sont représentées, ce qui évite un cas artificiel où une seule valeur existe.
 
-### 2.5 Pourquoi un CSV plutôt qu'une liste collée dans le code ?
+#### Pourquoi un CSV plutôt qu'une liste collée dans le code ?
 
 Pour 20 lignes, une liste Python est parfaitement raisonnable. Pour 200 000 lignes, le fichier CSV est nettement préférable :
 
@@ -162,13 +352,13 @@ Pour 20 lignes, une liste Python est parfaitement raisonnable. Pour 200 000 lign
 
 Le CSV est un **format d'échange**, pas un format de calcul. On le lit une fois pour charger les données en mémoire, puis on travaille sur des listes, des dictionnaires ou des ensembles.
 
-### 2.6 Ouvrir le CSV dans un tableur
+#### Ouvrir le CSV dans un tableur
 
 - **LibreOffice Calc** : `Fichier > Ouvrir`, choisir `donnees.csv`, vérifier le séparateur virgule et l'encodage UTF-8.
 - **Excel français** : Excel attend souvent le point-virgule `;` comme séparateur. Utiliser `Données > À partir d'un fichier texte` et choisir explicitement la virgule, ou régénérer un fichier avec `delimiter=";"`.
-- **Attention** : ne pas enregistrer le fichier en CSV avec un autre encodage, sinon les accents et les noms peuvent être corrompus. Notre fichier n'a pas d'accents, mais le réflexe est important.
+- **Attention** : ne pas enregistrer le fichier en CSV avec un autre encodage, sinon les accents et les noms peuvent être corrompus. Notre fichier contient des prénoms accentués (Chloé, Joséphine, etc.), donc l'UTF-8 est important.
 
-### 2.7 Lire le CSV en Python, avec conversion des types
+#### Lire le CSV en Python, avec conversion des types
 
 ```python
 import csv
@@ -196,7 +386,7 @@ Pourquoi `newline=""` ? La documentation Python le recommande pour éviter les l
 
 Pourquoi `.strip().lower() == "true"` plutôt que `== "True"` ? Pour être robuste aux espaces et aux variantes de casse. Dans notre fichier, `== "True"` suffit, mais la version robuste est une meilleure habitude.
 
-### 2.8 Vérifier l'intégrité du fichier
+#### Vérifier l'intégrité du fichier
 
 Avant de mesurer quoi que ce soit, on vérifie que les données sont bien celles attendues :
 
@@ -213,7 +403,9 @@ assert lecteur.fieldnames == ["id", "nom", "score", "actif"]
 
 scores = [int(ligne["score"]) for ligne in lignes]
 actifs = [ligne["actif"] for ligne in lignes]
+noms = [ligne["nom"] for ligne in lignes]
 
+assert len(set(noms)) == 120
 assert len(set(scores)) == 101
 assert min(scores) == 0 and max(scores) == 100
 assert actifs.count("True") == 100_071
@@ -222,7 +414,7 @@ assert actifs.count("False") == 99_929
 print("Fichier valide :", len(lignes), "lignes")
 ```
 
-### 2.9 Régénérer le fichier
+#### Régénérer le fichier
 
 ```bash
 python3 generer_donnees.py 20 echantillon.csv
@@ -231,147 +423,20 @@ python3 generer_donnees.py 200000 donnees.csv
 
 Sous Windows, remplacer `python3` par `python` si nécessaire.
 
-Le script `generer_donnees.py` est commenté et n'utilise que la bibliothèque standard. Il crée un générateur aléatoire **local** avec `random.Random(seed)` : l'état global du module `random` n'est pas modifié, et le résultat est reproductible.
+Le script `generer_donnees.py` est commenté et n'utilise que la bibliothèque standard. Il crée deux générateurs locaux et reproductibles : `random.Random(42)` pour les scores et `actif`, et `random.Random(43)` pour les prénoms. L'état global du module `random` n'est pas modifié. Les scores et `actif` ne dépendent que de la graine 42 ; la colonne `nom` dépend de la graine 43.
 
-### 2.10 Ce qu'il faut retenir du CSV
+#### Ce qu'il faut retenir du CSV
 
 - 200 000 lignes, 4 colonnes, UTF-8, séparateur virgule.
 - Tout est lu en `str` : convertir `id` et `score` en `int`, `actif` en `bool`.
-- `id` est trié, `score` a 101 valeurs et beaucoup de doublons.
+- `id` est unique et trié ; `nom` est un prénom réel, non unique (120 prénoms).
+- `score` a 101 valeurs et beaucoup de doublons.
 - Le fichier est un jeu de données de cours : il est assez gros pour que les complexités se voient, assez structuré pour être compris.
 - Le fichier `echantillon.csv` sert à déboguer sans attendre ; `donnees.csv` sert à mesurer.
 
----
+### 2.2 Structures de données et coût des opérations
 
-## 3. La notation Big O et les classes de complexité
-
-### 3.1 Définition intuitive
-
-`O(g(n))` désigne l'ensemble des fonctions qui ne croissent pas plus vite qu'un multiple constant de `g(n)` quand `n` devient grand.
-
-Formellement, `f(n) = O(g(n))` s'il existe deux constantes positives `c` et `n₀` telles que, pour tout `n ≥ n₀` :
-
-```text
-f(n) ≤ c × g(n)
-```
-
-En pratique :
-
-- On ignore les constantes multiplicatives : `3n + 5` devient `O(n)`.
-- On ignore les termes d'ordre inférieur : `n² + 100n + 7` devient `O(n²)`.
-- On garde le terme qui domine quand `n` grandit.
-
-### 3.2 Pourquoi ignorer les constantes ?
-
-Parce qu'elles dépendent de la machine et du langage, alors que la classe de croissance est structurelle. Mais attention : **ignorer les constantes ne signifie pas qu'elles sont négligeables en pratique**. Un algorithme `O(n log n)` écrit en C peut battre un algorithme `O(n)` écrit en Python pur. Nous le verrons avec Counting Sort et `sorted()`.
-
-### 3.3 Meilleur cas, cas moyen, pire cas
-
-Un même algorithme peut avoir plusieurs complexités :
-
-| Algorithme | Meilleur cas | Cas moyen | Pire cas |
-|---|---|---|---|
-| Bubble Sort (avec arrêt anticipé) | `O(n)` | `O(n²)` | `O(n²)` |
-| Insertion Sort | `O(n)` | `O(n²)` | `O(n²)` |
-| Quick Sort | `O(n log n)` | `O(n log n)` | `O(n²)` |
-| Merge Sort | `O(n log n)` | `O(n log n)` | `O(n log n)` |
-| Binary Search | `O(1)` | `O(log n)` | `O(log n)` |
-| Counting Sort | `O(n + k)` | `O(n + k)` | `O(n + k)` |
-
-En général, on retient le **pire cas** pour garantir une borne, mais le **cas moyen** et la **forme réelle des données** comptent pour choisir.
-
-### 3.4 Les lettres des formules
-
-| Symbole | Signification | Valeur dans notre jeu de données |
-|---|---|---|
-| `n` | Nombre d'éléments à traiter | 200 000 (ou 5 000 sur l'extrait des tris lents) |
-| `k` | Nombre de valeurs possibles (étendue des clés) | 101, pour les scores de 0 à 100 |
-| `d` | Nombre de chiffres du plus grand nombre | 3 pour 100 en base 10 |
-| `b` | Base de découpage des chiffres | 10 (chiffres 0 à 9) |
-| `log n` | Nombre de fois qu'on peut diviser `n` par 2 avant d'arriver à 1 | `log2(200 000) ≈ 17,6`, donc environ 18 étapes |
-
-**Attention sur `k` :** `k` est l'**étendue** des valeurs possibles, pas forcément le nombre de valeurs distinctes. Si les scores valaient seulement `0`, `100` et `1000`, il y aurait 3 valeurs distinctes mais `k = 1001` pour Counting Sort. C'est un piège important.
-
-### 3.5 Les grandes classes de complexité
-
-| Classe | Nom | Comportement | Exemples d'algorithmes / opérations |
-|---|---|---|---|
-| `O(1)` | Constante | Le temps ne dépend pas de `n` | Accès à `tab[i]`, `push`/`pop` sur une pile, recherche moyenne dans une table de hachage |
-| `O(log n)` | Logarithmique | La courbe s'aplatit vite : on divise l'espace de recherche à chaque étape | Binary Search, opérations dans un arbre binaire de recherche équilibré (AVL, Red-Black), tas binaire |
-| `O(n)` | Linéaire | Le temps suit une droite proportionnelle à `n` | Linear Search, parcours d'une liste chaînée, recherche du minimum/maximum, Counting Sort et Radix Sort quand la plage est bornée |
-| `O(n log n)` | Linéarithmique | Courbe intermédiaire, efficace pour trier de grands volumes | Merge Sort, Quick Sort en cas moyen, Heap Sort, tris natifs de la plupart des langages |
-| `O(n²)` | Quadratique | Explosion rapide dès que `n` grandit ; souvent deux boucles imbriquées | Bubble Sort, Selection Sort, Insertion Sort dans le pire cas, Quick Sort avec un mauvais pivot |
-| `O(n³)` | Cubique | Trois boucles imbriquées ; coûteux au-delà de quelques centaines d'éléments | Multiplication naïve de matrices, certains algorithmes de graphes |
-| `O(2ⁿ)` | Exponentielle | Chaque nouvel élément double le volume de calcul | Fibonacci récursif naïf, énumération de tous les sous-ensembles, backtracking/force brute |
-| `O(n!)` | Factorielle | La courbe la plus abrupte ; vite hors de portée | Génération de toutes les permutations, force brute naïve du voyageur de commerce (TSP) |
-
-### 3.6 Les courbes expliquées
-
-- **Constante (`O(1)`)** : la courbe est plate. Que `n` valle 10 ou 200 000, le nombre d'opérations reste le même. Exemple : `arr[i]` calcule directement l'adresse de la case.
-- **Logarithmique (`O(log n)`)** : la courbe monte puis s'aplatit. On divise l'espace de recherche par deux à chaque étape. Pour 200 000, il faut environ 18 étapes.
-- **Linéaire (`O(n)`)** : la courbe est une droite. Doubler les données double le temps. Exemple : parcourir une liste une fois.
-- **Linéarithmique (`O(n log n)`)** : la courbe « dorée » des tris efficaces. On découpe en environ 18 niveaux et on traite `n` éléments par niveau.
-- **Quadratique (`O(n²)`)** : la courbe explose. `n` doublé donne un travail multiplié par 4 ; `n` multiplié par 40 donne un travail multiplié par 1 600.
-- **Exponentielle (`O(2ⁿ)`)** : chaque élément supplémentaire double le travail. Inutilisable au-delà de quelques dizaines d'éléments.
-- **Factorielle (`O(n!)`)** : chaque élément supplémentaire multiplie le travail par `n`. Inutilisable dès que `n` dépasse quelques dizaines.
-
-### 3.7 Table de croissance
-
-Voici des ordres de grandeur. Les valeurs exactes importent moins que les rapports.
-
-| `n` | `log2 n` | `n` | `n log2 n` | `n²` | `n³` | `2ⁿ` | `n!` |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 3,3 | 10 | 33 | 100 | 1 000 | 1 024 | 3 628 800 |
-| 20 | 4,3 | 20 | 86 | 400 | 8 000 | 1 048 576 | 2,4 × 10¹⁸ |
-| 50 | 5,6 | 50 | 282 | 2 500 | 125 000 | 1,1 × 10¹⁵ | 3,0 × 10⁶⁴ |
-| 100 | 6,6 | 100 | 664 | 10 000 | 1 000 000 | 1,3 × 10³⁰ | 9,3 × 10¹⁵⁷ |
-| 200 000 | 17,6 | 200 000 | ≈ 3,5 × 10⁶ | 4,0 × 10¹⁰ | 8,0 × 10¹⁵ | 1,6 × 10⁶⁰²⁰⁵ | astronomique |
-
-Lecture :
-
-- Pour `n = 200 000`, un algorithme en `O(n log n)` fait environ **3,5 millions** d'opérations élémentaires.
-- Un algorithme en `O(n²)` en fait **40 milliards**.
-- Un algorithme en `O(2ⁿ)` ou `O(n!)` n'est même pas envisageable : le nombre d'opérations dépasse le nombre d'atomes de l'univers observable.
-- Le rapport entre `n²` et `n log n` est d'environ **11 400** pour `n = 200 000`. C'est pourquoi quelques minutes remplacent quelques millisecondes.
-
-### 3.8 Pourquoi `× 40² = × 1 600` ?
-
-Quand on passe de 5 000 à 200 000 éléments, `n` est multiplié par 40.
-
-- Un algorithme en `O(n)` voit son travail multiplié par **40**.
-- Un algorithme en `O(n²)` voit son travail multiplié par **40² = 1 600**.
-- Un algorithme en `O(n log n)` voit son travail multiplié par environ **40 × (18 / 12)** si on compare les logarithmes, mais l'ordre de grandeur reste bien plus faible qu'un facteur 1 600.
-
-C'est ce facteur qui transforme 1,3 seconde sur 5 000 éléments en environ 35 minutes sur 200 000 pour Bubble Sort. L'extrapolation est approximative, mais le message est clair : un `O(n²)` ne passe pas à l'échelle.
-
-### 3.9 Lire les formules sur nos données
-
-| Formule | Traduction simple | Calcul sur nos données | Ce que ça donne |
-|---|---|---|---|
-| `O(1)` | Temps fixe, peu importe la taille | 1 accès `tab[i]` | Instantané |
-| `O(log n)` | On coupe en deux à chaque étape | environ 18 étapes pour 200 000 | Binary Search : ultra rapide |
-| `O(n)` | On parcourt tout une fois | 200 000 tours | Linear Search : un tour passe, 1 000 pèsent |
-| `O(n + k)` | Un passage sur les données, un sur les compteurs | 200 000 + 101 | Counting Sort : gagne car `k` est petit |
-| `O(d(n + b))` | `d` passes de rangement dans `b` paquets | 3 × (200 000 + 10) | Radix Sort : linéaire, mais 3 passes |
-| `O(n log n)` | On découpe (environ 18 niveaux) et on traite `n` à chaque niveau | 200 000 × 18 ≈ 3,6 millions | Quick, Merge, `sorted()` : solide partout |
-| `O(n²)` | Presque chaque élément comparé aux autres | 200 000² = 40 milliards | Bubble, Selection, Insertion : s'effondrent |
-| `O(2ⁿ)` | Chaque élément double le travail | 2²⁰⁰⁰⁰⁰ | Impossible |
-| `O(n!)` | Chaque élément multiplie le travail par `n` | 200 000! | Impossible |
-
-### 3.10 Ce qui piège souvent
-
-- **`O(1)` ne veut pas dire « zéro temps »** : cela veut dire que le temps ne dépend pas de `n`.
-- **`O(log n)` n'est pas toujours plus rapide qu'un `O(n)`** pour de petites tailles : les constantes peuvent inverser le classement. Mais pour `n = 200 000`, l'écart est net.
-- **Même `O(...)`, pas même chrono** : `sorted()` et Merge Sort sont tous les deux en `O(n log n)`, mais `sorted()` est écrit en C et alloue moins.
-- **Le `O(...)` cache les prérequis** : Binary Search coûte `O(log n)` par recherche, mais exige un tableau déjà trié. Le tri initial coûte `O(n log n)`.
-- **Le `O(...)` cache la forme des données** : beaucoup de doublons, un tableau déjà trié, des clés de grande taille : tout cela change le comportement réel.
-- **Les constantes comptent** : un algorithme théoriquement meilleur peut perdre en pratique s'il est mal implémenté ou s'il alloue trop.
-
----
-
-## 4. Structures de données et coût des opérations
-
-### 4.1 Le tableau et la liste Python
+#### Le tableau et la liste Python
 
 En algorithmique, un **tableau** range ses éléments côte à côte en mémoire. Chaque case a la même taille, donc l'ordinateur calcule directement l'adresse de la case `i` sans parcourir le début.
 
@@ -385,7 +450,7 @@ Conséquences :
 - Chercher une valeur avec `x in tab` parcourt la liste : `O(n)`.
 - La mémoire d'une liste contient les références et un surplus de capacité ; elle n'est pas « gratuite ».
 
-### 4.2 Le tuple
+#### Le tuple
 
 Un tuple est une séquence **immuable**. Il est adapté à une ligne de données figée `(id, nom, score, actif)`.
 
@@ -395,7 +460,7 @@ Un tuple est une séquence **immuable**. Il est adapté à une ligne de données
 - Mémoire : légèrement plus léger qu'une liste.
 - Hachabilité : un tuple est hachable si tous ses éléments le sont. Il peut donc servir de clé de dictionnaire ou d'élément de set.
 
-### 4.3 Le dictionnaire
+#### Le dictionnaire
 
 Un dictionnaire associe des clés à des valeurs. En interne, il utilise une **table de hachage**.
 
@@ -405,9 +470,9 @@ Un dictionnaire associe des clés à des valeurs. En interne, il utilise une **t
 - Ordre : depuis Python 3.7, l'ordre d'insertion est conservé.
 - Mémoire : plus gourmand qu'une liste ou un tuple.
 
-C'est la structure idéale pour un annuaire `nom -> score` ou `id -> ligne`.
+C'est la structure idéale pour un index `id -> ligne` (clé unique). Pour un prénom qui se répète, on utilise `prénom -> liste de lignes` ; un simple `prénom -> score` écrase les occurrences multiples.
 
-### 4.4 Le set
+#### Le set
 
 Un ensemble stocke des valeurs **uniques**, sans association clé/valeur.
 
@@ -420,7 +485,7 @@ Un ensemble stocke des valeurs **uniques**, sans association clé/valeur.
 
 C'est la structure idéale pour dédupliquer ou tester rapidement l'appartenance.
 
-### 4.5 Tableau comparatif
+#### Tableau comparatif
 
 | Caractéristique | Liste | Tuple | Dictionnaire | Set |
 |---|---|---|---|---|
@@ -435,7 +500,7 @@ C'est la structure idéale pour dédupliquer ou tester rapidement l'appartenance
 | Insertion au milieu | `O(n)` | non | non | non |
 | Mémoire | moyenne | faible | élevée | élevée |
 
-### 4.6 Pile, file, liste chaînée, arbre et tas
+#### Pile, file, liste chaînée, arbre et tas
 
 Le cours initial du dépôt mentionnait plusieurs structures classiques. Voici leur complexité et leur usage :
 
@@ -454,15 +519,15 @@ En Python :
 - `collections.deque` fournit une file doublement terminée.
 - Il n'y a pas d'arbre équilibré dans la bibliothèque standard ; on utilise `bisect` sur une liste triée ou une structure externe.
 
-### 4.7 `+=` et complexité
+#### `+=` et complexité
 
 L'opérateur `+=` est une **affectation composée** : `x += y` équivaut conceptuellement à `x = x + y`. Mais le comportement réel dépend du type, car Python peut modifier l'objet sur place ou en créer un nouveau.
 
-#### Nombres
+##### Nombres
 
 Les entiers Python sont immuables. `x += 1` crée un nouvel entier. Pour des entiers de taille machine, le coût est `O(1)`. Pour de très grands entiers, le coût dépend du nombre de bits.
 
-#### Chaînes de caractères
+##### Chaînes de caractères
 
 Les chaînes sont immuables. `s += t` crée une nouvelle chaîne et copie le contenu de `s` puis celui de `t`. Dans une boucle qui concatène `n` petits morceaux, le coût total est `O(n²)` :
 
@@ -478,7 +543,7 @@ resultat = "".join(mots)
 
 C'est l'un des pièges de complexité les plus fréquents en Python. Le même code « marche » pour 1 000 mots et devient lent pour 1 000 000.
 
-#### Listes
+##### Listes
 
 `liste += autre` étend la liste **en place** (équivalent à `liste.extend(autre)`). Le coût est amorti `O(k)` pour `k` éléments ajoutés. En revanche, `liste = liste + autre` crée une nouvelle liste et copie les deux, donc `O(len(liste) + len(autre))`.
 
@@ -489,17 +554,17 @@ a += [3]       # modifie a et b : même objet
 a = a + [4]    # crée une nouvelle liste ; b n'est pas modifié
 ```
 
-#### Tuples
+##### Tuples
 
 Un tuple est immuable. `t += (x,)` crée un nouveau tuple et copie l'ancien : `O(len(t))`. Ne pas utiliser `+=` sur un tuple dans une boucle pour construire une collection ; préférer une liste puis `tuple(...)` à la fin.
 
-#### Sets et dictionnaires
+##### Sets et dictionnaires
 
 - `ensemble |= autre` met à jour l'ensemble en place ; coût moyen `O(len(autre))`.
 - `dictionnaire.update(autre)` met à jour en place ; coût moyen `O(len(autre))`.
 - Il n'y a pas de `+=` pour les dictionnaires.
 
-### 4.8 Fonctions, appels et récursivité
+#### Fonctions, appels et récursivité
 
 Une fonction qui appelle une autre fonction ne change pas la complexité asymptotique : les coûts s'additionnent. Par exemple :
 
@@ -516,7 +581,7 @@ def afficher_facture(article, prix_ht):
 
 La récursivité ajoute une dimension : la **pile d'appels**. Chaque appel occupe de la mémoire. Merge Sort a une profondeur `O(log n)` ; un parcours récursif naïf d'une liste a une profondeur `O(n)`, ce qui peut dépasser la limite de récursion Python (environ 1 000 par défaut). Une version itérative de Binary Search utilise `O(1)` mémoire, ce qui est un avantage.
 
-### 4.9 Mémoire, cache et constantes
+#### Mémoire, cache et constantes
 
 Deux algorithmes de même complexité peuvent avoir des temps très différents à cause de :
 
@@ -528,61 +593,27 @@ Deux algorithmes de même complexité peuvent avoir des temps très différents 
 
 C'est pourquoi la complexité ne suffit pas : il faut mesurer dans les conditions réelles.
 
----
+### À retenir — Chapitre 2
 
-## 5. Méthodologie du benchmark
-
-### 5.1 Objectif
-
-Le benchmark `benchmark_dsa.py` répond à trois questions :
-
-1. Les algorithmes trient-ils correctement les 200 000 scores ?
-2. Combien de temps prennent-ils sur cette machine ?
-3. Le classement théorique est-il confirmé en pratique ?
-
-### 5.2 Protocole
-
-- Les données sont chargées depuis `donnees.csv` avec `csv.DictReader`.
-- Les identifiants et les scores sont convertis en `int`.
-- Les tris sont vérifiés : le résultat doit être exactement égal à `sorted(scores)`.
-- Les tris lents (`O(n²)`) sont mesurés sur les **5 000 premiers scores**, puis extrapolés à 200 000 avec le facteur `(200 000 / 5 000)² = 1 600`. Les lancer directement prendrait des dizaines de minutes.
-- Les tris rapides sont mesurés sur les **200 000 scores**.
-- Pour les tris rapides, on garde le **meilleur temps de 3 exécutions** afin de réduire le bruit.
-- Les recherches utilisent les mêmes 1 000 cibles aléatoires pour comparer équitablement Linear Search et Binary Search.
-- Le chronomètre est `time.perf_counter()`, plus précis que `time.time()` pour les durées courtes.
-
-### 5.3 Pourquoi le meilleur temps et pas la moyenne ?
-
-Sur une machine non dédiée, des processus externes peuvent rallonger une mesure, rarement l'accélérer. Le minimum est donc une bonne estimation du coût réel de l'algorithme. La moyenne serait polluée par des pics imprévisibles.
-
-### 5.4 Extrapolation : utile mais approximative
-
-L'extrapolation `O(n²)` suppose que le coût suit exactement `n²`. En réalité, les effets de cache, la taille des objets et la charge mémoire peuvent modifier le résultat. L'extrapolation donne un **ordre de grandeur**, pas une prédiction exacte. Elle suffit pour conclure qu'un `O(n²)` est inutilisable sur 200 000 lignes.
-
-### 5.5 Variabilité des mesures
-
-Les temps absolus changent d'une machine à l'autre. Sur une autre machine, on avait par exemple mesuré :
-
-| Algorithme | Autre machine | Machine de ce cours |
-|---|---:|---:|
-| Counting Sort | 26,6 ms | 9,7 ms |
-| `sorted()` | 29,6 ms | 22,3 ms |
-| Radix Sort | 161,5 ms | 42,4 ms |
-| Quick Sort 3 voies | 364,0 ms | 93,6 ms |
-| Merge Sort | 1 658,8 ms | 558,8 ms |
-| Bubble Sort (5 000) | 3,77 s | 1,32 s |
-| Selection Sort (5 000) | 1,49 s | 0,52 s |
-| Insertion Sort (5 000) | 1,54 s | 0,57 s |
-| Linear Search (1 000) | 11 828 ms | 4 777 ms |
-| Binary Search (1 000) | 9,35 ms | 3,34 ms |
-
-Le classement reste identique : Counting Sort puis `sorted()` en tête, Radix et Quick ensuite, Merge plus loin, `O(n²)` hors jeu, Binary Search des milliers de fois plus rapide que Linear Search. C'est le point essentiel : **Big O décrit la croissance, pas une durée exacte**.
+- Le CSV contient 200 000 lignes, 4 colonnes, en UTF-8 et séparées par des virgules.
+- Toutes les valeurs sont lues en `str` : convertir `id` et `score` en `int`, `actif` en `bool`.
+- `id` est unique et trié ; `nom` est un prénom réel, non unique (120 prénoms pour 200 000 lignes).
+- `score` a 101 valeurs possibles et environ 1 980 doublons par valeur.
+- Accès par index d'une liste : `O(1)` ; recherche d'une valeur : `O(n)`.
+- Dict et set : `O(1)` moyen pour une recherche par clé, au prix de la mémoire.
+- Un tuple est adapté à une ligne figée ; un dict à un index clé -> valeur ; un set aux valeurs uniques.
+- `+=` n'est pas toujours `O(1)` : les chaînes et les tuples sont immuables, les listes s'étendent en place.
 
 ---
 
-## 6. Les algorithmes de tri, un par un
+<a id="ch3"></a>
+## Chapitre 3 — Trier
 
-### 6.0 Vocabulaire commun
+> **Objectifs du chapitre :** comprendre les tris quadratiques, les tris « diviser pour régner » et les tris sans comparaison ; savoir lequel choisir pour 200 000 scores.
+
+Trier, c'est organiser des données selon un ordre. C'est l'opération qui révèle le mieux les différences de complexité : sur 200 000 éléments, un tri `O(n²)` prend des dizaines de minutes, tandis qu'un tri `O(n log n)` ou `O(n + k)` prend quelques millisecondes.
+
+### 3.1 Vocabulaire commun
 
 - **Stable** : deux éléments de même clé conservent leur ordre d'origine. Important quand on trie des enregistrements complets.
 - **En place** : l'algorithme utilise peu de mémoire supplémentaire et réorganise le tableau d'origine.
@@ -590,7 +621,7 @@ Le classement reste identique : Counting Sort puis `sorted()` en tête, Radix et
 - **Comparaison** : l'algorithme compare des clés (`a < b`). Les tris par comparaison ont une borne inférieure `Ω(n log n)` dans le pire cas.
 - **Sans comparaison** : Counting Sort et Radix Sort exploitent la structure des clés (entiers, chiffres) et peuvent descendre en dessous de `n log n`.
 
-### 6.1 Bubble Sort
+### 3.2 Bubble Sort
 
 #### Principe
 
@@ -628,7 +659,7 @@ def bubble_sort(arr):
 
 #### Complexité
 
-| Cas | Comparisons | Complexité |
+| Cas | Comparaisons | Complexité |
 |---|---:|---|
 | Meilleur (déjà trié) | `n - 1` | `O(n)` |
 | Moyen | environ `n² / 2` | `O(n²)` |
@@ -649,7 +680,7 @@ def bubble_sort(arr):
 
 Pour comprendre les échanges et les invariants, ou pour de très petits tableaux presque triés. Pas pour un usage réel sur de gros volumes.
 
-### 6.2 Selection Sort
+### 3.3 Selection Sort
 
 #### Principe
 
@@ -678,7 +709,7 @@ def selection_sort(arr):
 
 #### Complexité
 
-- Comparisons : `n(n - 1) / 2` dans **tous les cas**, même si le tableau est déjà trié.
+- Comparaisons : `n(n - 1) / 2` dans **tous les cas**, même si le tableau est déjà trié.
 - Temps : `O(n²)` dans tous les cas.
 - Échanges : au plus `n - 1`.
 - Mémoire : `O(1)`.
@@ -696,7 +727,7 @@ def selection_sort(arr):
 
 Quand le coût d'écriture est très supérieur au coût de comparaison, car il fait seulement `O(n)` échanges. Sur un tableau de taille modeste, il peut être acceptable. Sinon, préférer un tri `O(n log n)`.
 
-### 6.3 Insertion Sort
+### 3.4 Insertion Sort
 
 #### Principe
 
@@ -749,7 +780,7 @@ def insertion_sort(arr):
 - Données reçues en flux.
 - À l'intérieur de tris hybrides : Timsort utilise Insertion Sort pour les petits blocs.
 
-### 6.4 Merge Sort
+### 3.5 Merge Sort
 
 #### Principe
 
@@ -811,7 +842,7 @@ def merge_sort(arr):
 - Pour le tri externe (données trop grosses pour la RAM), avec des fichiers temporaires.
 - En Python, préférer `sorted()` sauf besoin pédagogique ou contrainte spécifique.
 
-### 6.5 Quick Sort à trois voies
+### 3.6 Quick Sort à trois voies
 
 #### Principe
 
@@ -866,7 +897,7 @@ Avec une partition naïve en deux zones (`<= pivot` et `> pivot`), les nombreux 
 - Implémentations système où l'on veut un tri en place et rapide en moyenne.
 - Pas en Python applicatif : `sorted()` ou `list.sort()` est presque toujours le meilleur choix.
 
-### 6.6 Counting Sort
+### 3.7 Counting Sort
 
 #### Principe
 
@@ -940,7 +971,7 @@ Si `k` explose, Counting Sort devient mauvais :
 #### Mesure sur notre dataset
 
 - 200 000 scores : **9,7 ms**.
-- Lignes complètes avec la version stable : **26,7 ms**.
+- Lignes complètes avec la version stable : **25,4 ms**.
 - Verdict : imbattable ici, car `k = 101` est minuscule devant `n = 200 000`.
 
 #### Quand l'utiliser ?
@@ -950,7 +981,7 @@ Si `k` explose, Counting Sort devient mauvais :
 - Fréquences, histogrammes, comptage d'occurrences.
 - Pas pour des clés de grande étendue ou des chaînes arbitraires.
 
-### 6.7 Radix Sort
+### 3.8 Radix Sort
 
 #### Principe
 
@@ -1011,7 +1042,7 @@ def radix_sort(arr):
 - Codes, identifiants numériques, dates encodées.
 - Pas pour des flottants ou des chaînes sans transformation préalable.
 
-### 6.8 Timsort et `sorted()`
+### 3.9 Timsort et `sorted()`
 
 #### Principe
 
@@ -1041,7 +1072,7 @@ Python utilise **Timsort**, un tri hybride stable et adaptatif, implémenté en 
 - Les deux sont stables.
 - Pour des enregistrements, utiliser une clé : `sorted(lignes, key=lambda ligne: ligne[2])`.
 
-### 6.9 Tableau comparatif des tris
+### 3.10 Tableau comparatif des tris
 
 | Algorithme | Meilleur | Moyen | Pire | Mémoire | Stable | En place | Mesure sur 200 000 | Verdict |
 |---|---|---|---|---|---|---|---|---|
@@ -1050,11 +1081,11 @@ Python utilise **Timsort**, un tri hybride stable et adaptatif, implémenté en 
 | Insertion Sort | `O(n)` | `O(n²)` | `O(n²)` | `O(1)` | oui | oui | ~15,3 min (extrapolé) | Petits ou presque triés |
 | Merge Sort | `O(n log n)` | `O(n log n)` | `O(n log n)` | `O(n)` | oui | non | 558,8 ms | Stable, garanti |
 | Quick Sort 3 voies | `O(n log n)` | `O(n log n)` | `O(n²)` | `O(log n)` à `O(n)` | non | oui/non selon version | 93,6 ms | Rapide, mais doublons à gérer |
-| Counting Sort | `O(n + k)` | `O(n + k)` | `O(n + k)` | `O(n + k)` | oui (version stable) | non | 9,7 ms (scores) / 26,7 ms (lignes) | Meilleur si `k` petit |
+| Counting Sort | `O(n + k)` | `O(n + k)` | `O(n + k)` | `O(n + k)` | oui (version stable) | non | 9,7 ms (scores) / 25,4 ms (lignes) | Meilleur si `k` petit |
 | Radix Sort | `O(d(n + b))` | `O(d(n + b))` | `O(d(n + b))` | `O(n + b)` | oui | non | 42,4 ms | Grandes clés entières |
 | `sorted()` / Timsort | `O(n)` | `O(n log n)` | `O(n log n)` | `O(n)` | oui | non | 22,3 ms | Choix par défaut |
 
-### 6.10 La borne `Ω(n log n)` des tris par comparaison
+### 3.11 La borne `Ω(n log n)` des tris par comparaison
 
 Un tri qui ne fait que comparer des clés ne peut pas garantir mieux que `Ω(n log n)` comparaisons dans le pire cas. L'idée : il y a `n!` ordres possibles, et chaque comparaison binaire ne peut distinguer que deux cas. Il faut donc au moins `log2(n!)` comparaisons, et `log2(n!) = Θ(n log n)`.
 
@@ -1067,11 +1098,27 @@ Mais cette performance a un prix :
 - Il faut accepter une mémoire supplémentaire.
 - `k` ou `d` doivent rester raisonnables.
 
+### À retenir — Chapitre 3
+
+- Les tris `O(n²)` (Bubble, Selection, Insertion) sont pédagogiques mais inutilisables sur 200 000 lignes.
+- Insertion Sort reste excellent sur un petit tableau ou un tableau presque trié.
+- Merge Sort garantit `O(n log n)` et est stable, mais alloue beaucoup en Python pur.
+- Quick Sort 3 voies est rapide et gère bien les doublons ; il n'est pas stable.
+- Counting Sort est `O(n + k)` : idéal quand `k` est petit, comme nos 101 scores.
+- Radix Sort est `O(d(n + b))` : intéressant pour des entiers de grande étendue et de longueur fixe.
+- `sorted()` / Timsort est le choix par défaut en Python : stable, adaptatif, écrit en C.
+- La stabilité, la mémoire et la forme des données comptent autant que la complexité théorique.
+
 ---
 
-## 7. Rechercher dans 200 000 lignes
+<a id="ch4"></a>
+## Chapitre 4 — Rechercher dans 200 000 lignes
 
-### 7.1 Linear Search
+> **Objectifs du chapitre :** comparer recherche linéaire, recherche binaire, dictionnaire et set ; comprendre le coût du tri initial et gérer les doublons.
+
+Chercher est l'autre opération fondamentale. Sur 200 000 lignes, la différence entre parcourir toute la liste et éliminer la moitié des cas à chaque étape est spectaculaire : quelques millisecondes contre plusieurs secondes.
+
+### 4.1 Linear Search
 
 #### Principe
 
@@ -1105,7 +1152,7 @@ def linear_search(arr, cible):
 - Recherche unique sur des données non triées.
 - Quand trier coûterait plus cher que parcourir une fois.
 
-### 7.2 Binary Search
+### 4.2 Binary Search
 
 #### Principe
 
@@ -1161,7 +1208,7 @@ Donc, dès qu'on répète les recherches sur des données stables, trier une foi
 - Recherche par intervalle, première/dernière occurrence, insertion ordonnée.
 - En Python, `bisect` fournit des primitives optimisées.
 
-### 7.3 Binary Search avec doublons : `bisect`
+### 4.3 Binary Search avec doublons : `bisect`
 
 Sur notre dataset, le score 50 apparaît **2 001 fois**. Une recherche binaire classique trouve une occurrence, mais pas forcément la première ni la dernière. Pour récupérer toute la plage, on utilise `bisect_left` et `bisect_right`.
 
@@ -1185,7 +1232,7 @@ Résultat mesuré sur les scores triés :
 
 Complexité de chaque appel : `O(log n)`.
 
-### 7.4 Dictionnaire et set : la recherche par clé
+### 4.4 Dictionnaire et set : la recherche par clé
 
 Quand on cherche par clé exacte (id, nom, code), une table de hachage est souvent la meilleure option :
 
@@ -1195,28 +1242,29 @@ Quand on cherche par clé exacte (id, nom, code), une table de hachage est souve
 
 Mesure sur notre dataset :
 
-- 300 recherches par id dans une liste de tuples : **811,45 ms**.
-- 300 recherches par id dans un dictionnaire : **0,11 ms**.
-- Le dictionnaire est environ **7 000 fois plus rapide** sur ce test.
+- 300 recherches par id dans une liste de tuples : **774,23 ms**.
+- 300 recherches par id dans un dictionnaire : **0,10 ms**.
+- Le dictionnaire est environ **7 700 fois plus rapide** sur ce test.
 
 Mais attention :
 
 - Le pire cas d'une table de hachage est `O(n)` (collisions).
+- Sur notre dataset, `id` est unique ; `nom` ne l'est pas. Un dict `nom -> score` ne garde qu'une ligne par prénom.
 - Un dictionnaire consomme plus de mémoire qu'une liste.
 - Un set ne donne pas d'ordre exploitable.
 - Un dictionnaire ne permet pas les requêtes par intervalle (sauf à parcourir les clés).
 - Les clés doivent être hachables : pas de liste, pas de set, pas de dictionnaire comme clé.
 
-### 7.5 Tableau comparatif des recherches
+### 4.5 Tableau comparatif des recherches
 
 | Algorithme | Prérequis | Complexité | 1 000 recherches mesurées | Usage typique |
 |---|---|---|---:|---|
 | Linear Search | aucun | `O(n)` | 4 777,0 ms | Petits tableaux, recherche unique |
 | Binary Search | tableau trié | `O(log n)` | 3,34 ms | Données triées, recherches répétées |
-| `dict` / `set` | clés hachables | `O(1)` moyen, `O(n)` pire | 0,11 ms pour 300 recherches | Recherche par clé exacte |
+| `dict` / `set` | clés hachables | `O(1)` moyen, `O(n)` pire | 0,10 ms pour 300 recherches | Recherche par clé exacte |
 | `bisect` | tableau trié | `O(log n)` | quelques ms | Première/dernière occurrence, intervalles |
 
-### 7.6 Faut-il trier avant de chercher ?
+### 4.6 Faut-il trier avant de chercher ?
 
 Cela dépend du nombre de recherches et de la stabilité des données :
 
@@ -1226,13 +1274,78 @@ Cela dépend du nombre de recherches et de la stabilité des données :
 - **Beaucoup de recherches sur des données qui changent** : un dictionnaire ou un set est souvent plus simple, même s'il faut le reconstruire après modification.
 - **Requêtes par intervalle** : liste triée + `bisect`, ou arbre équilibré. Un dictionnaire n'est pas adapté.
 
+### À retenir — Chapitre 4
+
+- Linear Search est `O(n)`, sans prérequis, mais inspecte jusqu'à 200 000 cases par recherche.
+- Binary Search est `O(log n)`, soit environ 18 comparaisons, mais exige un tableau trié.
+- Trier une fois puis utiliser Binary Search devient rentable dès qu'on répète les recherches.
+- `bisect_left` et `bisect_right` gèrent les doublons et les intervalles.
+- Un dictionnaire ou un set donne une recherche `O(1)` moyenne par clé exacte.
+- Sur notre dataset, `id` est unique ; les prénoms se répètent. Un dict `nom -> score` écrase les doublons.
+- Pour un prénom, utiliser `nom -> liste de lignes` si l'on veut conserver toutes les occurrences.
+
 ---
 
-## 8. Lire les résultats et choisir le bon algorithme
+<a id="ch5"></a>
+## Chapitre 5 — Mesurer, choisir et éviter les pièges
 
-### 8.1 Les résultats du benchmark
+> **Objectifs du chapitre :** lire les résultats du benchmark, choisir un algorithme selon les contraintes et reconnaître les pièges classiques de la complexité.
 
-#### Tris lents, mesurés sur 5 000 scores puis extrapolés
+La théorie ne suffit pas : il faut mesurer, vérifier et interpréter. Ce chapitre rassemble la méthodologie du benchmark, les résultats obtenus sur `donnees.csv`, un arbre de décision et les erreurs les plus fréquentes.
+
+### 5.1 Méthodologie du benchmark
+
+#### Objectif
+
+Le benchmark `benchmark_dsa.py` répond à trois questions :
+
+1. Les algorithmes trient-ils correctement les 200 000 scores ?
+2. Combien de temps prennent-ils sur cette machine ?
+3. Le classement théorique est-il confirmé en pratique ?
+
+#### Protocole
+
+- Les données sont chargées depuis `donnees.csv` avec `csv.DictReader`.
+- Les identifiants et les scores sont convertis en `int`.
+- Les tris sont vérifiés : le résultat doit être exactement égal à `sorted(scores)`.
+- Les tris lents (`O(n²)`) sont mesurés sur les **5 000 premiers scores**, puis extrapolés à 200 000 avec le facteur `(200 000 / 5 000)² = 1 600`. Les lancer directement prendrait des dizaines de minutes.
+- Les tris rapides sont mesurés sur les **200 000 scores**.
+- Pour les tris rapides, on garde le **meilleur temps de 3 exécutions** afin de réduire le bruit.
+- Les recherches utilisent les mêmes 1 000 cibles aléatoires pour comparer équitablement Linear Search et Binary Search.
+- Le chronomètre est `time.perf_counter()`, plus précis que `time.time()` pour les durées courtes.
+
+#### Pourquoi le meilleur temps et pas la moyenne ?
+
+Sur une machine non dédiée, des processus externes peuvent rallonger une mesure, rarement l'accélérer. Le minimum est donc une bonne estimation du coût réel de l'algorithme. La moyenne serait polluée par des pics imprévisibles.
+
+#### Extrapolation : utile mais approximative
+
+L'extrapolation `O(n²)` suppose que le coût suit exactement `n²`. En réalité, les effets de cache, la taille des objets et la charge mémoire peuvent modifier le résultat. L'extrapolation donne un **ordre de grandeur**, pas une prédiction exacte. Elle suffit pour conclure qu'un `O(n²)` est inutilisable sur 200 000 lignes.
+
+#### Variabilité des mesures
+
+Les temps absolus changent d'une machine à l'autre. Sur une autre machine, on avait par exemple mesuré :
+
+| Algorithme | Autre machine | Machine de ce cours |
+|---|---:|---:|
+| Counting Sort | 26,6 ms | 9,7 ms |
+| `sorted()` | 29,6 ms | 22,3 ms |
+| Radix Sort | 161,5 ms | 42,4 ms |
+| Quick Sort 3 voies | 364,0 ms | 93,6 ms |
+| Merge Sort | 1 658,8 ms | 558,8 ms |
+| Bubble Sort (5 000) | 3,77 s | 1,32 s |
+| Selection Sort (5 000) | 1,49 s | 0,52 s |
+| Insertion Sort (5 000) | 1,54 s | 0,57 s |
+| Linear Search (1 000) | 11 828 ms | 4 777 ms |
+| Binary Search (1 000) | 9,35 ms | 3,34 ms |
+
+Le classement reste identique : Counting Sort puis `sorted()` en tête, Radix et Quick ensuite, Merge plus loin, `O(n²)` hors jeu, Binary Search des milliers de fois plus rapide que Linear Search. C'est le point essentiel : **Big O décrit la croissance, pas une durée exacte**.
+
+### 5.2 Résultats, choix et recommandations
+
+#### Les résultats du benchmark
+
+##### Tris lents, mesurés sur 5 000 scores puis extrapolés
 
 | Algorithme | 5 000 | 200 000 extrapolé | Complexité |
 |---|---:|---:|---|
@@ -1240,7 +1353,7 @@ Cela dépend du nombre de recherches et de la stabilité des données :
 | Selection Sort | 520,3 ms | ~13,9 min | `O(n²)` |
 | Insertion Sort | 573,7 ms | ~15,3 min | `O(n²)` |
 
-#### Tris rapides, mesurés sur 200 000 scores
+##### Tris rapides, mesurés sur 200 000 scores
 
 | Algorithme | Temps | Complexité | Vérifié |
 |---|---:|---|---|
@@ -1250,14 +1363,14 @@ Cela dépend du nombre de recherches et de la stabilité des données :
 | Quick Sort 3 voies | 93,6 ms | `O(n log n)` | oui |
 | Merge Sort | 558,8 ms | `O(n log n)` | oui |
 
-#### Recherche, 1 000 cibles sur 200 000 identifiants triés
+##### Recherche, 1 000 cibles sur 200 000 identifiants triés
 
 | Algorithme | Total | Moyenne par recherche | Complexité |
 |---|---:|---:|---|
 | Linear Search | 4 777,0 ms | 4,78 ms | `O(n)` |
 | Binary Search | 3,34 ms | 0,003 ms | `O(log n)` |
 
-### 8.2 Ce que ces résultats disent
+#### Ce que ces résultats disent
 
 1. **Counting Sort gagne sur les scores** parce que `k = 101` est minuscule devant `n = 200 000`. C'est un cas d'école pour un tri sans comparaison.
 2. **`sorted()` est le meilleur choix général** : rapide, stable, écrit en C, adaptatif. Même s'il est théoriquement `O(n log n)`, il bat la plupart des implémentations Python pures.
@@ -1268,7 +1381,7 @@ Cela dépend du nombre de recherches et de la stabilité des données :
 7. **Binary Search écrase Linear Search** dès qu'on répète les recherches, mais il faut payer le tri initial.
 8. **Le dictionnaire écrase la liste** pour une recherche par clé exacte.
 
-### 8.3 Ce que ces résultats ne disent pas
+#### Ce que ces résultats ne disent pas
 
 - Ils ne disent pas que Counting Sort est toujours le meilleur : si `k` valait 100 millions, il s'effondrerait.
 - Ils ne disent pas que `sorted()` est toujours le meilleur : si les données sont des entiers dans un petit intervalle, Counting Sort peut gagner.
@@ -1276,7 +1389,7 @@ Cela dépend du nombre de recherches et de la stabilité des données :
 - Ils ne disent pas que les temps seront identiques sur une autre machine : les constantes changent.
 - Ils ne disent pas que la mémoire est gratuite : Counting, Radix, Merge et les dictionnaires consomment de la mémoire supplémentaire.
 
-### 8.4 Arbre de décision
+#### Arbre de décision
 
 **Pour trier :**
 
@@ -1306,21 +1419,21 @@ Cela dépend du nombre de recherches et de la stabilité des données :
    - Oui : Linear Search.
    - Non : envisager un index, un arbre ou une base de données.
 
-### 8.5 Recommandations pour notre dataset
+#### Recommandations pour notre dataset
 
 | Besoin | Structure / algorithme | Pourquoi |
 |---|---|---|
 | Trier les scores | Counting Sort | `k = 101`, `O(n + k)` |
 | Trier les lignes complètes | `sorted(lignes, key=...)` ou Counting stable | Timsort est stable et rapide ; Counting stable est `O(n + k)` |
 | Rechercher un id | Binary Search ou dict | ids triés ; dict si recherche par clé exacte répétée |
-| Rechercher un nom | dict `nom -> ligne` | `O(1)` moyen |
+| Rechercher un prénom | dict `prénom -> liste de lignes` | `O(1)` moyen ; un `prénom -> score` écraserait les doublons |
 | Compter les scores distincts | set | déduplication en `O(n)` moyen |
 | Vérifier si un score existe | set | `O(1)` moyen |
 | Conserver une ligne figée | tuple | immuable, léger, hachable |
 | Parcourir les lignes | list de tuples | ordre conservé, accès par index |
 | Requêtes par intervalle de score | liste triée + `bisect` | `O(log n)` |
 
-### 8.6 Règles pratiques
+#### Règles pratiques
 
 - **Par défaut, utiliser les fonctions natives** : `sorted()`, `list.sort()`, `bisect`, `dict`, `set`.
 - **Ne pas réimplémenter un tri en Python** sauf pour apprendre ou pour un besoin très spécifique.
@@ -1331,42 +1444,40 @@ Cela dépend du nombre de recherches et de la stabilité des données :
 - **Penser au pire cas** : un tri rapide en moyenne peut avoir un pire cas dangereux.
 - **Penser à la mémoire** : un algorithme plus rapide mais qui alloue des gigaoctets n'est pas toujours utilisable.
 
----
+### 5.3 Pièges, idées reçues et erreurs classiques
 
-## 9. Pièges, idées reçues et erreurs classiques
-
-### 9.1 Confondre complexité et temps exact
+#### Confondre complexité et temps exact
 
 `O(n log n)` ne veut pas dire « 22 ms ». Cela veut dire « la croissance est en `n log n` ». Les constantes, le langage et la machine déterminent les millisecondes.
 
-### 9.2 Croire que `O(1)` est instantané
+#### Croire que `O(1)` est instantané
 
 `O(1)` signifie que le temps ne dépend pas de `n`, pas qu'il est nul. Un accès à un dictionnaire peut être plus lent qu'un accès à un tableau, même si les deux sont `O(1)` en moyenne.
 
-### 9.3 Croire qu'un `O(n)` est toujours meilleur qu'un `O(n log n)`
+#### Croire qu'un `O(n)` est toujours meilleur qu'un `O(n log n)`
 
 Pour de petites tailles, les constantes peuvent inverser le classement. Et un `O(n)` mal implémenté peut être plus lent qu'un `O(n log n)` optimisé en C. La complexité est asymptotique.
 
-### 9.4 Oublier les constantes
+#### Oublier les constantes
 
 Deux algorithmes en `O(n log n)` peuvent avoir un rapport de 1 à 20 en pratique. C'est le cas de Merge Sort en Python pur et de `sorted()` en C.
 
-### 9.5 Oublier la forme des données
+#### Oublier la forme des données
 
 - Un tableau déjà trié rend Insertion Sort très rapide.
 - Beaucoup de doublons peuvent faire dégénérer un Quick Sort naïf.
 - Un intervalle de clés minuscule rend Counting Sort imbattable.
 - Un intervalle énorme rend Counting Sort catastrophique.
 
-### 9.6 Oublier les prérequis
+#### Oublier les prérequis
 
 Binary Search exige un tableau trié. Counting Sort exige des entiers dans un intervalle connu. Un dictionnaire exige des clés hachables. Un set ne conserve pas d'ordre exploitable.
 
-### 9.7 Oublier la stabilité
+#### Oublier la stabilité
 
 Si on trie des lignes par score et qu'on veut conserver l'ordre d'origine des lignes de même score, il faut un tri stable. Selection Sort et Quick Sort ne le sont pas. Merge Sort, Timsort, Counting Sort stable et Radix Sort le sont.
 
-### 9.8 Utiliser `in` sur une liste dans une boucle
+#### Utiliser `in` sur une liste dans une boucle
 
 ```python
 # Mauvais : O(n²) au total
@@ -1377,7 +1488,7 @@ for x in donnees:
 
 Utiliser un set ou un dictionnaire pour les tests d'appartenance répétés.
 
-### 9.9 Concaténer des chaînes avec `+=` dans une boucle
+#### Concaténer des chaînes avec `+=` dans une boucle
 
 ```python
 # Mauvais : O(n²) au total
@@ -1388,103 +1499,122 @@ for mot in mots:
 
 Utiliser `"".join(mots)`, qui est `O(n)`.
 
-### 9.10 Utiliser Counting Sort avec un `k` énorme
+#### Utiliser Counting Sort avec un `k` énorme
 
 Si les scores allaient de 0 à 100 000 000, le tableau de compteurs serait énorme. Counting Sort est bon quand `k` est petit devant `n`.
 
-### 9.11 Faire une recherche binaire sur un tableau non trié
+#### Faire une recherche binaire sur un tableau non trié
 
 Le résultat est faux, même si le code « tourne ». Vérifier le prérequis ou trier avant.
 
-### 9.12 Croire qu'un set est ordonné
+#### Croire qu'un set est ordonné
 
 Un set ne garantit pas l'ordre. Si on a besoin d'ordre, utiliser une liste triée, un dictionnaire (ordre d'insertion) ou un arbre.
 
-### 9.13 Utiliser une liste comme clé de dictionnaire
+#### Utiliser une liste comme clé de dictionnaire
 
 Les listes ne sont pas hachables. Utiliser un tuple.
 
-### 9.14 Mesurer une seule fois
+#### Mesurer une seule fois
 
 Un seul chrono peut être pollué par le démarrage, le cache, un autre processus. Répéter, prendre le minimum ou la médiane, vérifier le résultat.
 
-### 9.15 Mesurer le mauvais chose
+#### Mesurer la mauvaise chose
 
 Le chargement du CSV, l'affichage et les conversions de types peuvent dominer le temps. Pour mesurer un algorithme, isoler la partie à mesurer.
 
-### 9.16 Oublier la mémoire
+#### Oublier la mémoire
 
 Un algorithme qui alloue `O(n)` ou `O(n + k)` peut saturer la mémoire sur de très gros volumes. La complexité temporelle n'est pas toute l'histoire.
 
-### 9.17 Oublier la récursion
+#### Oublier la récursion
 
 Une récursion profonde peut dépasser la limite Python ou consommer beaucoup de pile. Une version itérative peut être préférable.
 
-### 9.18 Croire que `sorted()` est toujours `O(n log n)`
+#### Croire que `sorted()` est toujours `O(n log n)`
 
 Timsort est `O(n log n)` dans le pire cas, mais `O(n)` sur des données déjà triées ou presque triées. Il est adaptatif.
 
-### 9.19 Croire que Radix Sort est toujours `O(n)`
+#### Croire que Radix Sort est toujours `O(n)`
 
 Radix Sort est `O(d(n + b))`. Si `d` ou `b` augmentent, le coût augmente. Ce n'est pas magique.
 
-### 9.20 Croire que les benchmarks sont universels
+#### Croire que les benchmarks sont universels
 
 Un benchmark décrit une machine, une version de Python, un jeu de données. Il ne prédit pas exactement un autre contexte. Il faut mesurer dans son propre environnement.
 
+### À retenir — Chapitre 5
+
+- Mesurer avec `perf_counter`, répéter, vérifier le résultat et isoler la partie mesurée.
+- Sur nos scores : Counting Sort 9,7 ms, `sorted()` 22,3 ms, Radix 42,4 ms, Quick 3 voies 93,6 ms, Merge 558,8 ms.
+- Les tris `O(n²)` sont hors jeu sur 200 000 lignes (13,9 à 35,3 minutes extrapolées).
+- Sur 1 000 recherches : Linear Search 4 777 ms, Binary Search 3,34 ms.
+- Choisir selon le besoin : temps, mémoire, stabilité, ordre, dynamique des données.
+- Par défaut en Python : `sorted()`, `list.sort()`, `bisect`, `dict`, `set`.
+- Les constantes, les allocations et la forme des données peuvent changer le classement pratique.
+
 ---
 
-## 10. Questions fréquentes
+<a id="annexes"></a>
+## Annexes
 
-### Pourquoi Counting Sort bat-il `sorted()` ici ?
+Les annexes complètent le cours : questions fréquentes, glossaire, fichiers et commandes, puis une fiche mémo à relire avant un examen ou un entretien.
+
+### A. Questions fréquentes
+
+#### Pourquoi Counting Sort bat-il `sorted()` ici ?
 
 Parce que `k = 101` est minuscule devant `n = 200 000`, et parce que Counting Sort ne fait qu'un passage de comptage et un passage de reconstruction. `sorted()` est en `O(n log n)` et doit comparer des éléments. Sur d'autres données, avec un `k` énorme, `sorted()` gagnerait.
 
-### Pourquoi Merge Sort est-il plus lent que Quick Sort alors qu'ils sont tous les deux en `O(n log n)` ?
+#### Pourquoi Merge Sort est-il plus lent que Quick Sort alors qu'ils sont tous les deux en `O(n log n)` ?
 
 Merge Sort crée de nombreux sous-tableaux et copie des données à chaque niveau. Quick Sort 3 voies, dans notre implémentation, fait des listes de compréhension mais évacue les doublons d'un coup. Les constantes et les allocations font la différence. En C, le classement pourrait changer.
 
-### Pourquoi `sorted()` est-il plus rapide que Merge Sort en Python ?
+#### Pourquoi `sorted()` est-il plus rapide que Merge Sort en Python ?
 
 Parce que `sorted()` est implémenté en C, avec des optimisations mémoire et un algorithme adaptatif. Merge Sort est ici en Python pur, avec beaucoup d'appels de fonctions et d'allocations.
 
-### Pourquoi mesurer les tris lents sur 5 000 et pas 200 000 ?
+#### Pourquoi mesurer les tris lents sur 5 000 et pas 200 000 ?
 
 Parce que `O(n²)` sur 200 000 prendrait des dizaines de minutes. On mesure sur 5 000, puis on extrapole avec le facteur 1 600. C'est une estimation, pas une mesure exacte.
 
-### Pourquoi le facteur est-il 1 600 ?
+#### Pourquoi le facteur est-il 1 600 ?
 
 `200 000 / 5 000 = 40`. En `O(n²)`, le travail est multiplié par `40² = 1 600`. En `O(n)`, il serait multiplié par 40.
 
-### Pourquoi les temps changent-ils d'une machine à l'autre ?
+#### Pourquoi les temps changent-ils d'une machine à l'autre ?
 
 À cause du processeur, de la mémoire, du cache, de la version de Python, du système, de la charge et des optimisations. Les classes de complexité restent, les constantes changent.
 
-### Pourquoi `id` est-il trié dans le CSV ?
+#### Pourquoi `id` est-il trié dans le CSV ?
 
 Parce que le générateur écrit `i` de 1 à 200 000 dans l'ordre. C'est pratique pour tester Binary Search. Dans un fichier réel, il ne faut pas supposer que les ids sont triés.
 
-### Pourquoi `actif` est-il lu comme une chaîne ?
+#### Pourquoi `actif` est-il lu comme une chaîne ?
 
 Parce que le module `csv` ne connaît pas les types. Il lit le texte brut. C'est au programmeur de convertir `"True"` en `True`.
 
-### Pourquoi y a-t-il autant de doublons sur `score` ?
+#### Pourquoi y a-t-il autant de doublons sur `score` ?
 
 Parce que les scores sont des entiers tirés entre 0 et 100. Avec 200 000 lignes et 101 valeurs possibles, chaque valeur apparaît environ 1 980 fois. C'est mathématiquement attendu.
 
-### Pourquoi un set est-il plus rapide qu'une liste pour tester l'appartenance ?
+#### Pourquoi les prénoms se répètent-ils ?
+
+Parce que la colonne `nom` est tirée dans une liste de 120 prénoms. Avec 200 000 lignes, chaque prénom apparaît environ 1 667 fois. `nom` n'est donc pas une clé unique : pour identifier une ligne, utiliser `id`. Si on construit un dict `nom -> score`, les occurrences multiples sont écrasées ; pour les conserver, utiliser `nom -> liste de lignes`.
+
+#### Pourquoi un set est-il plus rapide qu'une liste pour tester l'appartenance ?
 
 Parce qu'un set utilise une table de hachage : il calcule un hash et va presque directement à la case. Une liste doit parcourir les éléments un par un.
 
-### Pourquoi un dictionnaire peut-il être plus lent qu'une liste pour de petites données ?
+#### Pourquoi un dictionnaire peut-il être plus lent qu'une liste pour de petites données ?
 
 Parce qu'il a un surcoût de hachage et de mémoire. Pour 3 éléments, une liste peut être plus simple et plus rapide. Les avantages du dictionnaire apparaissent quand `n` grandit.
 
-### Pourquoi ne pas utiliser NumPy pour tout accélérer ?
+#### Pourquoi ne pas utiliser NumPy pour tout accélérer ?
 
 NumPy est excellent pour les calculs numériques vectorisés, mais il change les constantes et sort du cadre algorithmique de ce cours. Ici, on veut comprendre les algorithmes et les structures de la bibliothèque standard. NumPy serait une optimisation supplémentaire, pas un remplacement de la réflexion sur la complexité.
 
-### Pourquoi ne pas utiliser `list.sort()` partout ?
+#### Pourquoi ne pas utiliser `list.sort()` partout ?
 
 En pratique, oui, c'est souvent le bon choix. Mais il faut parfois :
 
@@ -1493,7 +1623,7 @@ En pratique, oui, c'est souvent le bon choix. Mais il faut parfois :
 - trier des données qui ne tiennent pas en mémoire (tri externe) ;
 - comprendre ce qui se passe derrière `sorted()`.
 
-### Que faire pour 1 000 000 de lignes ?
+#### Que faire pour 1 000 000 de lignes ?
 
 - Mesurer.
 - Éviter les `O(n²)`.
@@ -1503,16 +1633,14 @@ En pratique, oui, c'est souvent le bon choix. Mais il faut parfois :
 - Envisager une base de données ou un fichier indexé si les données dépassent la RAM.
 - Pour les recherches répétées, construire un index (dict) ou trier une fois.
 
-### Que faire si les données changent tout le temps ?
+#### Que faire si les données changent tout le temps ?
 
 - Pour des recherches par clé exacte : dictionnaire ou set, mis à jour à chaque changement.
 - Pour des requêtes ordonnées : arbre équilibré ou liste triée avec insertions coûteuses.
 - Pour des requêtes par intervalle : arbre ou base de données.
 - Éviter de retrier tout le tableau à chaque modification.
 
----
-
-## 11. Glossaire
+### B. Glossaire
 
 | Terme | Définition |
 |---|---|
@@ -1541,11 +1669,9 @@ En pratique, oui, c'est souvent le bon choix. Mais il faut parfois :
 | **Graine (seed)** | Valeur initialisant un générateur pseudo-aléatoire pour rendre les résultats reproductibles. |
 | **CSV** | Comma-Separated Values : format texte où les champs sont séparés par un délimiteur. |
 
----
+### C. Fichiers, commandes et reproductibilité
 
-## 12. Fichiers, commandes et reproductibilité
-
-### 12.1 Contenu du dépôt
+#### Contenu du dépôt
 
 | Fichier | Rôle |
 |---|---|
@@ -1553,14 +1679,14 @@ En pratique, oui, c'est souvent le bon choix. Mais il faut parfois :
 | `README.md` | Présentation rapide et index du dépôt. |
 | `donnees.csv` | Jeu de données principal : 200 000 lignes. |
 | `echantillon.csv` | Échantillon de 20 lignes pour déboguer. |
-| `generer_donnees.py` | Générateur commenté, graine 42. |
+| `generer_donnees.py` | Générateur commenté, graines 42/43. |
 | `benchmark_dsa.py` | Benchmark commenté des tris et recherches. |
 | `exemples_structures.py` | Exemples list/tuple/dict/set, Counting stable, `bisect`. |
 | `resultats_benchmark.txt` | Sortie du benchmark. |
 | `resultats_exemples.txt` | Sortie des exemples de structures. |
 | `assets/courbes-complexite.png` | Courbes de complexité du cours initial. |
 
-### 12.2 Commandes
+#### Commandes
 
 Tout se lance depuis la racine du dépôt :
 
@@ -1578,20 +1704,20 @@ python3 exemples_structures.py
 
 Sous Windows, remplacer `python3` par `python` si nécessaire.
 
-### 12.3 Versions et reproductibilité
+#### Versions et reproductibilité
 
 - Python 3.12.3 pour les mesures de ce dépôt.
 - Aucune bibliothèque externe : uniquement la bibliothèque standard.
-- Les données sont générées avec `random.Random(42)`.
+- Les données sont générées avec `random.Random(42)` pour les scores/actifs et `random.Random(43)` pour les prénoms.
 - Les résultats peuvent varier légèrement selon la machine et la version de Python.
 - Le benchmark vérifie que chaque tri produit exactement le même résultat que `sorted()`.
 - Pour comparer deux machines, lancer le même script sur les deux et comparer les rapports, pas seulement les millisecondes.
 
-### 12.4 Télécharger les données
+#### Télécharger les données
 
 Le fichier `donnees.csv` est versionné dans le dépôt. Il peut être téléchargé directement depuis GitHub (bouton **Download raw file**). L'échantillon `echantillon.csv` est plus léger pour les tests rapides.
 
-### 12.5 Que faire en cas d'erreur de chemin ?
+#### Que faire en cas d'erreur de chemin ?
 
 Les scripts utilisent par défaut `donnees.csv` dans le dossier courant. Si le fichier est ailleurs, passer le chemin en argument :
 
@@ -1601,7 +1727,7 @@ python3 benchmark_dsa.py chemin/vers/donnees.csv
 
 Pour `exemples_structures.py`, modifier l'appel `charger_lignes("donnees.csv")` ou ajouter un argument si vous adaptez le script.
 
-### 12.6 Bonnes pratiques Git
+#### Bonnes pratiques Git
 
 - Versionner les scripts et le cours.
 - Versionner un échantillon léger.
@@ -1609,9 +1735,7 @@ Pour `exemples_structures.py`, modifier l'appel `charger_lignes("donnees.csv")` 
 - Éviter de committer `__pycache__/` et les fichiers `.pyc`.
 - Ne jamais committer de secrets (tokens, mots de passe).
 
----
-
-## 13. À retenir en une page
+### D. Fiche mémo
 
 1. **La complexité décrit la croissance**, pas les millisecondes.
 2. **Les classes principales** : `O(1)`, `O(log n)`, `O(n)`, `O(n log n)`, `O(n²)`, `O(n³)`, `O(2ⁿ)`, `O(n!)`.
@@ -1626,7 +1750,7 @@ Pour `exemples_structures.py`, modifier l'appel `charger_lignes("donnees.csv")` 
 11. **Insertion Sort** est excellent sur les petits tableaux ou presque triés.
 12. **Binary Search** est `O(log n)` mais exige un tableau trié.
 13. **Un dictionnaire ou un set** donne une recherche `O(1)` moyenne par clé exacte.
-14. **Un tuple** est adapté à une ligne figée ; **un set** aux valeurs uniques ; **un dict** aux associations clé/valeur.
+14. **L'`id` est la clé unique** ; les prénoms se répètent (120 prénoms pour 200 000 lignes). Un tuple convient à une ligne figée, un set aux valeurs uniques, un dict aux associations clé/valeur.
 15. **`+=` n'est pas toujours `O(1)`** : les chaînes et les tuples sont immuables ; les listes s'étendent en place.
 16. **Mesurer, vérifier, répéter** : un benchmark sans vérification du résultat ne vaut rien.
 17. **Les constantes comptent** : un `O(n log n)` en C peut battre un `O(n)` en Python.

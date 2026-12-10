@@ -2,7 +2,7 @@
 Benchmark commenté des algorithmes de tri et de recherche du cours.
 
 Ce script mesure réellement les temps d'exécution sur le fichier donnees.csv
-(200 000 lignes, graine 42). Il ne se contente pas d'afficher des formules :
+(200 000 lignes, graines 42/43). Il ne se contente pas d'afficher des formules :
 il vérifie aussi que chaque tri produit exactement le même résultat que
 sorted(), puis compare les temps.
 
