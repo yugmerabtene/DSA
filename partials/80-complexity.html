@@ -1,0 +1,129 @@
+      <section class="chapter reveal" id="time-complexity">
+        <div class="chapter-head">
+          <span class="chapter-number">13</span>
+          <div>
+            <span class="eyebrow">Mesurer l’efficacité</span>
+            <h2>Temps & complexité</h2>
+          </div>
+        </div>
+        <p class="lead">La complexité décrit comment le temps ou la mémoire évolue quand la taille \(n\) des données augmente. On ignore les constantes et les petits termes pour se concentrer sur le comportement asymptotique.</p>
+
+        <div class="two-col">
+          <div>
+            <h3>Big O, Big Ω, Big Θ</h3>
+            <div class="formula">\[ f(n)=O(g(n)) \iff \exists c>0,\ n_0:\ \forall n\ge n_0,\ f(n)\le c\,g(n) \]</div>
+            <div class="formula">\[ f(n)=\Omega(g(n)) \iff g(n)=O(f(n)) \]</div>
+            <div class="formula">\[ f(n)=\Theta(g(n)) \iff f(n)=O(g(n))\ \text{et}\ f(n)=\Omega(g(n)) \]</div>
+            <p>\(O\) donne une borne supérieure, \(\Omega\) une borne inférieure, \(\Theta\) une borne exacte. En pratique, « la complexité de cet algorithme est \(O(n\log n)\) » désigne souvent le pire cas.</p>
+          </div>
+          <div>
+            <h3>Règles de calcul</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Règle</th><th>Exemple</th></tr></thead>
+                <tbody>
+                  <tr><td>Somme séquentielle</td><td>\(O(n)+O(n^2)=O(n^2)\)</td></tr>
+                  <tr><td>Boucles imbriquées</td><td>\(n \times n = O(n^2)\)</td></tr>
+                  <tr><td>Division par deux</td><td>\(n, n/2, n/4,\dots = O(\log n)\)</td></tr>
+                  <tr><td>Constantes</td><td>\(O(3n+7)=O(n)\)</td></tr>
+                  <tr><td>Meilleur cas</td><td>\(\Omega(1)\) possible</td></tr>
+                  <tr><td>Pire cas</td><td>souvent la borne annoncée</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="formula">\[ O(1)&lt;O(\log n)&lt;O(n)&lt;O(n\log n)&lt;O(n^2)&lt;O(2^n)&lt;O(n!) \]</div>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-card" data-demo="chart">
+            <div class="demo-head"><div><h4>Courbes de croissance</h4><p>Échelle logarithmique en y : cochez les complexités à comparer.</p></div><span class="demo-badge">asymptotique</span></div>
+            <div class="demo-stage" data-stage></div>
+          </div>
+        </div>
+
+        <h3 id="complexity-table">Tableau récapitulatif de toutes les complexités</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Algorithme / structure</th><th>Meilleur</th><th>Moyen</th><th>Pire</th><th>Espace</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>Accès tableau</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(n)</td><td>Index direct</td></tr>
+              <tr><td>Linear Search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td><td>Sans prérequis</td></tr>
+              <tr><td>Binary Search</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1)</td><td>Tableau trié</td></tr>
+              <tr><td>Bubble Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Stable, adaptatif</td></tr>
+              <tr><td>Selection Sort</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>≤ n−1 échanges</td></tr>
+              <tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Stable, presque trié</td></tr>
+              <tr><td>Quick Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>Pivot crucial</td></tr>
+              <tr><td>Merge Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Stable, garanti</td></tr>
+              <tr><td>Counting Sort</td><td>O(n+k)</td><td>O(n+k)</td><td>O(n+k)</td><td>O(n+k)</td><td>Entiers 0..k</td></tr>
+              <tr><td>Radix Sort</td><td>O(d(n+b))</td><td>O(d(n+b))</td><td>O(d(n+b))</td><td>O(n+b)</td><td>Stable, entier</td></tr>
+              <tr><td>Liste chaînée — accès</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(n)</td><td>Tête seulement</td></tr>
+              <tr><td>Liste chaînée — insertion tête</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>Sans décalage</td></tr>
+              <tr><td>Pile push/pop</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(n)</td><td>LIFO</td></tr>
+              <tr><td>File enqueue/dequeue</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(n)</td><td>FIFO</td></tr>
+              <tr><td>Hash — insertion/recherche</td><td>O(1)</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>Collisions</td></tr>
+              <tr><td>Parcours d’arbre</td><td>O(n)</td><td>O(n)</td><td>O(n)</td><td>O(h)</td><td>h = hauteur</td></tr>
+              <tr><td>BST search/insert/delete</td><td>O(log n)</td><td>O(log n)</td><td>O(n)</td><td>O(n)</td><td>Équilibre variable</td></tr>
+              <tr><td>AVL search/insert/delete</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>O(n)</td><td>Équilibre garanti</td></tr>
+              <tr><td>BFS / DFS</td><td>O(V+E)</td><td>O(V+E)</td><td>O(V+E)</td><td>O(V)</td><td>Visite des arêtes</td></tr>
+              <tr><td>Dijkstra (tas)</td><td>O((V+E) log V)</td><td>O((V+E) log V)</td><td>O((V+E) log V)</td><td>O(V+E)</td><td>Poids ≥ 0</td></tr>
+              <tr><td>Bellman-Ford</td><td>O(E)</td><td>O(VE)</td><td>O(VE)</td><td>O(V)</td><td>Poids négatifs</td></tr>
+              <tr><td>Prim (tas)</td><td>O(E log V)</td><td>O(E log V)</td><td>O(E log V)</td><td>O(V+E)</td><td>MST</td></tr>
+              <tr><td>Kruskal</td><td>O(E log E)</td><td>O(E log E)</td><td>O(E log E)</td><td>O(V+E)</td><td>Tri + DSU</td></tr>
+              <tr><td>Edmonds-Karp</td><td>O(VE²)</td><td>O(VE²)</td><td>O(VE²)</td><td>O(V+E)</td><td>Flot max</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3>Théorème maître</h3>
+            <p>Pour une récurrence de la forme \(T(n)=aT(n/b)+f(n)\), on compare \(f(n)\) à \(n^{\log_b a}\).</p>
+            <div class="formula">\[ \begin{aligned} f(n)=O(n^{\log_b a-\varepsilon}) &\Rightarrow T(n)=\Theta(n^{\log_b a})\\ f(n)=\Theta(n^{\log_b a}) &\Rightarrow T(n)=\Theta(n^{\log_b a}\log n)\\ f(n)=\Omega(n^{\log_b a+\varepsilon}) &\Rightarrow T(n)=\Theta(f(n)) \end{aligned} \]</div>
+            <p>Exemple : Merge Sort, \(a=2\), \(b=2\), \(f(n)=\Theta(n)\). Comme \(n^{\log_2 2}=n\), on est dans le cas 2 : \(T(n)=\Theta(n\log n)\).</p>
+          </div>
+          <div>
+            <h3>Complexité en espace</h3>
+            <p>On distingue l’espace <strong>auxiliaire</strong> (structures temporaires) de l’espace total (entrée incluse). Un tri en place peut tout de même utiliser \(O(\log n)\) de pile de récursion.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Situation</th><th>Espace typique</th></tr></thead>
+                <tbody>
+                  <tr><td>Quelques variables</td><td>O(1)</td></tr>
+                  <tr><td>Tableau auxiliaire</td><td>O(n)</td></tr>
+                  <tr><td>Récursion équilibrée</td><td>O(log n)</td></tr>
+                  <tr><td>Récursion linéaire</td><td>O(n)</td></tr>
+                  <tr><td>Matrice d’adjacence</td><td>O(V²)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout"><strong>Amorti :</strong> une opération peut coûter cher occasionnellement mais \(O(1)\) en moyenne sur une séquence. Exemple : <code>append</code> sur une liste dynamique Python.</div>
+          </div>
+        </div>
+
+        <h3 id="methodology">Méthode d’analyse en 5 étapes</h3>
+        <div class="concept-grid">
+          <div class="concept-card"><h4>1. Identifier n</h4><p>Taille de l’entrée : nombre d’éléments, de sommets, d’arêtes, de bits.</p></div>
+          <div class="concept-card"><h4>2. Compter les opérations</h4><p>Boucles, comparaisons, appels récursifs, accès mémoire.</p></div>
+          <div class="concept-card"><h4>3. Écrire la récurrence</h4><p>Pour les algorithmes récursifs : \(T(n)=aT(n/b)+f(n)\).</p></div>
+          <div class="concept-card"><h4>4. Simplifier</h4><p>Supprimer constantes et termes dominés, garder le terme dominant.</p></div>
+          <div class="concept-card"><h4>5. Distinguer les cas</h4><p>Meilleur, moyen, pire ; temps et espace ; amorti si pertinent.</p></div>
+        </div>
+        <div class="callout"><strong>Erreurs fréquentes :</strong> confondre \(O\) et \(\Theta\), oublier le coût caché d’une opération (slice, <code>in</code> sur une liste, concaténation), ignorer la pile de récursion, ou comparer des complexités sans préciser le modèle de coût.</div>
+      </section>
+
+      <footer class="site-footer">
+        <span>DSA Lab — cours interactif en HTML, CSS et JavaScript natifs. Formules KaTeX, coloration Prism, 28 animations.</span>
+        <span><a href="#top">Retour en haut</a> · <a href="https://github.com/yugmerabtene/DSA" target="_blank" rel="noopener">Dépôt GitHub</a> · <a href="time-complexity.md">Version Markdown</a></span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/demos-array.js"></script>
+  <script src="assets/demos-struct.js"></script>
+  <script src="assets/demos-tree.js"></script>
+  <script src="assets/demos-graph.js"></script>
+  <script src="assets/demos-chart.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+      <section class="algo-section reveal" id="quick">
+        <div class="algo-head">
+          <div><span class="eyebrow">Diviser pour régner</span><h3>Quick Sort</h3></div>
+          <span class="pill">O(n log n) moyen</span>
+        </div>
+        <p>Quick Sort choisit un <strong>pivot</strong>, partitionne le tableau en éléments plus petits et plus grands, puis trie récursivement les deux côtés. Le pivot est alors à sa position définitive.</p>
+        <div class="formula">\[ T(n)=T(k)+T(n-k-1)+\Theta(n) \]</div>
+        <p>Si le pivot coupe équitablement : \(T(n)=2T(n/2)+\Theta(n)=\Theta(n\log n)\). Si le pivot est toujours le plus petit ou le plus grand : \(T(n)=T(n-1)+\Theta(n)=\Theta(n^2)\).</p>
+        <div class="demo">
+          <div class="demo-card" data-demo="array" data-mode="quick">
+            <div class="demo-head"><div><h4>Quick Sort animé</h4><p>Le pivot est violet, les comparaisons jaunes, la position finale verte.</p></div><span class="demo-badge">partition</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" class="primary" data-action="play">Lecture</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="shuffle">Nouvelle donnée</button>
+              <label class="demo-speed">Vitesse <input type="range" data-speed min="220" max="1400" value="750"></label>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · quick_sort (Lomuto)</span></div>
+            <pre><code class="language-python">def quick_sort(a, lo=0, hi=None):
+    if hi is None:
+        hi = len(a) - 1
+    if lo >= hi:
+        return a
+    pivot = a[hi]
+    i = lo
+    for j in range(lo, hi):
+        if a[j] &lt;= pivot:
+            a[i], a[j] = a[j], a[i]
+            i += 1
+    a[i], a[hi] = a[hi], a[i]
+    quick_sort(a, lo, i - 1)
+    quick_sort(a, i + 1, hi)
+    return a</code></pre>
+          </div>
+          <div>
+            <div class="complexity-grid">
+              <div class="complexity-card"><span>Meilleur</span><strong>O(n log n)</strong><small>pivot médian</small></div>
+              <div class="complexity-card"><span>Moyen</span><strong>O(n log n)</strong><small>aléatoire</small></div>
+              <div class="complexity-card"><span>Pire</span><strong>O(n²)</strong><small>pivot extrême</small></div>
+              <div class="complexity-card"><span>Espace</span><strong>O(log n)</strong><small>pile récursive</small></div>
+            </div>
+            <div class="callout"><strong>Astuce :</strong> pivot aléatoire ou médiane de trois pour éviter le pire cas sur des données déjà triées. Quick Sort n’est pas stable.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="algo-section reveal" id="counting">
+        <div class="algo-head">
+          <div><span class="eyebrow">Tri non comparatif</span><h3>Counting Sort</h3></div>
+          <span class="pill">O(n + k)</span>
+        </div>
+        <p>Counting Sort ne compare pas les éléments. Il compte les occurrences de chaque valeur entière entre \(0\) et \(k\), calcule des positions cumulées, puis reconstruit le tableau. Le parcours arrière préserve la stabilité.</p>
+        <div class="formula">\[ T(n,k)=\Theta(n+k),\qquad S(n,k)=\Theta(n+k) \]</div>
+        <div class="demo">
+          <div class="demo-card" data-demo="bucket" data-mode="counting">
+            <div class="demo-head"><div><h4>Counting Sort animé</h4><p>Compteurs, positions cumulées et reconstruction stable.</p></div><span class="demo-badge">O(n+k)</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" class="primary" data-action="play">Lecture</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="shuffle">Nouvelle donnée</button>
+              <label class="demo-speed">Vitesse <input type="range" data-speed min="220" max="1400" value="700"></label>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · counting_sort</span></div>
+            <pre><code class="language-python">def counting_sort(a, k=None):
+    if not a:
+        return []
+    if k is None:
+        k = max(a)
+    counts = [0] * (k + 1)
+    for v in a:
+        counts[v] += 1
+    for i in range(1, k + 1):
+        counts[i] += counts[i - 1]
+    out = [0] * len(a)
+    for v in reversed(a):
+        counts[v] -= 1
+        out[counts[v]] = v
+    return out</code></pre>
+          </div>
+          <div>
+            <div class="complexity-grid">
+              <div class="complexity-card"><span>Meilleur</span><strong>O(n+k)</strong><small>toujours</small></div>
+              <div class="complexity-card"><span>Moyen</span><strong>O(n+k)</strong><small>toujours</small></div>
+              <div class="complexity-card"><span>Pire</span><strong>O(n+k)</strong><small>toujours</small></div>
+              <div class="complexity-card"><span>Espace</span><strong>O(n+k)</strong><small>stable</small></div>
+            </div>
+            <div class="callout"><strong>Limite :</strong> \(k\) doit rester raisonnable. Trier des âges (0–120) est parfait ; trier des identifiants sur 64 bits ne l’est pas.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="algo-section reveal" id="radix">
+        <div class="algo-head">
+          <div><span class="eyebrow">Tri non comparatif</span><h3>Radix Sort</h3></div>
+          <span class="pill">O(d(n+b))</span>
+        </div>
+        <p>Radix Sort trie chiffre par chiffre, du moins significatif au plus significatif (LSD). Chaque passage utilise un tri stable par comptage dans une base \(b\) (souvent 10).</p>
+        <div class="formula">\[ T(n)=d \times \Theta(n+b),\qquad d=\text{nombre de chiffres} \]</div>
+        <div class="demo">
+          <div class="demo-card" data-demo="bucket" data-mode="radix">
+            <div class="demo-head"><div><h4>Radix Sort animé</h4><p>Unités, dizaines, centaines : les seaux sont relus dans l’ordre.</p></div><span class="demo-badge">LSD</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" class="primary" data-action="play">Lecture</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="shuffle">Nouvelle donnée</button>
+              <label class="demo-speed">Vitesse <input type="range" data-speed min="220" max="1400" value="650"></label>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · radix_sort (base 10)</span></div>
+            <pre><code class="language-python">def radix_sort(a):
+    if not a:
+        return []
+    out = a[:]
+    exp = 1
+    while max(out) // exp > 0:
+        buckets = [[] for _ in range(10)]
+        for v in out:
+            buckets[(v // exp) % 10].append(v)
+        out = [v for bucket in buckets for v in bucket]
+        exp *= 10
+    return out</code></pre>
+          </div>
+          <div>
+            <div class="complexity-grid">
+              <div class="complexity-card"><span>Meilleur</span><strong>O(d(n+b))</strong><small>toujours</small></div>
+              <div class="complexity-card"><span>Moyen</span><strong>O(d(n+b))</strong><small>toujours</small></div>
+              <div class="complexity-card"><span>Pire</span><strong>O(d(n+b))</strong><small>toujours</small></div>
+              <div class="complexity-card"><span>Espace</span><strong>O(n+b)</strong><small>stable</small></div>
+            </div>
+            <div class="callout"><strong>Condition :</strong> les clés doivent être des entiers (ou des chaînes de longueur fixe). Le tri interne doit être stable, sinon les passages précédents sont perdus.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="algo-section reveal" id="merge">
+        <div class="algo-head">
+          <div><span class="eyebrow">Diviser pour régner</span><h3>Merge Sort</h3></div>
+          <span class="pill">O(n log n) garanti</span>
+        </div>
+        <p>Merge Sort divise le tableau en deux moitiés, trie chaque moitié, puis fusionne les deux listes triées. La fusion compare les têtes et choisit la plus petite, ce qui garantit un temps \(O(n\log n)\) même dans le pire cas.</p>
+        <div class="formula">\[ T(n)=2T\!\left(\frac{n}{2}\right)+\Theta(n)=\Theta(n\log n) \]</div>
+        <div class="demo">
+          <div class="demo-card" data-demo="array" data-mode="merge">
+            <div class="demo-head"><div><h4>Merge Sort animé</h4><p>Division, comparaison des têtes, écriture dans le tableau fusionné.</p></div><span class="demo-badge">stable</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" class="primary" data-action="play">Lecture</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="shuffle">Nouvelle donnée</button>
+              <label class="demo-speed">Vitesse <input type="range" data-speed min="220" max="1400" value="800"></label>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · merge_sort</span></div>
+            <pre><code class="language-python">def merge(left, right):
+    out = []
+    i = j = 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            out.append(left[i])
+            i += 1
+        else:
+            out.append(right[j])
+            j += 1
+    return out + left[i:] + right[j:]
+
+def merge_sort(a):
+    if len(a) &lt;= 1:
+        return a
+    mid = len(a) // 2
+    return merge(merge_sort(a[:mid]), merge_sort(a[mid:]))</code></pre>
+          </div>
+          <div>
+            <div class="complexity-grid">
+              <div class="complexity-card"><span>Meilleur</span><strong>O(n log n)</strong><small>toujours</small></div>
+              <div class="complexity-card"><span>Moyen</span><strong>O(n log n)</strong><small>toujours</small></div>
+              <div class="complexity-card"><span>Pire</span><strong>O(n log n)</strong><small>toujours</small></div>
+              <div class="complexity-card"><span>Espace</span><strong>O(n)</strong><small>stable</small></div>
+            </div>
+            <div class="callout"><strong>Quand l’utiliser ?</strong> Quand le pire cas doit rester garanti, pour des listes chaînées, ou quand la stabilité est obligatoire. Coût : mémoire auxiliaire \(O(n)\).</div>
+          </div>
+        </div>
+      </section>

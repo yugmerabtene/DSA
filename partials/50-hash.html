@@ -1,0 +1,103 @@
+      <section class="chapter reveal" id="hash-tables">
+        <div class="chapter-head">
+          <span class="chapter-number">07</span>
+          <div>
+            <span class="eyebrow">Accès par clé</span>
+            <h2>Tables de hachage</h2>
+          </div>
+        </div>
+        <p class="lead">Une table de hachage transforme une clé en indice avec une fonction de hachage, puis stocke la valeur dans un seau. En moyenne, l’insertion, la recherche et la suppression sont en \(O(1)\). Le pire cas reste \(O(n)\) si toutes les clés tombent dans le même seau.</p>
+
+        <div class="formula">\[ h(k)=k \bmod m,\qquad \alpha=\frac{n}{m} \]</div>
+        <p>\(\alpha\) est le <strong>facteur de charge</strong> : nombre d’éléments divisé par nombre de seaux. Un \(\alpha\) proche de 1 augmente les collisions ; on redimensionne souvent quand \(\alpha > 0{,}75\).</p>
+
+        <div class="two-col">
+          <div>
+            <h3>Résolution des collisions</h3>
+            <div class="concept-grid">
+              <div class="concept-card"><h4>Chaînage séparé</h4><p>Chaque seau contient une liste de paires clé-valeur. Simple, mais pointeurs et localité mémoire.</p></div>
+              <div class="concept-card"><h4>Adressage ouvert</h4><p>On cherche une autre case : linéaire, quadratique ou double hachage.</p></div>
+              <div class="concept-card"><h4>Rehachage</h4><p>Quand la table est trop pleine, on double sa taille et on réinsère.</p></div>
+              <div class="concept-card"><h4>Bonnes clés</h4><p>La fonction doit être déterministe, rapide et répartir uniformément.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Opération</th><th>Moyen</th><th>Pire</th></tr></thead>
+                <tbody>
+                  <tr><td>Insertion</td><td>O(1)</td><td>O(n)</td></tr>
+                  <tr><td>Recherche</td><td>O(1)</td><td>O(n)</td></tr>
+                  <tr><td>Suppression</td><td>O(1)</td><td>O(n)</td></tr>
+                  <tr><td>Espace</td><td>O(n)</td><td>O(n)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="demo-card" data-demo="hash">
+              <div class="demo-head"><div><h4>Chaînage séparé animé</h4><p>Clé mod 7, collisions et recherche dans le seau.</p></div><span class="demo-badge">α = n/m</span></div>
+              <div class="demo-stage" data-stage></div>
+              <div class="demo-status" data-status>Prêt.</div>
+              <div class="demo-toolbar">
+                <button type="button" data-op="insert" class="primary">insert()</button>
+                <button type="button" data-op="search">lookup()</button>
+                <button type="button" data-op="reset">Réinitialiser</button>
+              </div>
+              <div class="demo-progress"><span data-progress></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · table de hachage par chaînage</span></div>
+            <pre><code class="language-python">class HashTable:
+    def __init__(self, size=7):
+        self.size = size
+        self.buckets = [[] for _ in range(size)]
+
+    def _index(self, key):
+        return hash(key) % self.size
+
+    def put(self, key, value):
+        bucket = self.buckets[self._index(key)]
+        for i, (k, _) in enumerate(bucket):
+            if k == key:
+                bucket[i] = (key, value)
+                return
+        bucket.append((key, value))
+
+    def get(self, key, default=None):
+        bucket = self.buckets[self._index(key)]
+        for k, v in bucket:
+            if k == key:
+                return v
+        return default
+
+    def delete(self, key):
+        bucket = self.buckets[self._index(key)]
+        for i, (k, _) in enumerate(bucket):
+            if k == key:
+                bucket.pop(i)
+                return True
+        return False</code></pre>
+          </div>
+          <div>
+            <h3>Table, set, map</h3>
+            <p><strong>Map</strong> (dictionnaire) associe une clé à une valeur. <strong>Set</strong> ne stocke que des clés uniques. En Python, <code>dict</code> et <code>set</code> sont des tables de hachage optimisées en C.</p>
+            <div class="code-card">
+              <div class="code-head"><span>python · dict & set</span></div>
+              <pre><code class="language-python">ages = {"Ada": 36, "Alan": 41}
+ages["Grace"] = 85
+ages.get("Linus", 0)
+
+vus = set()
+for x in [3, 1, 3, 2]:
+    vus.add(x)
+
+# Test d'appartenance moyen O(1)
+assert 2 in vus</code></pre>
+            </div>
+            <div class="callout"><strong>Attention :</strong> \(O(1)\) est une moyenne. Un adversaire peut provoquer des collisions, et les objets mutables ne peuvent pas être des clés de dict ou des éléments de set.</div>
+          </div>
+        </div>
+      </section>

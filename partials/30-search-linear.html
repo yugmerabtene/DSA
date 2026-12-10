@@ -1,0 +1,114 @@
+      <section class="chapter reveal" id="searching">
+        <div class="chapter-head">
+          <span class="chapter-number">03</span>
+          <div>
+            <span class="eyebrow">Retrouver une valeur</span>
+            <h2>Recherche</h2>
+          </div>
+        </div>
+        <p class="lead">La recherche linéaire examine les éléments un par un. La recherche binaire exploite un tableau trié pour éliminer la moitié des candidats à chaque comparaison. Le choix dépend donc de l’ordre des données.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Algorithme</th><th>Prérequis</th><th>Meilleur</th><th>Moyen</th><th>Pire</th><th>Espace</th></tr></thead>
+            <tbody>
+              <tr><td>Linear Search</td><td>Aucun</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr>
+              <tr><td>Binary Search</td><td>Tableau trié</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="algo-section reveal" id="linear-search">
+        <div class="algo-head">
+          <div><span class="eyebrow">Recherche séquentielle</span><h3>Linear Search</h3></div>
+          <span class="pill">O(n)</span>
+        </div>
+        <p>On parcourt le tableau de gauche à droite jusqu’à trouver la cible ou atteindre la fin. C’est la seule option si les données ne sont pas triées et qu’on ne peut pas les réorganiser.</p>
+        <div class="formula">\[ T(n)=\Theta(n) \text{ dans le pire cas},\qquad S(n)=O(1) \]</div>
+        <div class="demo">
+          <div class="demo-card" data-demo="array" data-mode="linear">
+            <div class="demo-head"><div><h4>Recherche linéaire animée</h4><p>Chaque case examinée devient jaune ; la cible trouvée devient verte.</p></div><span class="demo-badge">O(n)</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" class="primary" data-action="play">Lecture</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="shuffle">Nouvelle donnée</button>
+              <label class="demo-speed">Vitesse <input type="range" data-speed min="220" max="1400" value="900"></label>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · linear_search</span></div>
+            <pre><code class="language-python">def linear_search(a, target):
+    for i, value in enumerate(a):
+        if value == target:
+            return i
+    return -1</code></pre>
+          </div>
+          <div>
+            <div class="complexity-grid">
+              <div class="complexity-card"><span>Meilleur</span><strong>O(1)</strong><small>1re case</small></div>
+              <div class="complexity-card"><span>Moyen</span><strong>O(n)</strong><small>aléatoire</small></div>
+              <div class="complexity-card"><span>Pire</span><strong>O(n)</strong><small>absent</small></div>
+              <div class="complexity-card"><span>Espace</span><strong>O(1)</strong><small>itératif</small></div>
+            </div>
+            <div class="callout"><strong>Quand l’utiliser ?</strong> Petites collections, données non triées, ou recherche unique. Pour des recherches répétées, un index (dict) ou un tri + recherche binaire est souvent meilleur.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="algo-section reveal" id="binary-search">
+        <div class="algo-head">
+          <div><span class="eyebrow">Diviser pour régner</span><h3>Binary Search</h3></div>
+          <span class="pill">O(log n)</span>
+        </div>
+        <p>Dans un tableau trié, on compare la cible à l’élément du milieu. Si la cible est plus petite, elle ne peut être qu’à gauche ; si elle est plus grande, qu’à droite. On divise l’espace de recherche par deux à chaque étape.</p>
+        <div class="formula">\[ T(n)=T\!\left(\frac{n}{2}\right)+O(1)=\Theta(\log_2 n) \]</div>
+        <div class="demo">
+          <div class="demo-card" data-demo="array" data-mode="binary">
+            <div class="demo-head"><div><h4>Recherche binaire animée</h4><p>Les pointeurs low, mid et high rendent la réduction visible.</p></div><span class="demo-badge">O(log n)</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" class="primary" data-action="play">Lecture</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="shuffle">Nouvelle donnée</button>
+              <label class="demo-speed">Vitesse <input type="range" data-speed min="220" max="1400" value="1000"></label>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · binary_search</span></div>
+            <pre><code class="language-python">def binary_search(a, target):
+    low, high = 0, len(a) - 1
+    while low &lt;= high:
+        mid = (low + high) // 2
+        if a[mid] == target:
+            return mid
+        if a[mid] &lt; target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1</code></pre>
+          </div>
+          <div>
+            <div class="complexity-grid">
+              <div class="complexity-card"><span>Meilleur</span><strong>O(1)</strong><small>milieu exact</small></div>
+              <div class="complexity-card"><span>Moyen</span><strong>O(log n)</strong><small>log₂ n</small></div>
+              <div class="complexity-card"><span>Pire</span><strong>O(log n)</strong><small>absent</small></div>
+              <div class="complexity-card"><span>Espace</span><strong>O(1)</strong><small>itératif</small></div>
+            </div>
+            <div class="callout"><strong>Piège :</strong> le tableau doit être trié. En Python, utilisez <code>bisect_left</code> / <code>bisect_right</code> pour éviter les erreurs de bornes.</div>
+          </div>
+        </div>
+      </section>

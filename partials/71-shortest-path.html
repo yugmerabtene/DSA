@@ -1,0 +1,124 @@
+      <section class="chapter reveal" id="shortest-path">
+        <div class="chapter-head">
+          <span class="chapter-number">10</span>
+          <div>
+            <span class="eyebrow">Chemins optimaux</span>
+            <h2>Plus courts chemins</h2>
+          </div>
+        </div>
+        <p class="lead">Un plus court chemin minimise la somme des poids des arêtes entre une source et les autres sommets. Dijkstra est rapide avec des poids positifs ; Bellman-Ford accepte des poids négatifs et détecte les cycles négatifs.</p>
+        <div class="formula">\[ \text{relâchement}:\quad d[v]=\min\left(d[v],\ d[u]+w(u,v)\right) \]</div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Algorithme</th><th>Poids négatifs</th><th>Temps</th><th>Espace</th><th>Structure</th></tr></thead>
+            <tbody>
+              <tr><td>Dijkstra</td><td>Non</td><td>O((V+E) log V)</td><td>O(V+E)</td><td>Tas de priorité</td></tr>
+              <tr><td>Bellman-Ford</td><td>Oui (sauf cycle négatif)</td><td>O(V·E)</td><td>O(V)</td><td>Relâchement répété</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="algo-section reveal" id="dijkstra">
+        <div class="algo-head">
+          <div><span class="eyebrow">Greedy</span><h3>Dijkstra</h3></div>
+          <span class="pill">poids ≥ 0</span>
+        </div>
+        <p>Dijkstra extrait à chaque étape le sommet non visité de distance provisoire minimale, puis relâche ses voisins. Une fois extrait, sa distance est définitive. C’est correct uniquement si tous les poids sont positifs ou nuls.</p>
+        <div class="formula">\[ T=O((V+E)\log V)\ \text{avec un tas},\qquad O(V^2)\ \text{avec un tableau simple} \]</div>
+        <div class="demo">
+          <div class="demo-card" data-demo="graph" data-mode="dijkstra">
+            <div class="demo-head"><div><h4>Dijkstra animé depuis A</h4><p>Les étiquettes sous les sommets sont les distances provisoires.</p></div><span class="demo-badge">relâchement</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="play" class="primary">Lecture</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="reset">Réinitialiser</button>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · dijkstra</span></div>
+            <pre><code class="language-python">import heapq
+
+def dijkstra(graph, source):
+    dist = {v: float("inf") for v in graph}
+    dist[source] = 0
+    pq = [(0, source)]
+
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d != dist[u]:
+            continue
+        for v, w in graph[u]:
+            if d + w &lt; dist[v]:
+                dist[v] = d + w
+                heapq.heappush(pq, (dist[v], v))
+    return dist</code></pre>
+          </div>
+          <div>
+            <div class="complexity-grid">
+              <div class="complexity-card"><span>Meilleur</span><strong>O((V+E) log V)</strong><small>tas</small></div>
+              <div class="complexity-card"><span>Moyen</span><strong>O((V+E) log V)</strong><small>tas</small></div>
+              <div class="complexity-card"><span>Pire</span><strong>O((V+E) log V)</strong><small>tas</small></div>
+              <div class="complexity-card"><span>Espace</span><strong>O(V+E)</strong><small>dist + tas</small></div>
+            </div>
+            <div class="callout"><strong>Contre-exemple :</strong> une arête de poids négatif peut rendre une distance « définitive » fausse. Utilisez Bellman-Ford dans ce cas.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="algo-section reveal" id="bellman-ford">
+        <div class="algo-head">
+          <div><span class="eyebrow">Programmation dynamique</span><h3>Bellman-Ford</h3></div>
+          <span class="pill">poids négatifs</span>
+        </div>
+        <p>Bellman-Ford relâche toutes les arêtes \(V-1\) fois. Après \(k\) passes, il connaît tous les plus courts chemins utilisant au plus \(k\) arêtes. Une \(V\)-ième passe qui améliore encore une distance révèle un cycle de poids négatif.</p>
+        <div class="formula">\[ T=O(V\cdot E),\qquad \text{détection de cycle négatif en une passe supplémentaire} \]</div>
+        <div class="demo">
+          <div class="demo-card" data-demo="graph" data-mode="bellman">
+            <div class="demo-head"><div><h4>Bellman-Ford animé</h4><p>Chaque passe relâche les arêtes ; les distances se stabilisent progressivement.</p></div><span class="demo-badge">V−1 passes</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="play" class="primary">Lecture</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="reset">Réinitialiser</button>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · bellman_ford</span></div>
+            <pre><code class="language-python">def bellman_ford(vertices, edges, source):
+    dist = {v: float("inf") for v in vertices}
+    dist[source] = 0
+
+    for _ in range(len(vertices) - 1):
+        for u, v, w in edges:
+            if dist[u] + w &lt; dist[v]:
+                dist[v] = dist[u] + w
+
+    for u, v, w in edges:
+        if dist[u] + w &lt; dist[v]:
+            raise ValueError("cycle de poids négatif")
+    return dist</code></pre>
+          </div>
+          <div>
+            <div class="complexity-grid">
+              <div class="complexity-card"><span>Meilleur</span><strong>O(E)</strong><small>1 passe suffit</small></div>
+              <div class="complexity-card"><span>Moyen</span><strong>O(VE)</strong><small>V−1 passes</small></div>
+              <div class="complexity-card"><span>Pire</span><strong>O(VE)</strong><small>toujours</small></div>
+              <div class="complexity-card"><span>Espace</span><strong>O(V)</strong><small>distances</small></div>
+            </div>
+            <div class="callout"><strong>Application :</strong> routage avec coûts négatifs, arbitrage de devises, détection de cycles négatifs. En pratique, Dijkstra est préféré dès que les poids sont positifs.</div>
+          </div>
+        </div>
+      </section>

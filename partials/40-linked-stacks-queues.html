@@ -1,0 +1,259 @@
+      <section class="chapter reveal" id="linked-lists">
+        <div class="chapter-head">
+          <span class="chapter-number">04</span>
+          <div>
+            <span class="eyebrow">Structures linéaires</span>
+            <h2>Listes chaînées</h2>
+          </div>
+        </div>
+        <p class="lead">Une liste chaînée stocke chaque élément dans un nœud qui contient la valeur et un pointeur vers le nœud suivant. Les nœuds n’ont pas besoin d’être contigus en mémoire : la liste peut grandir sans déplacer les éléments existants.</p>
+
+        <div class="memory-diagram">
+          <div class="memory-box"><span>head</span><strong>0x1A</strong><em>→</em></div>
+          <span class="memory-arrow">→</span>
+          <div class="memory-box"><span>node</span><strong>12</strong><em>next = 0x2F</em></div>
+          <span class="memory-arrow">→</span>
+          <div class="memory-box"><span>node</span><strong>24</strong><em>next = 0x4C</em></div>
+          <span class="memory-arrow">→</span>
+          <div class="memory-box"><span>node</span><strong>36</strong><em>next = null</em></div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3>Pourquoi utiliser une liste chaînée ?</h3>
+            <p>Insérer ou supprimer en tête coûte \(O(1)\), sans décaler les autres éléments. En revanche, l’accès au \(k\)-ième élément coûte \(O(k)\) : il faut suivre les pointeurs depuis la tête.</p>
+            <div class="concept-grid">
+              <div class="concept-card"><h4>Simple</h4><p>Un pointeur <code>next</code> par nœud. Parcours dans un seul sens.</p></div>
+              <div class="concept-card"><h4>Double</h4><p><code>prev</code> et <code>next</code> : parcours bidirectionnel, suppression locale plus facile.</p></div>
+              <div class="concept-card"><h4>Circulaire</h4><p>Le dernier pointe vers le premier. Utile pour les tours de rôle ou buffers.</p></div>
+              <div class="concept-card"><h4>Coût mémoire</h4><p>Chaque nœud paie un ou deux pointeurs supplémentaires.</p></div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Opération</th><th>Tableau</th><th>Liste chaînée</th></tr></thead>
+              <tbody>
+                <tr><td>Accès par index</td><td>O(1)</td><td>O(n)</td></tr>
+                <tr><td>Insertion en tête</td><td>O(n)</td><td>O(1)</td></tr>
+                <tr><td>Suppression en tête</td><td>O(n)</td><td>O(1)</td></tr>
+                <tr><td>Insertion après un nœud</td><td>O(n)</td><td>O(1)</td></tr>
+                <tr><td>Recherche</td><td>O(n)</td><td>O(n)</td></tr>
+                <tr><td>Localité de cache</td><td>Excellente</td><td>Faible</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-card" data-demo="list">
+            <div class="demo-head"><div><h4>Liste chaînée interactive</h4><p>Parcourez, insérez en tête ou supprimez la tête et suivez les pointeurs.</p></div><span class="demo-badge">O(1) en tête</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="play" class="primary">Lecture</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-op="traverse">Parcourir</button>
+              <button type="button" data-op="insert-head">Insérer en tête</button>
+              <button type="button" data-op="remove-head">Supprimer la tête</button>
+              <button type="button" data-op="reset">Réinitialiser</button>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · liste simplement chaînée</span></div>
+            <pre><code class="language-python">class Node:
+    def __init__(self, value):
+        self.value = value
+        self.next = None
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    def insert_head(self, value):
+        node = Node(value)
+        node.next = self.head
+        self.head = node
+
+    def append(self, value):
+        node = Node(value)
+        if self.head is None:
+            self.head = node
+            return
+        cur = self.head
+        while cur.next:
+            cur = cur.next
+        cur.next = node
+
+    def delete_head(self):
+        if self.head:
+            self.head = self.head.next
+
+    def to_list(self):
+        out, cur = [], self.head
+        while cur:
+            out.append(cur.value)
+            cur = cur.next
+        return out</code></pre>
+          </div>
+          <div>
+            <div class="complexity-grid">
+              <div class="complexity-card"><span>Accès</span><strong>O(n)</strong><small>par index</small></div>
+              <div class="complexity-card"><span>Tête</span><strong>O(1)</strong><small>insert/suppr</small></div>
+              <div class="complexity-card"><span>Recherche</span><strong>O(n)</strong><small>linéaire</small></div>
+              <div class="complexity-card"><span>Espace</span><strong>O(n)</strong><small>+ pointeurs</small></div>
+            </div>
+            <div class="callout"><strong>Piège :</strong> en Python, une liste est en réalité un tableau dynamique. Une vraie liste chaînée se justifie surtout quand les insertions en tête sont massives ou quand on implémente une structure bas niveau.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter reveal" id="stacks">
+        <div class="chapter-head">
+          <span class="chapter-number">05</span>
+          <div>
+            <span class="eyebrow">LIFO</span>
+            <h2>Piles</h2>
+          </div>
+        </div>
+        <p class="lead">Une pile applique la règle <strong>Last In, First Out</strong> : le dernier élément ajouté est le premier retiré. On empile (<code>push</code>) et on dépile (<code>pop</code>) toujours au sommet.</p>
+
+        <div class="demo">
+          <div class="demo-card" data-demo="stack">
+            <div class="demo-head"><div><h4>Pile interactive</h4><p>push ajoute au sommet, pop retire le sommet. Le sommet est mis en évidence.</p></div><span class="demo-badge">LIFO</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-op="push" class="primary">push()</button>
+              <button type="button" data-op="pop">pop()</button>
+              <button type="button" data-op="reset">Réinitialiser</button>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3>Opérations</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Opération</th><th>Temps</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code>push(x)</code></td><td>O(1)</td><td>Ajoute x au sommet.</td></tr>
+                  <tr><td><code>pop()</code></td><td>O(1)</td><td>Retire et renvoie le sommet.</td></tr>
+                  <tr><td><code>peek()</code></td><td>O(1)</td><td>Lit le sommet sans le retirer.</td></tr>
+                  <tr><td><code>is_empty()</code></td><td>O(1)</td><td>Teste si la pile est vide.</td></tr>
+                  <tr><td>Recherche</td><td>O(n)</td><td>Parcours de la pile.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Applications : annuler/rétablir, historique de navigation, piles d’appels, évaluation d’expressions, matching de parenthèses, DFS itératif.</p>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>python · pile</span></div>
+            <pre><code class="language-python">class Stack:
+    def __init__(self):
+        self.items = []
+
+    def push(self, value):
+        self.items.append(value)
+
+    def pop(self):
+        if self.is_empty():
+            raise IndexError("pile vide")
+        return self.items.pop()
+
+    def peek(self):
+        return self.items[-1]
+
+    def is_empty(self):
+        return len(self.items) == 0
+
+    def __len__(self):
+        return len(self.items)</code></pre>
+          </div>
+        </div>
+        <div class="complexity-grid">
+          <div class="complexity-card"><span>push</span><strong>O(1)</strong><small>amorti</small></div>
+          <div class="complexity-card"><span>pop</span><strong>O(1)</strong><small>amorti</small></div>
+          <div class="complexity-card"><span>peek</span><strong>O(1)</strong><small>sommet</small></div>
+          <div class="complexity-card"><span>Espace</span><strong>O(n)</strong><small>linéaire</small></div>
+        </div>
+      </section>
+
+      <section class="chapter reveal" id="queues">
+        <div class="chapter-head">
+          <span class="chapter-number">06</span>
+          <div>
+            <span class="eyebrow">FIFO</span>
+            <h2>Files</h2>
+          </div>
+        </div>
+        <p class="lead">Une file applique la règle <strong>First In, First Out</strong> : le premier arrivé est le premier servi. On ajoute à l’arrière (<code>enqueue</code>) et on retire à l’avant (<code>dequeue</code>).</p>
+
+        <div class="demo">
+          <div class="demo-card" data-demo="queue">
+            <div class="demo-head"><div><h4>File interactive</h4><p>enqueue ajoute à l’arrière, dequeue retire à l’avant.</p></div><span class="demo-badge">FIFO</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-op="enqueue" class="primary">enqueue()</button>
+              <button type="button" data-op="dequeue">dequeue()</button>
+              <button type="button" data-op="reset">Réinitialiser</button>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3>File circulaire</h3>
+            <p>Avec un tableau fixe, une file naïve « avance » et gaspille les cases libérées à l’avant. Une file circulaire réutilise ces cases modulo la capacité \(C\) :</p>
+            <div class="formula">\[ rear = (front + taille) \bmod C \]</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Opération</th><th>Temps</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code>enqueue(x)</code></td><td>O(1)</td><td>Ajoute à l’arrière.</td></tr>
+                  <tr><td><code>dequeue()</code></td><td>O(1)</td><td>Retire à l’avant.</td></tr>
+                  <tr><td><code>front()</code></td><td>O(1)</td><td>Lit le premier élément.</td></tr>
+                  <tr><td>Recherche</td><td>O(n)</td><td>Parcours de la file.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Applications : ordonnancement, BFS, buffers, files d’impression, gestion d’événements, files de messages.</p>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>python · file avec deque</span></div>
+            <pre><code class="language-python">from collections import deque
+
+class Queue:
+    def __init__(self):
+        self.items = deque()
+
+    def enqueue(self, value):
+        self.items.append(value)
+
+    def dequeue(self):
+        if self.is_empty():
+            raise IndexError("file vide")
+        return self.popleft()
+
+    def front(self):
+        return self.items[0]
+
+    def is_empty(self):
+        return len(self.items) == 0</code></pre>
+          </div>
+        </div>
+        <div class="complexity-grid">
+          <div class="complexity-card"><span>enqueue</span><strong>O(1)</strong><small>arrière</small></div>
+          <div class="complexity-card"><span>dequeue</span><strong>O(1)</strong><small>avant</small></div>
+          <div class="complexity-card"><span>front</span><strong>O(1)</strong><small>premier</small></div>
+          <div class="complexity-card"><span>Espace</span><strong>O(n)</strong><small>linéaire</small></div>
+        </div>
+      </section>

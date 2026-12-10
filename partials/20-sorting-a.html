@@ -1,0 +1,178 @@
+      <section class="chapter reveal" id="sorting">
+        <div class="chapter-head">
+          <span class="chapter-number">02</span>
+          <div>
+            <span class="eyebrow">Algorithmes classiques</span>
+            <h2>Tris</h2>
+          </div>
+        </div>
+        <p class="lead">Trier, c’est réorganiser une collection selon un ordre. Le choix du tri dépend de la taille des données, du besoin de stabilité, de la mémoire disponible et du fait que les données soient déjà presque triées.</p>
+
+        <div class="concept-grid">
+          <div class="concept-card"><h4>Comparaison</h4><p>Le tri compare des paires d’éléments. La borne inférieure des tris par comparaison est \(\Omega(n\log n)\).</p></div>
+          <div class="concept-card"><h4>Stable</h4><p>Deux éléments égaux gardent leur ordre relatif. Important pour trier par plusieurs critères.</p></div>
+          <div class="concept-card"><h4>En place</h4><p>Le tri utilise \(O(1)\) ou \(O(\log n)\) mémoire supplémentaire, hors tableau d’entrée.</p></div>
+          <div class="concept-card"><h4>Adaptatif</h4><p>Le temps s’améliore si le tableau est déjà partiellement trié.</p></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tri</th><th>Meilleur</th><th>Moyen</th><th>Pire</th><th>Espace</th><th>Stable</th></tr></thead>
+            <tbody>
+              <tr><td>Bubble Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Oui</td></tr>
+              <tr><td>Selection Sort</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Non</td></tr>
+              <tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Oui</td></tr>
+              <tr><td>Quick Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>Non</td></tr>
+              <tr><td>Merge Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Oui</td></tr>
+              <tr><td>Counting Sort</td><td>O(n+k)</td><td>O(n+k)</td><td>O(n+k)</td><td>O(n+k)</td><td>Oui</td></tr>
+              <tr><td>Radix Sort</td><td>O(d(n+b))</td><td>O(d(n+b))</td><td>O(d(n+b))</td><td>O(n+b)</td><td>Oui</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine-print">Stabilité : le tri conserve l’ordre des éléments égaux. « En place » signifie mémoire auxiliaire constante ou logarithmique, hors entrée.</p>
+      </section>
+
+      <section class="algo-section reveal" id="bubble">
+        <div class="algo-head">
+          <div><span class="eyebrow">Tri par comparaison</span><h3>Bubble Sort</h3></div>
+          <span class="pill">O(n²) pire</span>
+        </div>
+        <p>Bubble Sort compare deux voisins et les échange s’ils sont dans le mauvais ordre. Après chaque passage, le plus grand élément restant « remonte » à la fin, comme une bulle.</p>
+        <div class="formula">\[ T(n)=\sum_{i=1}^{n-1}(n-i)=\frac{n(n-1)}{2}=O(n^2) \]</div>
+        <div class="demo">
+          <div class="demo-card" data-demo="array" data-mode="bubble">
+            <div class="demo-head"><div><h4>Bubble Sort animé</h4><p>Les cases jaunes sont comparées, les rouges échangées, les vertes triées.</p></div><span class="demo-badge">O(n²)</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" class="primary" data-action="play">Lecture</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="shuffle">Nouvelle donnée</button>
+              <label class="demo-speed">Vitesse <input type="range" data-speed min="220" max="1400" value="750"></label>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · bubble_sort</span></div>
+            <pre><code class="language-python">def bubble_sort(a):
+    n = len(a)
+    for i in range(n - 1):
+        swapped = False
+        for j in range(n - 1 - i):
+            if a[j] > a[j + 1]:
+                a[j], a[j + 1] = a[j + 1], a[j]
+                swapped = True
+        if not swapped:
+            break
+    return a</code></pre>
+          </div>
+          <div>
+            <div class="complexity-grid">
+              <div class="complexity-card"><span>Meilleur</span><strong>O(n)</strong><small>déjà trié</small></div>
+              <div class="complexity-card"><span>Moyen</span><strong>O(n²)</strong><small>aléatoire</small></div>
+              <div class="complexity-card"><span>Pire</span><strong>O(n²)</strong><small>inversé</small></div>
+              <div class="complexity-card"><span>Espace</span><strong>O(1)</strong><small>en place</small></div>
+            </div>
+            <div class="callout"><strong>Quand l’utiliser ?</strong> Presque jamais en production, mais excellent pour apprendre les échanges et l’optimisation « aucun échange → déjà trié ». Il est stable.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="algo-section reveal" id="selection">
+        <div class="algo-head">
+          <div><span class="eyebrow">Tri par comparaison</span><h3>Selection Sort</h3></div>
+          <span class="pill">O(n²)</span>
+        </div>
+        <p>À chaque position \(i\), on cherche le minimum de la partie non triée et on l’échange avec \(a[i]\). Le nombre d’échanges est au plus \(n-1\), ce qui est utile quand écrire est coûteux.</p>
+        <div class="formula">\[ T(n)=\sum_{i=0}^{n-2}(n-i-1)=\frac{n(n-1)}{2}=O(n^2) \]</div>
+        <div class="demo">
+          <div class="demo-card" data-demo="array" data-mode="selection">
+            <div class="demo-head"><div><h4>Selection Sort animé</h4><p>Le candidat minimum est vert, la comparaison jaune, l’échange rouge.</p></div><span class="demo-badge">O(n²)</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" class="primary" data-action="play">Lecture</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="shuffle">Nouvelle donnée</button>
+              <label class="demo-speed">Vitesse <input type="range" data-speed min="220" max="1400" value="750"></label>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · selection_sort</span></div>
+            <pre><code class="language-python">def selection_sort(a):
+    for i in range(len(a) - 1):
+        min_index = i
+        for j in range(i + 1, len(a)):
+            if a[j] &lt; a[min_index]:
+                min_index = j
+        a[i], a[min_index] = a[min_index], a[i]
+    return a</code></pre>
+          </div>
+          <div>
+            <div class="complexity-grid">
+              <div class="complexity-card"><span>Meilleur</span><strong>O(n²)</strong><small>toujours</small></div>
+              <div class="complexity-card"><span>Moyen</span><strong>O(n²)</strong><small>toujours</small></div>
+              <div class="complexity-card"><span>Pire</span><strong>O(n²)</strong><small>toujours</small></div>
+              <div class="complexity-card"><span>Espace</span><strong>O(1)</strong><small>en place</small></div>
+            </div>
+            <div class="callout"><strong>Propriété utile :</strong> \(\le n-1\) échanges. Il n’est pas stable : un échange lointain peut inverser deux éléments égaux.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="algo-section reveal" id="insertion">
+        <div class="algo-head">
+          <div><span class="eyebrow">Tri par comparaison</span><h3>Insertion Sort</h3></div>
+          <span class="pill">O(n) → O(n²)</span>
+        </div>
+        <p>On construit une zone triée à gauche. Chaque nouvel élément est inséré à sa place en décalant les plus grands vers la droite. C’est la façon dont on trie des cartes dans la main.</p>
+        <div class="formula">\[ T_{\text{meilleur}}(n)=n-1,\qquad T_{\text{pire}}(n)=\frac{n(n-1)}{2}=O(n^2) \]</div>
+        <div class="demo">
+          <div class="demo-card" data-demo="array" data-mode="insertion">
+            <div class="demo-head"><div><h4>Insertion Sort animé</h4><p>La clé est encadrée, les éléments plus grands sont décalés.</p></div><span class="demo-badge">adaptatif</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" class="primary" data-action="play">Lecture</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="shuffle">Nouvelle donnée</button>
+              <label class="demo-speed">Vitesse <input type="range" data-speed min="220" max="1400" value="800"></label>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · insertion_sort</span></div>
+            <pre><code class="language-python">def insertion_sort(a):
+    for i in range(1, len(a)):
+        key = a[i]
+        j = i - 1
+        while j >= 0 and a[j] > key:
+            a[j + 1] = a[j]
+            j -= 1
+        a[j + 1] = key
+    return a</code></pre>
+          </div>
+          <div>
+            <div class="complexity-grid">
+              <div class="complexity-card"><span>Meilleur</span><strong>O(n)</strong><small>déjà trié</small></div>
+              <div class="complexity-card"><span>Moyen</span><strong>O(n²)</strong><small>aléatoire</small></div>
+              <div class="complexity-card"><span>Pire</span><strong>O(n²)</strong><small>inversé</small></div>
+              <div class="complexity-card"><span>Espace</span><strong>O(1)</strong><small>stable</small></div>
+            </div>
+            <div class="callout"><strong>Quand l’utiliser ?</strong> Tableaux petits ou presque triés, et comme sous-routine de Timsort. Il est stable et adaptatif.</div>
+          </div>
+        </div>
+      </section>

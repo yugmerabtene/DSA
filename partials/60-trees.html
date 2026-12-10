@@ -1,0 +1,122 @@
+      <section class="chapter reveal" id="trees">
+        <div class="chapter-head">
+          <span class="chapter-number">08</span>
+          <div>
+            <span class="eyebrow">Hiérarchies</span>
+            <h2>Arbres</h2>
+          </div>
+        </div>
+        <p class="lead">Un arbre est un graphe connexe sans cycle, composé d’un nœud racine et de sous-arbres. Les arbres binaires limitent chaque nœud à deux enfants : gauche et droite. Ils sont la base des BST, des tas, des arbres de syntaxe et des index de bases de données.</p>
+
+        <div class="concept-grid">
+          <div class="concept-card"><h4>Racine</h4><p>Nœud sans parent, point d’entrée de l’arbre.</p></div>
+          <div class="concept-card"><h4>Feuille</h4><p>Nœud sans enfant.</p></div>
+          <div class="concept-card"><h4>Hauteur</h4><p>Plus long chemin racine → feuille. Un arbre vide a une hauteur 0.</p></div>
+          <div class="concept-card"><h4>Profondeur</h4><p>Distance entre la racine et un nœud. La racine est à la profondeur 0.</p></div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3>Types d’arbres binaires</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Type</th><th>Propriété</th></tr></thead>
+                <tbody>
+                  <tr><td>Plein (full)</td><td>Chaque nœud a 0 ou 2 enfants.</td></tr>
+                  <tr><td>Complet</td><td>Tous les niveaux sont remplis sauf le dernier, rempli de gauche à droite.</td></tr>
+                  <tr><td>Parfait</td><td>Tous les niveaux sont complètement remplis.</td></tr>
+                  <tr><td>Dégénéré</td><td>Chaque nœud n’a qu’un enfant : ressemble à une liste.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="formula">\[ \text{max nœuds à la profondeur } d = 2^d,\qquad \text{max nœuds d’un arbre de hauteur } h = 2^{h+1}-1 \]</div>
+            <p>Un arbre binaire de \(n\) nœuds a une hauteur minimale en \(\lfloor \log_2 n \rfloor\) et une hauteur maximale en \(n-1\).</p>
+          </div>
+          <div class="tree-array-diagram">
+            <h4>Représentation dans un tableau</h4>
+            <div class="tree-array-row">
+              <div class="ta-node">8<small>0</small></div>
+              <div class="ta-node">3<small>1</small></div>
+              <div class="ta-node">10<small>2</small></div>
+              <div class="ta-node">1<small>3</small></div>
+              <div class="ta-node">6<small>4</small></div>
+              <div class="ta-node">14<small>5</small></div>
+              <div class="ta-node">—<small>6</small></div>
+            </div>
+            <div class="formula" style="margin-bottom:0">\[ \text{gauche}(i)=2i+1,\qquad \text{droite}(i)=2i+2,\qquad \text{parent}(i)=\left\lfloor\frac{i-1}{2}\right\rfloor \]</div>
+          </div>
+        </div>
+
+        <h3 id="tree-traversal">Parcours d’un arbre binaire</h3>
+        <p>Les trois parcours en profondeur diffèrent par le moment où la racine est visitée. Tous coûtent \(O(n)\) en temps et \(O(h)\) en espace de pile, où \(h\) est la hauteur.</p>
+        <div class="concept-grid">
+          <div class="concept-card"><h4>Préfixé (NLR)</h4><p>Racine, gauche, droite. Sert à copier ou sérialiser un arbre.</p></div>
+          <div class="concept-card"><h4>Infixé (LNR)</h4><p>Gauche, racine, droite. Sur un BST, produit les valeurs triées.</p></div>
+          <div class="concept-card"><h4>Postfixé (LRN)</h4><p>Gauche, droite, racine. Sert à libérer, évaluer ou supprimer un arbre.</p></div>
+          <div class="concept-card"><h4>Par niveaux</h4><p>BFS avec une file. Utile pour les arbres complets et les vues niveau par niveau.</p></div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-card" data-demo="tree" data-mode="preorder">
+            <div class="demo-head"><div><h4>Parcours préfixé (NLR)</h4><p>La racine est affichée avant ses enfants.</p></div><span class="demo-badge">O(n)</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="play" class="primary">Lecture</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-op="replay">Rejouer</button>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="demo">
+          <div class="demo-card" data-demo="tree" data-mode="inorder">
+            <div class="demo-head"><div><h4>Parcours infixé (LNR)</h4><p>Sur un BST, les valeurs sortent dans l’ordre croissant.</p></div><span class="demo-badge">O(n)</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="play" class="primary">Lecture</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-op="replay">Rejouer</button>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="demo">
+          <div class="demo-card" data-demo="tree" data-mode="postorder">
+            <div class="demo-head"><div><h4>Parcours postfixé (LRN)</h4><p>Les enfants sont traités avant la racine.</p></div><span class="demo-badge">O(n)</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="play" class="primary">Lecture</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-op="replay">Rejouer</button>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-head"><span>python · parcours récursifs</span></div>
+          <pre><code class="language-python">def preorder(node):
+    if node is None:
+        return []
+    return [node.value] + preorder(node.left) + preorder(node.right)
+
+def inorder(node):
+    if node is None:
+        return []
+    return inorder(node.left) + [node.value] + inorder(node.right)
+
+def postorder(node):
+    if node is None:
+        return []
+    return postorder(node.left) + postorder(node.right) + [node.value]</code></pre>
+        </div>
+      </section>

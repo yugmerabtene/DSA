@@ -1,0 +1,175 @@
+      <section class="algo-section reveal" id="bst">
+        <div class="algo-head">
+          <div><span class="eyebrow">Arbre binaire de recherche</span><h3>Binary Search Tree (BST)</h3></div>
+          <span class="pill">O(h)</span>
+        </div>
+        <p>Dans un BST, pour chaque nœud : toutes les valeurs du sous-arbre gauche sont plus petites, et toutes celles du sous-arbre droit sont plus grandes. La recherche suit donc un seul chemin, comme une recherche binaire mais avec des pointeurs.</p>
+        <div class="formula">\[ \text{gauche} &lt; \text{racine} &lt; \text{droite},\qquad T_{\text{search}}(n)=O(h) \]</div>
+        <div class="demo">
+          <div class="demo-card" data-demo="tree" data-mode="bst">
+            <div class="demo-head"><div><h4>Construction d’un BST</h4><p>Chaque insertion compare et descend à gauche ou à droite.</p></div><span class="demo-badge">O(h)</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="play" class="primary">Lecture</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-op="replay">Rejouer</button>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · BST</span></div>
+            <pre><code class="language-python">class Node:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+
+def insert(node, value):
+    if node is None:
+        return Node(value)
+    if value &lt; node.value:
+        node.left = insert(node.left, value)
+    elif value > node.value:
+        node.right = insert(node.right, value)
+    return node
+
+def search(node, target):
+    while node:
+        if target == node.value:
+            return node
+        node = node.left if target &lt; node.value else node.right
+    return None
+
+def inorder(node, out=None):
+    out = [] if out is None else out
+    if node:
+        inorder(node.left, out)
+        out.append(node.value)
+        inorder(node.right, out)
+    return out</code></pre>
+          </div>
+          <div>
+            <div class="complexity-grid">
+              <div class="complexity-card"><span>Meilleur</span><strong>O(log n)</strong><small>équilibré</small></div>
+              <div class="complexity-card"><span>Moyen</span><strong>O(log n)</strong><small>aléatoire</small></div>
+              <div class="complexity-card"><span>Pire</span><strong>O(n)</strong><small>dégénéré</small></div>
+              <div class="complexity-card"><span>Espace</span><strong>O(n)</strong><small>nœuds</small></div>
+            </div>
+            <div class="callout"><strong>Suppression :</strong> 3 cas — feuille, un enfant, deux enfants. Dans le dernier cas, remplacez la valeur par le successeur infixe (minimum du sous-arbre droit), puis supprimez ce successeur.</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Opération</th><th>Équilibré</th><th>Dégénéré</th><th>Remarque</th></tr></thead>
+            <tbody>
+              <tr><td>search</td><td>O(log n)</td><td>O(n)</td><td>On descend un chemin.</td></tr>
+              <tr><td>insert</td><td>O(log n)</td><td>O(n)</td><td>Recherche puis ajout d’une feuille.</td></tr>
+              <tr><td>delete</td><td>O(log n)</td><td>O(n)</td><td>Successeur ou prédécesseur.</td></tr>
+              <tr><td>min / max</td><td>O(log n)</td><td>O(n)</td><td>Extrémité d’un chemin.</td></tr>
+              <tr><td>parcours infixé</td><td>O(n)</td><td>O(n)</td><td>Valeurs triées.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="algo-section reveal" id="avl">
+        <div class="algo-head">
+          <div><span class="eyebrow">Arbre auto-équilibré</span><h3>AVL</h3></div>
+          <span class="pill">O(log n) garanti</span>
+        </div>
+        <p>Un AVL est un BST qui maintient un facteur d’équilibre entre \(-1\) et \(1\) pour chaque nœud. Après une insertion ou une suppression, des rotations restaurent l’équilibre. La hauteur reste logarithmique, donc les opérations sont garanties en \(O(\log n)\).</p>
+        <div class="formula">\[ BF(x)=h(\text{gauche})-h(\text{droite}),\qquad BF(x)\in\{-1,0,1\} \]</div>
+        <div class="formula">\[ h &lt; 1{,}44\log_2(n+2),\qquad T_{\text{search/insert/delete}}=O(\log n) \]</div>
+        <div class="demo">
+          <div class="demo-card" data-demo="tree" data-mode="avl">
+            <div class="demo-head"><div><h4>Insertions et rotations AVL</h4><p>La séquence déclenche des rotations simples et doubles.</p></div><span class="demo-badge">O(log n)</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="play" class="primary">Lecture</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-op="replay">Rejouer</button>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div>
+            <h3>Les quatre rotations</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Déséquilibre</th><th>Rotation</th><th>Exemple</th></tr></thead>
+                <tbody>
+                  <tr><td>Gauche-Gauche (\(BF > 1\), insertion à gauche)</td><td>Droite</td><td>30, 20, 10</td></tr>
+                  <tr><td>Droite-Droite (\(BF &lt; -1\), insertion à droite)</td><td>Gauche</td><td>10, 20, 30</td></tr>
+                  <tr><td>Gauche-Droite</td><td>Gauche puis droite</td><td>30, 10, 20</td></tr>
+                  <tr><td>Droite-Gauche</td><td>Droite puis gauche</td><td>10, 30, 20</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout"><strong>Comparaison :</strong> un BST aléatoire est souvent équilibré, mais un BST construit avec des données triées devient une liste en \(O(n)\). L’AVL garantit \(O(\log n)\) sans dépendre de l’ordre d’insertion.</div>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>python · AVL (insertion)</span></div>
+            <pre><code class="language-python">def h(n):
+    return n.height if n else 0
+
+def update(n):
+    n.height = 1 + max(h(n.left), h(n.right))
+
+def rotate_right(y):
+    x = y.left
+    y.left = x.right
+    x.right = y
+    update(y)
+    update(x)
+    return x
+
+def rotate_left(x):
+    y = x.right
+    x.right = y.left
+    y.left = x
+    update(x)
+    update(y)
+    return y
+
+def insert(node, value):
+    if node is None:
+        return Node(value)
+    if value &lt; node.value:
+        node.left = insert(node.left, value)
+    elif value > node.value:
+        node.right = insert(node.right, value)
+    else:
+        return node
+
+    update(node)
+    bf = h(node.left) - h(node.right)
+
+    if bf > 1 and value &lt; node.left.value:
+        return rotate_right(node)
+    if bf &lt; -1 and value > node.right.value:
+        return rotate_left(node)
+    if bf > 1 and value > node.left.value:
+        node.left = rotate_left(node.left)
+        return rotate_right(node)
+    if bf &lt; -1 and value &lt; node.right.value:
+        node.right = rotate_right(node.right)
+        return rotate_left(node)
+    return node</code></pre>
+          </div>
+        </div>
+        <div class="complexity-grid">
+          <div class="complexity-card"><span>Recherche</span><strong>O(log n)</strong><small>garanti</small></div>
+          <div class="complexity-card"><span>Insertion</span><strong>O(log n)</strong><small>+ rotations O(1)</small></div>
+          <div class="complexity-card"><span>Suppression</span><strong>O(log n)</strong><small>garanti</small></div>
+          <div class="complexity-card"><span>Espace</span><strong>O(n)</strong><small>métadonnées hauteur</small></div>
+        </div>
+      </section>

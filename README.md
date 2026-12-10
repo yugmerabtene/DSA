@@ -1,13 +1,39 @@
-# DSA — Complexité temporelle et algorithmes
+# DSA Lab — cours interactif et complexité temporelle
 
-Cours complet en français sur la complexité temporelle, illustré par un jeu de données réel de **200 000 lignes** et des benchmarks reproductibles en Python.
+Cours complet en français sur les structures de données et les algorithmes, avec une **version web interactive**, un support Markdown détaillé, un jeu de données réel de **200 000 lignes** et des benchmarks reproductibles en Python.
 
 ![Courbes de complexité](assets/courbes-complexite.png)
+
+## Version web interactive
+
+Le site tient dans [`index.html`](index.html) et fonctionne sans framework ni build : HTML, CSS et JavaScript natifs.
+
+- 13 chapitres et 28 animations pilotables : tableaux, tris, recherches, listes, piles, files, hachage, arbres, graphes, plus courts chemins, arbres couvrants et flot maximal.
+- Formules KaTeX, code Python coloré avec Prism, complexités détaillées pour chaque algorithme.
+- Thème clair/sombre, navigation sticky, barre de progression, boutons de copie, design responsive mobile et desktop.
+
+Pour régénérer la page après une modification des fragments :
+
+```bash
+python3 build_site.py
+```
+
+Puis lancer un serveur local :
+
+```bash
+python3 -m http.server 8000
+```
+
+Ouvrir <http://localhost:8000>. Les sources HTML sont dans [`partials/`](partials/), les styles et scripts dans [`assets/`](assets/).
 
 ## Contenu
 
 | Fichier | Description |
 |---|---|
+| [`index.html`](index.html) | Site interactif complet (page unique) |
+| [`build_site.py`](build_site.py) | Régénère `index.html` par concaténation des fragments |
+| [`partials/`](partials/) | Fragments HTML sources du site |
+| [`assets/`](assets/) | Feuilles de style, animations JavaScript et courbes de complexité |
 | [`time-complexity.md`](time-complexity.md) | Cours en 5 chapitres + annexes : Big O, structures, CSV, tris, recherches, benchmark, pièges |
 | [`donnees.csv`](donnees.csv) | 200 000 lignes : `id, nom, score, actif` |
 | [`echantillon.csv`](echantillon.csv) | Échantillon de 20 lignes pour les tests rapides |

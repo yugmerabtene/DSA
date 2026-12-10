@@ -1,0 +1,205 @@
+      <section class="chapter reveal" id="mst">
+        <div class="chapter-head">
+          <span class="chapter-number">11</span>
+          <div>
+            <span class="eyebrow">Connexion minimale</span>
+            <h2>Arbres couvrants minimaux</h2>
+          </div>
+        </div>
+        <p class="lead">Un arbre couvrant relie tous les sommets d’un graphe connexe avec exactement \(V-1\) arêtes et sans cycle. L’arbre couvrant minimal (MST) est celui dont la somme des poids est la plus petite. Prim et Kruskal le construisent avec des stratégies différentes.</p>
+        <div class="formula">\[ \text{MST}:\quad \min\sum_{e\in T} w(e),\qquad |T|=V-1 \]</div>
+        <div class="concept-grid">
+          <div class="concept-card"><h4>Propriété de coupe</h4><p>L’arête la plus légère traversant une coupe appartient à un MST.</p></div>
+          <div class="concept-card"><h4>Propriété de cycle</h4><p>Dans un cycle, l’arête la plus lourde peut être exclue d’un MST.</p></div>
+          <div class="concept-card"><h4>Graphe non connexe</h4><p>On obtient une forêt couvrante minimale, pas un arbre unique.</p></div>
+          <div class="concept-card"><h4>Poids égaux</h4><p>Le MST n’est pas forcément unique, mais son poids total l’est.</p></div>
+        </div>
+      </section>
+
+      <section class="algo-section reveal" id="prim">
+        <div class="algo-head">
+          <div><span class="eyebrow">Greedy par sommet</span><h3>Prim</h3></div>
+          <span class="pill">O(E log V)</span>
+        </div>
+        <p>Prim démarre d’un sommet et fait grandir un arbre. À chaque étape, il ajoute l’arête de poids minimal reliant l’arbre à un sommet extérieur. C’est l’équivalent d’un Dijkstra où la clé est le poids de l’arête, pas la distance cumulée.</p>
+        <div class="formula">\[ T=O(E\log V)\ \text{avec tas},\qquad O(V^2)\ \text{avec matrice dense} \]</div>
+        <div class="demo">
+          <div class="demo-card" data-demo="graph" data-mode="prim">
+            <div class="demo-head"><div><h4>Prim animé depuis A</h4><p>Les arêtes vertes forment l’arbre ; l’arête jaune est la candidate courante.</p></div><span class="demo-badge">MST</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="play" class="primary">Lecture</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="reset">Réinitialiser</button>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · prim</span></div>
+            <pre><code class="language-python">import heapq
+
+def prim(graph, start):
+    visited = {start}
+    heap = [(w, start, v) for v, w in graph[start]]
+    heapq.heapify(heap)
+    mst = []
+
+    while heap and len(visited) &lt; len(graph):
+        w, u, v = heapq.heappop(heap)
+        if v in visited:
+            continue
+        visited.add(v)
+        mst.append((u, v, w))
+        for nxt, weight in graph[v]:
+            if nxt not in visited:
+                heapq.heappush(heap, (weight, v, nxt))
+    return mst</code></pre>
+          </div>
+          <div>
+            <div class="complexity-grid">
+              <div class="complexity-card"><span>Meilleur</span><strong>O(E log V)</strong><small>tas</small></div>
+              <div class="complexity-card"><span>Moyen</span><strong>O(E log V)</strong><small>tas</small></div>
+              <div class="complexity-card"><span>Pire</span><strong>O(V²)</strong><small>matrice</small></div>
+              <div class="complexity-card"><span>Espace</span><strong>O(V+E)</strong><small>tas + visite</small></div>
+            </div>
+            <div class="callout"><strong>Quand l’utiliser ?</strong> Graphes denses ou quand on veut faire grandir un arbre depuis une source. Kruskal est souvent plus simple avec une liste d’arêtes triée.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="algo-section reveal" id="kruskal">
+        <div class="algo-head">
+          <div><span class="eyebrow">Greedy par arête</span><h3>Kruskal</h3></div>
+          <span class="pill">O(E log E)</span>
+        </div>
+        <p>Kruskal trie toutes les arêtes par poids croissant et les ajoute si elles ne créent pas de cycle. La détection de cycle utilise une structure <strong>Union-Find</strong> (DSU) avec compression de chemin et union par rang.</p>
+        <div class="formula">\[ T=O(E\log E)\ \text{(tri)}+O(E\,\alpha(V))\ \text{(DSU)} = O(E\log E) \]</div>
+        <div class="demo">
+          <div class="demo-card" data-demo="graph" data-mode="kruskal">
+            <div class="demo-head"><div><h4>Kruskal animé</h4><p>Les arêtes acceptées sont vertes ; les rejets pour cycle sont signalés.</p></div><span class="demo-badge">Union-Find</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="play" class="primary">Lecture</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="reset">Réinitialiser</button>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · kruskal + DSU</span></div>
+            <pre><code class="language-python">def find(parent, x):
+    while parent[x] != x:
+        parent[x] = parent[parent[x]]
+        x = parent[x]
+    return x
+
+def kruskal(vertices, edges):
+    parent = {v: v for v in vertices}
+    mst = []
+    for w, u, v in sorted(edges):
+        ru, rv = find(parent, u), find(parent, v)
+        if ru != rv:
+            parent[rv] = ru
+            mst.append((u, v, w))
+    return mst</code></pre>
+          </div>
+          <div>
+            <div class="complexity-grid">
+              <div class="complexity-card"><span>Tri</span><strong>O(E log E)</strong><small>dominant</small></div>
+              <div class="complexity-card"><span>DSU</span><strong>O(E α(V))</strong><small>quasi constant</small></div>
+              <div class="complexity-card"><span>Total</span><strong>O(E log E)</strong><small>creux</small></div>
+              <div class="complexity-card"><span>Espace</span><strong>O(V+E)</strong><small>DSU + arêtes</small></div>
+            </div>
+            <div class="callout"><strong>DSU :</strong> \(\alpha\) est la fonction inverse d’Ackermann, pratiquement constante. Union par rang + compression de chemin donnent une structure quasi linéaire.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter reveal" id="max-flow">
+        <div class="chapter-head">
+          <span class="chapter-number">12</span>
+          <div>
+            <span class="eyebrow">Réseaux</span>
+            <h2>Flot maximal</h2>
+          </div>
+        </div>
+        <p class="lead">Dans un réseau de flot, chaque arête orientée a une capacité. On veut envoyer le maximum d’unités depuis une source \(s\) vers un puits \(t\), sans dépasser les capacités et en conservant le flot aux nœuds intermédiaires.</p>
+        <div class="formula">\[ 0\le f(u,v)\le c(u,v),\qquad \sum_{u}f(u,v)=\sum_{w}f(v,w)\ \forall v\notin\{s,t\} \]</div>
+        <p>La valeur du flot est \(\sum_{u} f(s,u)\). Le théorème <strong>max-flow min-cut</strong> affirme que le flot maximal est égal à la capacité minimale d’une coupe \(s\)–\(t\).</p>
+
+        <div class="concept-grid">
+          <div class="concept-card"><h4>Graphe résiduel</h4><p>Capacité restante \(c_f(u,v)=c(u,v)-f(u,v)+f(v,u)\).</p></div>
+          <div class="concept-card"><h4>Chemin augmentant</h4><p>Chemin \(s→t\) avec capacité résiduelle strictement positive.</p></div>
+          <div class="concept-card"><h4>Ford-Fulkerson</h4><p>Répète la recherche d’un chemin augmentant jusqu’à saturation.</p></div>
+          <div class="concept-card"><h4>Edmonds-Karp</h4><p>Choisit le chemin augmentant le plus court en nombre d’arêtes via BFS.</p></div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-card" data-demo="flow">
+            <div class="demo-head"><div><h4>Edmonds-Karp animé</h4><p>Chaque arête affiche flot / capacité ; le chemin augmentant est surligné.</p></div><span class="demo-badge">max-flow</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="play" class="primary">Lecture</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="reset">Réinitialiser</button>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · Edmonds-Karp (squelette)</span></div>
+            <pre><code class="language-python">from collections import deque
+
+def bfs_path(capacity, flow, s, t):
+    parent = {s: None}
+    queue = deque([s])
+    while queue:
+        u = queue.popleft()
+        for v in capacity[u]:
+            residual = capacity[u][v] - flow[u][v]
+            if v not in parent and residual > 0:
+                parent[v] = u
+                if v == t:
+                    return parent
+                queue.append(v)
+    return None
+
+def edmonds_karp(capacity, s, t):
+    flow = {u: {v: 0 for v in capacity[u]} for u in capacity}
+    while (parent := bfs_path(capacity, flow, s, t)):
+        bottleneck = float("inf")
+        v = t
+        while parent[v] is not None:
+            u = parent[v]
+            bottleneck = min(bottleneck, capacity[u][v] - flow[u][v])
+            v = u
+        v = t
+        while parent[v] is not None:
+            u = parent[v]
+            flow[u][v] += bottleneck
+            v = u
+    return sum(flow[s].values())</code></pre>
+          </div>
+          <div>
+            <div class="complexity-grid">
+              <div class="complexity-card"><span>Ford-Fulkerson</span><strong>O(E·f)</strong><small>f = flot max</small></div>
+              <div class="complexity-card"><span>Edmonds-Karp</span><strong>O(V·E²)</strong><small>BFS</small></div>
+              <div class="complexity-card"><span>Espace</span><strong>O(V+E)</strong><small>résiduel</small></div>
+              <div class="complexity-card"><span>Théorème</span><strong>max = min-cut</strong><small>dualité</small></div>
+            </div>
+            <div class="callout"><strong>Applications :</strong> réseaux de transport, affectation de tâches, appariement biparti, segmentation d’image, planification de production. Les capacités doivent être entières pour garantir la terminaison de Ford-Fulkerson.</div>
+          </div>
+        </div>
+      </section>

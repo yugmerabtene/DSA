@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSA Lab — Cours complet d’algorithmique et structures de données</title>
+  <meta name="description" content="Cours interactif complet de DSA : tableaux, tris, recherches, listes, piles, files, hachage, arbres, graphes, plus courts chemins, arbres couvrants et flot maximal. Animations, formules LaTeX, code Python et complexités.">
+  <meta name="theme-color" content="#060a13">
+  <meta property="og:title" content="DSA Lab — Cours complet et interactif">
+  <meta property="og:description" content="Tout le programme DSA avec animations, complexités, formules et code Python.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="DSA Lab, retour en haut">
+      <span class="brand-mark" aria-hidden="true">Ds</span>
+      <span class="brand-text">DSA <span>Lab</span></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="ghost-link" href="https://github.com/yugmerabtene/DSA" target="_blank" rel="noopener">GitHub</a>
+      <a class="ghost-link" href="time-complexity.md">Version texte</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Changer de thème">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Ouvrir le sommaire">
+        <span class="menu-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sommaire du cours">
+      <div class="sidebar-inner">
+        <div class="sidebar-head">
+          <span class="eyebrow">Sommaire</span>
+          <span class="sidebar-count">13 chapitres</span>
+        </div>
+        <nav class="nav">
+          <div class="nav-group">
+            <span class="nav-title">Fondations</span>
+            <a href="#top">Introduction</a>
+            <a href="#arrays">01 · Tableaux</a>
+            <a href="#time-complexity">13 · Temps & Big O</a>
+          </div>
+          <div class="nav-group">
+            <span class="nav-title">Tris</span>
+            <a href="#sorting">02 · Tris</a>
+            <a href="#bubble">Bubble Sort</a>
+            <a href="#selection">Selection Sort</a>
+            <a href="#insertion">Insertion Sort</a>
+            <a href="#quick">Quick Sort</a>
+            <a href="#counting">Counting Sort</a>
+            <a href="#radix">Radix Sort</a>
+            <a href="#merge">Merge Sort</a>
+          </div>
+          <div class="nav-group">
+            <span class="nav-title">Recherche</span>
+            <a href="#linear-search">03 · Linear Search</a>
+            <a href="#binary-search">Binary Search</a>
+          </div>
+          <div class="nav-group">
+            <span class="nav-title">Structures linéaires</span>
+            <a href="#linked-lists">04 · Listes chaînées</a>
+            <a href="#stacks">05 · Piles</a>
+            <a href="#queues">06 · Files</a>
+          </div>
+          <div class="nav-group">
+            <span class="nav-title">Hachage</span>
+            <a href="#hash-tables">07 · Tables de hachage</a>
+          </div>
+          <div class="nav-group">
+            <span class="nav-title">Arbres</span>
+            <a href="#trees">08 · Arbres</a>
+            <a href="#tree-traversal">Parcours</a>
+            <a href="#bst">BST</a>
+            <a href="#avl">AVL</a>
+          </div>
+          <div class="nav-group">
+            <span class="nav-title">Graphes</span>
+            <a href="#graphs">09 · Graphes</a>
+            <a href="#graph-traversal">BFS & DFS</a>
+            <a href="#shortest-path">10 · Plus courts chemins</a>
+            <a href="#dijkstra">Dijkstra</a>
+            <a href="#bellman-ford">Bellman-Ford</a>
+            <a href="#mst">11 · Arbres couvrants</a>
+            <a href="#prim">Prim</a>
+            <a href="#kruskal">Kruskal</a>
+            <a href="#max-flow">12 · Flot maximal</a>
+          </div>
+          <div class="nav-group">
+            <span class="nav-title">Synthèse</span>
+            <a href="#complexity-table">Tableau des complexités</a>
+            <a href="#methodology">Méthode & erreurs</a>
+          </div>
+        </nav>
+        <div class="sidebar-foot">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>13 chapitres · 28 animations</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content" id="top">
+      <section class="hero reveal">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <span class="eyebrow">Cours interactif · niveau débutant à avancé</span>
+          <h1>Comprendre le DSA<br><span class="gradient-text">en le voyant bouger.</span></h1>
+          <p class="hero-lead">Tout le programme <strong>Data Structures & Algorithms</strong> : tableaux, tris, recherches, listes, piles, files, hachage, arbres, graphes, plus courts chemins, arbres couvrants et flot maximal. Chaque algorithme est expliqué, animé, codé en Python et accompagné de sa complexité exacte.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#arrays">Commencer le cours <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#complexity-table">Voir toutes les complexités</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>13</strong><span>chapitres</span></div>
+            <div class="stat"><strong>28</strong><span>animations</span></div>
+            <div class="stat"><strong>40+</strong><span>formules</span></div>
+            <div class="stat"><strong>100%</strong><span>Python</span></div>
+          </div>
+        </div>
+        <div class="hero-panel" aria-hidden="true">
+          <div class="hero-panel-head">
+            <span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span>
+            <span class="hero-panel-title">quick_sort.py</span>
+          </div>
+          <pre class="hero-code"><code>def quick_sort(a):
+    if len(a) &lt;= 1:
+        return a
+    p = a[len(a) // 2]
+    lo = [x for x in a if x &lt; p]
+    eq = [x for x in a if x == p]
+    hi = [x for x in a if x &gt; p]
+    left = quick_sort(lo)
+    right = quick_sort(hi)
+    return left + eq + right</code></pre>
+          <div class="hero-bars">
+            <span style="--h:42%"></span><span style="--h:68%"></span><span style="--h:30%"></span>
+            <span style="--h:88%"></span><span style="--h:55%"></span><span style="--h:74%"></span>
+            <span style="--h:22%"></span><span style="--h:62%"></span><span style="--h:95%"></span>
+            <span style="--h:48%"></span><span style="--h:78%"></span><span style="--h:36%"></span>
+          </div>
+          <div class="hero-chip">O(n log n) moyen · O(n²) pire · O(log n) pile</div>
+        </div>
+      </section>
+
+      <div class="intro-grid">
+        <article class="mini-card reveal">
+          <span class="mini-icon" aria-hidden="true">▶</span>
+          <h3>28 animations pilotables</h3>
+          <p>Lecture, pause, pas à pas, vitesse réglable et nouvelles données aléatoires.</p>
+        </article>
+        <article class="mini-card reveal">
+          <span class="mini-icon" aria-hidden="true">Σ</span>
+          <h3>Complexités systématiques</h3>
+          <p>Meilleur cas, cas moyen, pire cas, espace, stabilité et formule de récurrence.</p>
+        </article>
+        <article class="mini-card reveal">
+          <span class="mini-icon" aria-hidden="true">⌘</span>
+          <h3>Code Python lisible</h3>
+          <p>Implémentations commentées, cas limites et pièges classiques à éviter.</p>
+        </article>
+        <article class="mini-card reveal">
+          <span class="mini-icon" aria-hidden="true">◎</span>
+          <h3>Du cours à l’entretien</h3>
+          <p>Quand utiliser quoi, comparatifs, erreurs fréquentes et méthode de résolution.</p>
+        </article>
+      </div>
+
+      <div class="callout reveal">
+        <strong>Comment lire ce cours :</strong> chaque section suit le même rythme — intuition, formule, animation, code, complexité, cas d’usage. Les formules sont rendues avec KaTeX et les blocs de code avec Prism. Le site fonctionne sans build ni framework : HTML, CSS et JavaScript natifs.
+      </div>

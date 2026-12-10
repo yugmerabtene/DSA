@@ -1,0 +1,132 @@
+      <section class="chapter reveal" id="graphs">
+        <div class="chapter-head">
+          <span class="chapter-number">09</span>
+          <div>
+            <span class="eyebrow">Réseaux et relations</span>
+            <h2>Graphes</h2>
+          </div>
+        </div>
+        <p class="lead">Un graphe \(G=(V,E)\) modélise des objets (sommets) et leurs relations (arêtes). Il peut être orienté ou non, pondéré ou non. Les graphes servent aux réseaux, aux itinéraires, aux dépendances, aux recommandations et aux systèmes de files.</p>
+
+        <div class="concept-grid">
+          <div class="concept-card"><h4>Non orienté</h4><p>L’arête \(u—v\) existe dans les deux sens.</p></div>
+          <div class="concept-card"><h4>Orienté</h4><p>L’arc \(u→v\) a un sens unique.</p></div>
+          <div class="concept-card"><h4>Pondéré</h4><p>Chaque arête porte un coût, une distance ou une capacité.</p></div>
+          <div class="concept-card"><h4>Connexe</h4><p>Un chemin relie toute paire de sommets.</p></div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3>Matrice d’adjacence</h3>
+            <p>Une matrice \(V \times V\) indique si l’arête existe (et son poids). Test d’adjacence en \(O(1)\), mais espace \(O(V^2)\).</p>
+            <div class="formula">\[ M[u][v]=\begin{cases}w(u,v) & \text{si } u—v\\ \infty & \text{sinon}\end{cases} \]</div>
+          </div>
+          <div>
+            <h3>Liste d’adjacence</h3>
+            <p>Chaque sommet stocke la liste de ses voisins. Espace \(O(V+E)\), parcours des voisins proportionnel au degré. C’est la représentation standard des graphes creux.</p>
+            <div class="formula">\[ \text{espace liste}=O(V+E),\qquad \text{matrice}=O(V^2) \]</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Opération</th><th>Liste d’adjacence</th><th>Matrice</th></tr></thead>
+            <tbody>
+              <tr><td>Ajouter une arête</td><td>O(1)</td><td>O(1)</td></tr>
+              <tr><td>Vérifier \(u—v\)</td><td>O(deg(u))</td><td>O(1)</td></tr>
+              <tr><td>Lister les voisins</td><td>O(deg(u))</td><td>O(V)</td></tr>
+              <tr><td>Espace</td><td>O(V+E)</td><td>O(V²)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="algo-section reveal" id="graph-traversal">
+        <div class="algo-head">
+          <div><span class="eyebrow">Parcours</span><h3>BFS & DFS</h3></div>
+          <span class="pill">O(V+E)</span>
+        </div>
+        <p><strong>BFS</strong> (breadth-first search) explore niveau par niveau avec une file. Il trouve le plus court chemin en nombre d’arêtes dans un graphe non pondéré. <strong>DFS</strong> (depth-first search) descend le plus loin possible avec une pile ou la récursion.</p>
+        <div class="formula">\[ T_{\text{BFS}}=T_{\text{DFS}}=O(V+E),\qquad S=O(V) \]</div>
+        <div class="demo">
+          <div class="demo-card" data-demo="graph" data-mode="bfs">
+            <div class="demo-head"><div><h4>BFS animé</h4><p>La frontière violette est la file ; les sommets verts sont visités.</p></div><span class="demo-badge">file</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="play" class="primary">Lecture</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="reset">Réinitialiser</button>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="demo">
+          <div class="demo-card" data-demo="graph" data-mode="dfs">
+            <div class="demo-head"><div><h4>DFS animé</h4><p>On descend jusqu’au bout, puis on remonte pour explorer les autres branches.</p></div><span class="demo-badge">pile</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="play" class="primary">Lecture</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="reset">Réinitialiser</button>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+        <div class="demo">
+          <div class="demo-card" data-demo="graph" data-mode="cycle">
+            <div class="demo-head"><div><h4>Détection de cycle</h4><p>Une arête vers un sommet déjà visité, autre que le parent, révèle un cycle.</p></div><span class="demo-badge">DFS</span></div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="play" class="primary">Lecture</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="reset">Réinitialiser</button>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · BFS</span></div>
+            <pre><code class="language-python">from collections import deque
+
+def bfs(graph, start):
+    visited = {start}
+    queue = deque([start])
+    order = []
+    while queue:
+        u = queue.popleft()
+        order.append(u)
+        for v in graph[u]:
+            if v not in visited:
+                visited.add(v)
+                queue.append(v)
+    return order</code></pre>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>python · DFS récursif</span></div>
+            <pre><code class="language-python">def dfs(graph, start, visited=None, order=None):
+    if visited is None:
+        visited = set()
+        order = []
+    visited.add(start)
+    order.append(start)
+    for v in graph[start]:
+        if v not in visited:
+            dfs(graph, v, visited, order)
+    return order</code></pre>
+          </div>
+        </div>
+        <div class="complexity-grid">
+          <div class="complexity-card"><span>BFS temps</span><strong>O(V+E)</strong><small>chaque arête</small></div>
+          <div class="complexity-card"><span>DFS temps</span><strong>O(V+E)</strong><small>chaque arête</small></div>
+          <div class="complexity-card"><span>BFS espace</span><strong>O(V)</strong><small>file</small></div>
+          <div class="complexity-card"><span>DFS espace</span><strong>O(V)</strong><small>pile</small></div>
+        </div>
+      </section>

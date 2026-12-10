@@ -1,0 +1,102 @@
+      <section class="chapter reveal" id="arrays">
+        <div class="chapter-head">
+          <span class="chapter-number">01</span>
+          <div>
+            <span class="eyebrow">Fondations</span>
+            <h2>Tableaux</h2>
+          </div>
+        </div>
+        <p class="lead">Un tableau stocke des éléments de même type dans des cases contiguës en mémoire. C’est la structure la plus rapide pour accéder à un élément par son index : le processeur calcule directement l’adresse, sans parcourir les cases précédentes.</p>
+
+        <div class="two-col">
+          <div>
+            <h3>Index et adresse mémoire</h3>
+            <p>Si le premier élément commence à l’adresse \(base\) et que chaque case occupe \(s\) octets, l’adresse de l’élément d’indice \(i\) est :</p>
+            <div class="formula">\[ \text{adresse}(i) = base + i \times s \]</div>
+            <p>Ce calcul est en \(O(1)\). En revanche, insérer ou supprimer au milieu oblige à décaler les éléments suivants, donc coûte \(O(n)\) dans le pire cas.</p>
+            <div class="callout"><strong>À retenir :</strong> accès \(O(1)\), recherche linéaire \(O(n)\), insertion/suppression en fin amortie \(O(1)\), insertion/suppression au milieu \(O(n)\).</div>
+          </div>
+          <div class="concept-grid">
+            <div class="concept-card"><h4>Contigu</h4><p>Les cases se suivent en mémoire : excellente localité de cache.</p></div>
+            <div class="concept-card"><h4>Indexé</h4><p>Premier indice 0, dernier indice \(n-1\). Accès direct.</p></div>
+            <div class="concept-card"><h4>Taille fixe</h4><p>Un tableau statique ne peut pas grandir ; un tableau dynamique double sa capacité.</p></div>
+            <div class="concept-card"><h4>Homogène</h4><p>Tous les éléments ont le même type, ce qui rend la taille des cases prévisible.</p></div>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-card" data-demo="array" data-mode="min">
+            <div class="demo-head">
+              <div><h4>Parcours et recherche du minimum</h4><p>Observez la comparaison courante, le meilleur candidat et la case finale.</p></div>
+              <span class="demo-badge">O(n)</span>
+            </div>
+            <div class="demo-stage" data-stage></div>
+            <div class="demo-status" data-status>Prêt.</div>
+            <div class="demo-toolbar">
+              <button type="button" data-action="reset">Réinitialiser</button>
+              <button type="button" data-action="prev">←</button>
+              <button type="button" class="primary" data-action="play">Lecture</button>
+              <button type="button" data-action="next">→</button>
+              <button type="button" data-action="shuffle">Nouvelle donnée</button>
+              <label class="demo-speed">Vitesse <input type="range" data-speed min="250" max="1400" value="850"></label>
+            </div>
+            <div class="demo-progress"><span data-progress></span></div>
+          </div>
+        </div>
+
+        <h3>Opérations classiques</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Opération</th><th>Temps</th><th>Pourquoi</th></tr></thead>
+            <tbody>
+              <tr><td>Accès <code>a[i]</code></td><td><strong>O(1)</strong></td><td>Adresse calculée directement.</td></tr>
+              <tr><td>Mise à jour <code>a[i] = x</code></td><td><strong>O(1)</strong></td><td>Une seule case modifiée.</td></tr>
+              <tr><td>Recherche linéaire</td><td><strong>O(n)</strong></td><td>Il faut examiner chaque case dans le pire cas.</td></tr>
+              <tr><td>Insertion au milieu</td><td><strong>O(n)</strong></td><td>Décalage des éléments suivants.</td></tr>
+              <tr><td>Suppression au milieu</td><td><strong>O(n)</strong></td><td>Décalage inverse.</td></tr>
+              <tr><td>Ajout en fin (tableau dynamique)</td><td><strong>O(1) amorti</strong></td><td>Doublement occasionnel de la capacité.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-head"><span>python · opérations de base</span></div>
+            <pre><code class="language-python">notes = [12, 17, 9, 15, 20]
+
+# Accès direct
+premiere = notes[0]
+derniere = notes[-1]
+
+# Recherche de l'indice
+indice = notes.index(15)
+
+# Insertion et suppression
+notes.append(18)        # fin
+notes.insert(1, 14)     # milieu : O(n)
+notes.pop()             # fin
+notes.remove(9)         # par valeur : O(n)
+
+# Parcours
+total = 0
+for note in notes:
+    total += note
+moyenne = total / len(notes)</code></pre>
+          </div>
+          <div>
+            <h3>Tableaux 2D</h3>
+            <p>Un tableau 2D est un tableau de lignes. Pour \(R\) lignes et \(C\) colonnes, l’élément \((i,j)\) est à l’indice linéaire :</p>
+            <div class="formula">\[ \text{index} = i \times C + j \]</div>
+            <p>Parcourir une matrice coûte \(O(R \times C)\). Les matrices creuses (beaucoup de zéros) gagnent souvent à être stockées autrement.</p>
+            <div class="note-card"><h4>Piège classique</h4><p>En Python, <code>[[0] * C] * R</code> crée \(R\) références vers la même ligne. Utilisez <code>[[0] * C for _ in range(R)]</code>.</p></div>
+          </div>
+        </div>
+
+        <h3>Complexité du tableau</h3>
+        <div class="complexity-grid">
+          <div class="complexity-card"><span>Accès</span><strong>O(1)</strong><small>index direct</small></div>
+          <div class="complexity-card"><span>Recherche</span><strong>O(n)</strong><small>non trié</small></div>
+          <div class="complexity-card"><span>Insertion</span><strong>O(n)</strong><small>pire cas</small></div>
+          <div class="complexity-card"><span>Espace</span><strong>O(n)</strong><small>+ capacité libre</small></div>
+        </div>
+      </section>
