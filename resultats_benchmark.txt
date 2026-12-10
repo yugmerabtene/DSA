@@ -1,0 +1,40 @@
+========================================================================
+JEU DE DONNÉES
+========================================================================
+Fichier              : donnees.csv
+Lignes               : 200 000
+Scores distincts     : 101
+Valeurs de score     : 0 à 100
+Doublons par score   : ~1 980
+log2(n)              : ~17.6
+
+========================================================================
+TRIS LENTS O(n²) — mesurés sur 5 000 scores puis extrapolés
+========================================================================
+Algorithme                5 000      200 000 extrapolé     Complexité
+------------------------------------------------------------------------
+Bubble Sort           1323.8 ms               35.3 min          O(n²)
+Selection Sort         520.3 ms               13.9 min          O(n²)
+Insertion Sort         573.7 ms               15.3 min          O(n²)
+
+========================================================================
+TRIS RAPIDES — mesurés sur 200 000 scores (meilleur de 3 essais)
+========================================================================
+Algorithme                Temps       Complexité    Vérifié
+------------------------------------------------------------------------
+Counting Sort            9.7 ms         O(n + k)        oui
+Radix Sort              42.4 ms      O(d(n + b))        oui
+Quick Sort 3 voies      93.6 ms       O(n log n)        oui
+Merge Sort             558.8 ms       O(n log n)        oui
+sorted() / Timsort      22.3 ms       O(n log n)        oui
+
+========================================================================
+RECHERCHE — 1 000 cibles sur 200 000 ids triés
+========================================================================
+Algorithme                Total    Moyenne / recherche     Complexité
+------------------------------------------------------------------------
+Linear Search         4777.0 ms                4.78 ms           O(n)
+Binary Search           3.34 ms               0.003 ms       O(log n)
+
+Rapport de vitesse : Binary Search est ~1430 fois plus rapide.
+
